@@ -20,6 +20,7 @@ project. Self-hosted under MIT: no account of ours, no plan, no server of ours.
 | know what every screen shows | [Screens on the phone](Screens-on-the-phone), [The desktop](The-desktop) |
 | work with an agent from the phone | [Answering an agent](Answering-an-agent), [Permission modes](Permission-modes) |
 | know where the tokens went | [Usage](Usage) |
+| see what the panel did on the host | [The journal](Journal) |
 | understand how it is built | [Architecture](Architecture) |
 | reach it from outside | [Network and access](Network-and-access) |
 | change something in it | [Development](Development) |

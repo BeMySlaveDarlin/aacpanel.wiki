@@ -21,6 +21,7 @@
 - [Containers and the machine](Containers-and-the-machine)
 - [Alerts and pushes](Alerts-and-pushes)
 - [Usage](Usage)
+- [The journal](Journal)
 
 **What a session gains**
 - [Skills](Skills)
