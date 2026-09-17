@@ -26,6 +26,10 @@ switch and the menu that leads to the screens that are not tabs.
 An address without a certificate is marked as insecure, because that is where
 pushes and passkeys do not work.
 
+The menu behind the header leads to **Settings**, **Devices**, **The journal**
+and **Usage**; the bell leads to **Alerts**. They are pages rather than tabs:
+each one is opened, read and closed back to where it was opened from.
+
 ## The screens
 
 | Screen | What is on it |
@@ -33,9 +37,7 @@ pushes and passkeys do not work.
 | **Sessions** | live sessions with how full the context is; opening, closing, restarting; the archive of closed conversations, one contour at a time, with resume |
 | **A conversation** | the feed — messages, thinking, tool calls, subagent messages, attachments; the composer; question and permission cards; background work with a stop on each; slash commands; files; the session terminal; a window on the host desktop — see [Answering an agent](Answering-an-agent) |
 | **Containers** | the stack → container tree with processor, memory and size on disk; logs; start, stop, restart; a whole stack up or down |
-| **Machine** | everything about the host in one place: processor, memory, disks, network, top processes, and the checks — with history rolled up by minute and by hour |
-| **Resources** | the same figures as their own tab: cpu, memory, disks, network |
-| **Probes** | tunnels, ports and external APIs: what answers, how fast, and since when it does not |
+| **Machine** | everything about the host in one place, and the two blocks inside it: **resources** — processor, memory, disks, network, top processes, with history rolled up by minute and by hour — and **probes**, the tunnels, ports and external APIs, with what answers, how fast, and since when it does not |
 | **Profiles** | the map, and the launch parameters of every level — see [Launch parameters](Launch-parameters) |
 | **Briefs** | the shelf: what is waiting, who asked, how far each one is answered |
 | **A brief** | the document itself, read at whatever length it takes, with the answers typed into it |
