@@ -1,1 +1,71 @@
-Welcome to the aacpanel wiki!
+# aacpanel
+
+A control panel for one machine and the [Claude Code](https://claude.com/claude-code)
+sessions on it — from a phone and from a monitor.
+
+Not a dashboard. The panel does not only show containers, load and live
+sessions: it **runs** them. It brings containers up and down, opens and closes
+sessions, writes messages into them, answers the model's questions, sends files
+and slash commands.
+
+One Go binary in a container, the front end embedded with `embed`, no npm in the
+project. Self-hosted under MIT: no account of ours, no plan, no server of ours.
+
+## Where to start
+
+| You want to | Read |
+|---|---|
+| put it on a machine | [Install](Install), then [First sign-in](First-sign-in) |
+| open your first session | [The map](The-map) and [Launch parameters](Launch-parameters) |
+| know what every screen shows | [Screens on the phone](Screens-on-the-phone), [The desktop](The-desktop) |
+| work with an agent from the phone | [Answering an agent](Answering-an-agent), [Permission modes](Permission-modes) |
+| know where the tokens went | [Usage](Usage) |
+| understand how it is built | [Architecture](Architecture) |
+| reach it from outside | [Network and access](Network-and-access) |
+| change something in it | [Development](Development) |
+
+## What it does
+
+| Screen | What is on it |
+|---|---|
+| **Sessions** | live sessions and how full the context is; the conversation as a feed — messages, thinking, tool calls, subagent messages, attachments; the composer, typed or dictated; question cards, permission prompts, stopping a turn; slash commands; the session terminal; a window on the host desktop; an archive of closed conversations, with resume |
+| **Containers** | the "stack → containers" tree with processor, memory and size on disk; logs, start and stop, a whole stack up and down |
+| **Machine** | processor, memory, disks, network, top processes, checks on ports and external services; history rolled up by minute and by hour, charts from half an hour to a month |
+| **Profile map** | "contour → group → project": where sessions may be opened, with what parameters, in which claude account |
+| **Usage** | transcripts broken down: what went out over a day, by model, by tool, by account, by session |
+| **Alerts** | rules with thresholds, pushes to devices (Web Push, VAPID), acknowledged from the screen |
+| **Journal** | everything the panel did on the host: who, when, from which device, how it ended |
+
+Two things the panel deliberately will not do: shut down its own container, and
+send a push about a session to the device where that session is open right now.
+
+## The shape of it
+
+Three processes, and this is the main decision of the project: **their sets of
+rights are opposite, so they have no business being in one process**.
+
+| Process | Where it lives | What it can do |
+|---|---|---|
+| `aacpanel` | container, distroless | nothing on the host; docker read-only through socket-proxy |
+| `aacpanel-agent` | host, system unit | reading only, no graphics and no docker |
+| `aacpanel-exec` | host, user unit | `docker.sock` and the graphical session; transcripts closed off explicitly |
+
+The service faces the internet — so it must not read the conversation with the
+model. The collector reads transcripts — so it must not run programs. The
+executor runs programs — so transcripts are closed to it. The whole of it is in
+[Architecture](Architecture).
+
+## What the machine needs
+
+| What | Without it |
+|---|---|
+| Linux with systemd | there is nothing to install |
+| docker + compose v2 | there is no panel |
+| Go | not a single action on the host |
+| tmux | no session will open |
+| python3 | every screen is empty |
+| jq | the subscription percentages in the header are empty |
+| claude | there is nothing to show |
+| a terminal (`konsole`, `gnome-terminal`, `alacritty`…) | no windows; the normal mode for a machine without graphics |
+
+Postgres does not have to be installed — it arrives as a container.

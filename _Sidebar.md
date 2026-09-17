@@ -1,0 +1,34 @@
+**[Home](Home)**
+
+**Getting started**
+- [Install](Install)
+- [First sign-in](First-sign-in)
+- [The map: contour, group, project](The-map)
+- [Launch parameters](Launch-parameters)
+
+**Everyday**
+- [Screens on the phone](Screens-on-the-phone)
+- [The desktop](The-desktop)
+- [Answering an agent](Answering-an-agent)
+- [Permission modes](Permission-modes)
+- [When a session restarts itself](Restarting-a-session)
+- [Briefs](Briefs)
+- [Artifacts](Artifacts)
+- [Dictation](Dictation)
+- [The session terminal](Terminal)
+
+**The machine**
+- [Containers and the machine](Containers-and-the-machine)
+- [Alerts and pushes](Alerts-and-pushes)
+- [Usage](Usage)
+
+**What a session gains**
+- [Skills](Skills)
+- [Hooks and scripts](Hooks-and-scripts)
+- [The executor](The-executor)
+
+**Under the hood**
+- [Architecture](Architecture)
+- [Network and access](Network-and-access)
+- [Database](Database)
+- [Development](Development)
