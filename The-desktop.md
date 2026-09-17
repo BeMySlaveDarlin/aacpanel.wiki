@@ -1,53 +1,116 @@
 # The desktop
 
-There are two shells and the screens are shared. The wide screen gets its own
-shell — a desk of widgets rather than a stack of tabs — and the same screens
-open inside it. There is no full copy of the front end and there will not be:
-the screens are more than half the code, and a second copy of the conversation
-would part from the first silently.
+There are two shells and the screens are shared. The wide one takes over at
+**1100px** of window width — by width alone, with no setting — and it switches
+on the fly when the window is resized.
 
-## The desk
+## The shape of it
 
-Widgets stand side by side: the machine, the containers, the live sessions, the
-map, and the usage figures — by hour, today, cache efficiency, top projects,
-models and subagents, tools. A click on a widget opens the layer behind it.
+A header, a narrow left column, the centre, and a right panel when one is
+asked for. The home section and the devices section drop the columns and take
+the full width.
 
-Sessions on the desk stand beside the conversation rather than under it, which
-is the one thing a phone cannot do: watching a session and reading another at
-the same time.
+**The header**, left to right: the host name (it opens the settings), the logo
+that goes back to the home screen, the sections — sessions, containers,
+machine, devices, briefs — the buttons of the right panels of the current
+section, three gauges of the host, and on the right: the count of open alerts,
+a chip that names what has gone silent (the collector, docker, the map, a
+snapshot older than two minutes), the route chip, the zoom, the theme and the
+way out.
 
-## The size is yours to set
+**The keyboard.** `Escape` closes the right panel or a layer; in the sessions
+section `1`–`9` open a session by its number in the list and the arrows walk it.
+All of it goes quiet while you are typing, while the settings are open, and
+while a terminal is on the screen.
 
-Every size in the styles is written in `rem`, so the root font size is the
-single number the whole interface hangs off: the two buttons in the header move
-it, and the columns, the rows, the icons and the type follow at once.
+## The home screen
 
-The starting point is larger than the drawing calls for: a panel at a desk is
-read from further away than one in the hand, and every row of it puts a small
-mark next to a destructive one.
+Not a desk of windows but a grid of widgets, twelve columns wide:
 
-The scale sits on the root element while the desktop shell is mounted and is
-taken off with it — left there, it would follow the same browser to the phone,
-where no control can undo it.
+| Widget | What it shows |
+|---|---|
+| **jumps** | three ways on: sessions (how many are live, how many are waiting), containers (running of total), machine (cpu, memory, uptime) |
+| **Today** | what went out today, with a sparkline by hour and the button that collects |
+| **Cache** | how much of the inbound came from the cache, read and creation apart |
+| **Hours** | inbound and output over time; a click on a column opens that hour |
+| **Projects** | the top projects of the month, with "outside the map" always present |
+| **Models** | the split between the main sessions and the subagents, and the models behind it |
+| **Tools** | the busiest tools and the share of errors among their calls |
+
+## The columns and the panels
+
+**Sessions.** The left column groups live sessions by contour, with the context
+bar, the project, what the session last did and what it is waiting on; sessions
+still coming up are counted in seconds. The foot of the column carries the
+subscription limits of every contour shown. The right panel offers the
+**archive** (asked for one contour at a time, with resume), the **map of
+projects**, and the **journal**.
+
+**Containers.** The left column lists the stacks with a segmented bar of running
+of total and the docker footprint underneath; the centre is the chosen stack —
+its containers with state, uptime, cpu, memory and disk, restart, stop and
+start, and the log of one of them in the right panel.
+
+**Machine.** Five categories — cpu, memory, disks, network, probes — and the
+chosen one in the centre with its history, its tables and the top of
+consumers. The top table mixes two natures on purpose and says so: containers
+are an average and a peak over the hour, host processes are what is happening
+right now. The right panel lists the host processes.
+
+**Devices** and **briefs** are the same screens the phone shows, drawn full
+width.
 
 ## The usage breakdown
 
-A click on a usage widget opens a layer that drills:
+A click on a usage widget opens a layer with a trail at the top. It opens on
+**projects** — or on **sessions**, when the way in was a column of the chart or
+the cache widget — and drills down:
 
-**contours → groups → projects → conversations → the directories underneath**
+**projects → conversations**, and, where a row belongs to no project on the map,
+**→ the directories underneath**
 
-Every step carries the filter of the one above it, and the trail at the top goes
-back to any of them. Two layers stand apart from the drill: **models and
-subagents**, which separates what the main conversation spent from what it
-handed out, and **tools**, which counts calls and the errors among them.
+A row for what is outside the map stands last and stands always, even at zero,
+so the parts add up to the whole. Rows are ordered by inbound, and the server
+hands out at most two hundred of them.
 
-A row that belongs to no project on the map is not hidden: it is counted apart,
-as outside the map, and drilling into it lists the directories.
+Two layers stand apart from the drill: **tools**, which counts calls and the
+errors among them and colours an error rate only where it is worse than the
+period's own, and **models**, which separates what the main conversations spent
+from what they handed out to subagents.
 
-## A button explains itself only when it cannot work
+A layer opened from a column of the chart is **pinned to that hour or day**: the
+period chips are replaced by the label of the window, because the window is the
+thing being looked at. The one opened from the cache widget is the same list of
+conversations sorted by the worst cache hit first.
 
-The tooltip of a button that does its job repeats what the icon already says,
-and it covers the row the pointer is aiming at — on a row where the neighbouring
-mark closes a session. What an icon cannot say is **why it does nothing**: an
-executor that has never heard of the action, a session already closing. That
-text stays; the rest is the icon and the name a screen reader is given.
+**Collection** has a layer of its own: the estimate before a round, the files
+and bytes done during it, the contours as bars, the failures and what was
+skipped. Closing it does not stop the round.
+
+## The size is yours to set
+
+One number moves the whole interface: the root font size, `1.0` to `1.6` in
+steps of `0.1`, **`1.2` by default**. Every size in the styles is written in
+`rem`, so columns, rows, icons and type follow together, and nothing has to be
+kept in step by hand.
+
+The starting point is larger than the drawing calls for: a panel at a desk is
+read from further away than one in the hand, and every row of it puts a small
+mark next to a destructive one. The scale sits on the root element while the
+desktop shell is mounted and is taken off with it — left there, it would follow
+the same browser to the phone, where no control can undo it.
+
+## What is here and not on the phone
+
+The home screen and the whole usage breakdown; a right panel that works
+**beside** the centre rather than instead of it; the host processes; the
+interface scale; the keyboard; hover tooltips; and the live session terminal,
+which opens **by default** here rather than on request.
+
+## What is on the phone and not here
+
+The alerts screen with its acknowledgement and its push switches — the desktop
+has the count in the header and nothing behind it. The journal as a page that
+loads more, rather than a panel of the last sixty rows. The triage of loose
+directories on the profiles screen. And the settings, which here are a modal
+over the interface rather than a page of their own.

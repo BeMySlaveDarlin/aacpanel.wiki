@@ -1,7 +1,9 @@
 # Screens on the phone
 
 The phone layout has its own navigation; the screens themselves are the same
-ones the desktop shows — there is no second copy of the front end.
+ones the wide layout shows — there is no second copy of the front end. The
+layout switches at 1100px of window width, on the fly, with no setting to pick
+one.
 
 ## The bottom menu
 
@@ -9,51 +11,66 @@ ones the desktop shows — there is no second copy of the front end.
 |---|---|
 | **Sessions** | one page per contour, paged by swipe |
 | **Containers** | stacks as cards, with their containers inside |
-| **the home button** | the middle of the menu: the host's own session — open it, or jump into it if it is live |
+| **the home button** | the middle of the menu: the host's own session — it opens the conversation if the session is live, and starts it if it is not |
 | **Briefs** | the shelf of published [briefs](Briefs) |
 | **Profiles** | the [map](The-map): contour → group → project |
 
-The home button carries the state of the home session in its look, so the
-machine's own conversation is one press away from anywhere.
+The home button carries the state of the session in its look — live, busy,
+waiting — so the machine's own conversation is one press away from anywhere. It
+starts the session from the project whose path is the home directory; with no
+such project on the map it says so instead of guessing.
+
+The tab you were last on is remembered, and **Containers is where a fresh
+browser opens**.
+
+The menu disappears entirely while a layer is open — a conversation, a project,
+the archive — and on every page that is not a tab.
 
 ## The header
 
-Which machine is being watched and **how fresh the data is** — the age of the
-snapshot rather than yesterday's numbers passed off as now. Beside it: cpu,
-memory and network at a glance, the alerts bell with a count, search, the theme
-switch and the menu that leads to the screens that are not tabs.
+The host name opens the menu; beside it stands **how fresh the data is** — `just
+now`, `3 min`, `snapshot 2 h ago`, and `no agent snapshot` in red — rather than
+yesterday's numbers passed off as now. Then the route chip, the theme switch
+(space / sky), the bell with the number of open alerts, and the magnifier.
 
-An address without a certificate is marked as insecure, because that is where
-pushes and passkeys do not work.
+The search filters **containers by name and nothing else**; on other tabs it is
+not offered.
 
-The menu behind the header leads to **Settings**, **Devices**, **The journal**
-and **Usage**; the bell leads to **Alerts**. They are pages rather than tabs:
-each one is opened, read and closed back to where it was opened from.
+On the containers tab the header grows a strip of cpu / memory / network and a
+`details` button — that button is the only way into the Machine page.
+
+The menu behind the host name leads to **Settings**, **Devices**, **The
+journal**, **Usage** and signing out. The bell leads to **Alerts**.
 
 ## The screens
 
 | Screen | What is on it |
 |---|---|
-| **Sessions** | live sessions with how full the context is; opening, closing, restarting; the archive of closed conversations, one contour at a time, with resume |
+| **Sessions** | the subscription limits of the contour (5 hours, 7 days, and when each window resets), live sessions with how full the context is, what the session is doing and what it is waiting on; sessions still coming up, counted in seconds; then the archive, dimmed, so the list is never nearly empty. A live card closes the session, the home one restarts it, an archived one resumes |
 | **A conversation** | the feed — messages, thinking, tool calls, subagent messages, attachments; the composer; question and permission cards; background work with a stop on each; slash commands; files; the session terminal; a window on the host desktop — see [Answering an agent](Answering-an-agent) |
-| **Containers** | the stack → container tree with processor, memory and size on disk; logs; start, stop, restart; a whole stack up or down |
+| **Containers** | the stack → container tree with processor, memory and health; the filters `All / Running / Down / Unhealthy`; a stack up or down from its header; a tap opens the container — image, service, state, ports, its load chart, and restart, stop or start. With a filter or a search on, every stack is held open, because a folded stack would hide a match |
+| **Logs** | not a screen but a dock over the bottom menu: the live log of one container, stderr apart, sticking to the bottom until you scroll up. It survives switching tabs |
 | **Machine** | everything about the host in one place, and the two blocks inside it: **resources** — processor, memory, disks, network, top processes, with history rolled up by minute and by hour — and **probes**, the tunnels, ports and external APIs, with what answers, how fast, and since when it does not |
-| **Profiles** | the map, and the launch parameters of every level — see [Launch parameters](Launch-parameters) |
+| **Profiles** | the map, the launch parameters of every level, and the triage of directories found on disk that are on no shelf yet — see [The map](The-map) |
 | **Briefs** | the shelf: what is waiting, who asked, how far each one is answered |
 | **A brief** | the document itself, read at whatever length it takes, with the answers typed into it |
 | **A page** | an artifact a session published, shown from the panel's own copy — see [Artifacts](Artifacts) |
-| **Usage** | a summary, one chart and two lists: projects and the busiest conversations — see [Usage](Usage) |
-| **Alerts** | what broke, what degraded, and the switch that turns notifications on for this device |
-| **Journal** | who did what on the host, when, and how it ended — see [The journal](Journal) |
+| **Usage** | contour, period and project as filters, the totals, one chart and two lists — projects and the busiest conversations — plus the button that asks for another round of collection. The drill-downs, the tools and the models live on the wide layout: see [Usage](Usage) |
+| **Alerts** | what broke and what degraded, with the acknowledgement, the action an alert suggests, and the switches for pushes on this device — this screen exists on the phone only |
+| **Journal** | who did what on the host, when and how it ended, with more loaded as you go — see [The journal](Journal) |
 | **Devices** | what has access to the panel, and how to take it away |
 | **Settings** | what the panel is running with — read-only, and it says what changing each thing would cost |
 | **Sign-in** | a passkey for a known device, an enrolment code for a new one, and a token where a passkey cannot work at all |
 
-## Two things that are not obvious
+## Three things that are not obvious
 
-**The settings screen does not edit anything.** The list is shown read-only:
-the cost of changing these differs from "right away" to "recreate the
-container", and one identical button would deceive the human.
+**The settings screen does not edit anything.** The list is read-only: the cost
+of changing these differs from "right away" to "recreate the container", and one
+identical button would deceive the human.
+
+**A button that cannot work says why.** An action the executor on this host has
+never heard of greys out and explains itself; an action that works says nothing
+beyond its icon.
 
 **A session question takes the bottom of the screen** while the session is
-asking, because that is the one thing on the phone that somebody is waiting on.
+asking, because that is the one thing on the phone somebody is waiting on.

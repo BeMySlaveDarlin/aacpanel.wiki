@@ -25,12 +25,12 @@ from that list.
 
 The same numbers stand as widgets — by hour, today, cache efficiency, top
 projects, models and subagents, tools — and a click opens the breakdown behind
-one. That breakdown drills:
-
-**contours → groups → projects → conversations → the directories underneath**
+one. It opens on projects, or on conversations where the way in was a column of
+the chart, and drills down to the conversations and, for what belongs to no
+project, to the directories underneath.
 
 A directory that is on no map is not hidden; it is counted apart, as **outside
-the map**.
+the map**, and that row stands even at zero so the parts add up to the whole.
 
 Two of the cuts answer questions the rest cannot. **Models and subagents**
 separates what the main conversation spent from what it handed out, so an
