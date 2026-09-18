@@ -45,7 +45,10 @@ A project is the row a session is opened from. It holds:
 
 - the **directory** the session works in;
 - the **session name** — what tmux and the panel call it;
-- the **launch parameters** laid over the contour's.
+- the **launch parameters** laid over the contour's;
+- the **base branch** a review of this project is measured against
+  ([The repository](The-repository)). Left empty it is not a choice: the screen
+  offers `main` as its own default rather than writing an answer nobody gave.
 
 Projects can be created from the panel (`project.create`) inside the roots the
 executor is allowed to touch; a path outside them, or a symlink leading outside,

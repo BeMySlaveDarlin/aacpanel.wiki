@@ -16,6 +16,7 @@
 - [Artifacts](Artifacts)
 - [Dictation](Dictation)
 - [The session terminal](Terminal)
+- [The repository of a project](The-repository)
 
 **The machine**
 - [Containers and the machine](Containers-and-the-machine)

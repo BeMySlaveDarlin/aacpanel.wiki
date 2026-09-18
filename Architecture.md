@@ -81,6 +81,25 @@ the unix socket, and the executor matches it against a closed list. See
 - **Token usage** is a separate round, on demand, one at a time: the parsing
   runs into the processor of the machine being watched.
 
+## Reading a repository
+
+- **Git runs in the collector**, because reading a repository is reading and the
+  service has no rights on the host. What comes back is raw: a list of changed
+  files, one directory, one blob, the diff of one file. The cutting into hunks
+  and the colouring happen in the service, where a mistake costs a redraw rather
+  than a shell command.
+- **One list of changes** holds the commits of the branch, the working tree and
+  what git does not know about yet. The tree on a screen and the run of diffs
+  under it are the same set of files; counted twice they come apart.
+- **Every window carries the revision it was read at** — the head, the merge
+  base and the ids of the tracked files. A window asked for under a revision the
+  repository has moved past comes back stale rather than stitched onto an older
+  list.
+- **Colour travels as spans**: a run length and a class number, not html. The
+  same file as html is six to ten times its own size on the wire.
+- **Git is asked in one language** whatever the host speaks: its output is read,
+  not shown, and a reply parsed by its words comes apart under a translation.
+
 ## The front end
 
 **There is no npm in the project.** preact, htm, uPlot and xterm lie as files in
