@@ -6,7 +6,7 @@ card says which of the two it came from.
 
 | Parameter | What it does |
 |---|---|
-| **model, effort** | what the session thinks with; left empty, claude decides. The list is the panel's own, and beside each alias stands the model behind it with the size of its window |
+| **model, effort** | what the session thinks with; left empty, claude decides. The list is the panel's own, and beside each alias stands the model behind it with the size of its window. Ultracode is not among the efforts: claude does not take it at launch and starts at its default effort, so a live session takes it from the composer |
 | **permission mode** | what the session asks about — see [Permission modes](Permission-modes) |
 | **remote control** | claude's own remote control, on only where the map says so: a switch shown as off must not turn itself on at the launch |
 | **finalize at** | a percentage of the context window; on its own it does nothing, it needs the guard hook in the account — see [When a session restarts itself](Restarting-a-session) |
