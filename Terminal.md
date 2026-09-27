@@ -1,7 +1,7 @@
 # The session terminal
 
-The terminal attaches to the tmux window a session lives in and gives raw input
-into it. That is a **bypass of the confirmation gate**: everything else in the
+The terminal attaches to the tmux window a console session lives in and gives
+raw input into it. That is a **bypass of the confirmation gate**: everything else in the
 panel goes through a checked list of actions, and this does not.
 
 Hence the rules around it.
@@ -14,6 +14,22 @@ Hence the rules around it.
 - **On the local network and tailscale listeners it follows the same setting.**
 - **The panel journals that a terminal was connected to, never the bytes typed
   in it.** Passwords get typed in a terminal.
+
+## A session in the feed has no terminal
+
+A session on the stream is `claude -p` under a holder: there is no screen to
+attach to and no window the host could show. Where a project lives in the feed,
+the terminal and the feed in the conversation header are a pair of views — the
+feed is the session on the stream, the terminal is the console, and pressing the
+terminal moves the session to the console. The window button does the same and
+opens a window on the host in one action. See
+[Sessions on the stream](Sessions-on-the-stream).
+
+The move back is refused while a terminal outside the panel shows the console —
+a window on the host, an ssh attached to its tmux, or a terminal of its own when
+it runs outside tmux: the conversation would end under the eyes of whoever reads
+it there. The pair then only picks what to watch the console with. The panel's
+own terminal does not hold a session in the console.
 
 ## What it is good for
 

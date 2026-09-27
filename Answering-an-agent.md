@@ -10,26 +10,50 @@ into a session on your behalf.
 | What | The action behind it |
 |---|---|
 | write a message | `session.send` |
+| take back a message still waiting in the queue, or take it back into the composer to edit — in the feed | `session.unqueue` |
 | answer an `AskUserQuestion` card — with an option or in your own words | `session.answer` |
 | dismiss a question | `session.dismiss` |
 | answer a permission prompt | `session.permit` |
+| close a screen the session put up by itself, so that what is typed next reaches the conversation | `session.escape` |
 | stop the turn | `session.stop` |
 | stop a piece of background work or a subagent | `task.stop`, `agent.stop` |
 | send a file | `session.file` |
 | send a slash command from a closed list | `session.command` |
+| pick the model, the effort or the permission mode from the session's list | `session.set` |
+| reconnect, enable or disable an MCP server — in the feed | `session.mcp` |
+| rename the session — in the feed | `session.rename` |
+| switch Remote Control on or off | `session.remote` |
+| move the session between the console and the feed | `session.switch` |
 | open a window on the host desktop | `window.open` |
-| close, restart or kill the session | `session.close`, `session.restart`, `session.kill` |
+| close or kill the session | `session.close`, `session.kill` |
+| restart the machine's home session | `session.restart` |
 
 Answering a question and dismissing it are **different actions**, because their
 consequences differ. A file is a kind of its own rather than a field inside a
 message, so that an executor too old to send files says so instead of silently
 throwing the file away.
 
+A project session is not restarted from here: it asks for its own restart, and
+comes back as its project — see [When a session restarts itself](Restarting-a-session).
+
+A question aside — `/btw` — is not an action. On the stream claude answers it
+from what the conversation holds and writes neither the question nor the answer
+into it; the answer comes back to the one who asked and is kept nowhere.
+
 ## The question card
 
 A session reports a question through the question hook, and the card carries the
-options as the console numbers them. Answering on the phone is answering in the
-console.
+options. How it is answered depends on where the session lives.
+
+**In the console** the options are the ones the terminal numbers, and answering
+on the phone is pressing keys in the console. A note beside a pick is refused:
+the terminal dialog has no field for one.
+
+**In the feed** a question is a request with an id, and the answer is a reply to
+it — structure, not keys. A free answer and "discuss" are open whatever the
+layout, a note can go beside a pick, and a permission shows the tool's whole
+input rather than what fits a screen. An answered permission stays in the feed
+as a card, drawn like an answered question.
 
 Permission prompts arrive the same way, with the command in full and the reach
 of the middle answer spelled out — see [Permission modes](Permission-modes).

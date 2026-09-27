@@ -39,7 +39,10 @@ already enrolled, and a value like that is not hidden in the code.
 
 The "contour → group → project" map is set up from the phone after signing in,
 on the profiles screen: until there is a first contour the projects screen is
-empty, and creating one is the first thing done there. See [The map](The-map).
+empty. The contour is taken from an account the machine already has — the
+screen lists the accounts the map has no contour for; only a machine with no
+contour router takes one typed by hand, with its paths. Then a group and a
+project. See [The map](The-map).
 
 ## What cannot be checked with a command
 

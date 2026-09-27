@@ -11,12 +11,12 @@ Only the service writes to the database. The executor does not reach it at all.
 
 | Group | Tables |
 |---|---|
-| **the map** | `profiles`, `profile_groups`, `profile_projects` |
+| **the map** | `profiles`, `profile_groups`, `profile_projects`, `profile_journal` (every change of the map, field by field, with who made it) |
 | **history of the machine** | `metrics_host_*`, `metrics_container_*`, `metrics_disk_*`, `metrics_net_*`, `sessions_*` — raw, by minute, by hour |
 | **watching** | `rules`, `alerts`, `probes`, `probe_results` |
 | **usage** | `usage_sessions`, `usage_1h`, `usage_events_1h`, `usage_tools_1h`, `usage_scan` |
 | **people and devices** | `owner`, `devices`, `enroll_codes`, `push_keys`, `push_subscriptions`, `push_state` |
-| **the panel's own** | `actions` (the journal), `session_views`, `brief_draft`, `hosts`, `disk_hidden`, `partition_config`, `rollup_state`, `schema_version` |
+| **the panel's own** | `actions` (the journal), `session_views`, `brief_draft` (the answers to a brief while they are typed), `review_draft` (the notes on a branch while they are written), `hosts`, `disk_hidden`, `partition_config`, `rollup_state`, `schema_version` |
 
 ## Metrics are partitioned
 

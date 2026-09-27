@@ -16,23 +16,27 @@ project. Self-hosted under MIT: no account of ours, no plan, no server of ours.
 | You want to | Read |
 |---|---|
 | put it on a machine | [Install](Install), then [First sign-in](First-sign-in) |
-| open your first session | [The map](The-map) and [Launch parameters](Launch-parameters) |
+| open your first session | [The map](The-map), [Settings of the map](Settings-of-the-map) and [Launch parameters](Launch-parameters) |
+| keep a session in the feed rather than a terminal | [Sessions on the stream](Sessions-on-the-stream) |
 | know what every screen shows | [Screens on the phone](Screens-on-the-phone), [The desktop](The-desktop) |
 | work with an agent from the phone | [Answering an agent](Answering-an-agent), [Permission modes](Permission-modes) |
 | know where the tokens went | [Usage](Usage) |
 | see what the panel did on the host | [The journal](Journal) |
 | understand how it is built | [Architecture](Architecture) |
 | reach it from outside | [Network and access](Network-and-access) |
+| update it | [Updating](Updating) |
 | change something in it | [Development](Development) |
 
 ## What it does
 
 | Screen | What is on it |
 |---|---|
-| **Sessions** | live sessions and how full the context is; the conversation as a feed — messages, thinking, tool calls, subagent messages, attachments; the composer, typed or dictated; question cards, permission prompts, stopping a turn; slash commands; the session terminal; a window on the host desktop; an archive of closed conversations, with resume |
+| **Sessions** | live sessions and how full the context is, each in the console (tmux) or the feed (`claude -p` under a holder), moved between the two; the conversation as a feed — messages, thinking, tool calls, subagent messages, attachments; the composer, typed or dictated; question cards, permission prompts, stopping a turn; the model, the effort and the mode picked from a list; slash commands; the session terminal; a window on the host desktop; an archive of closed conversations, with resume |
+| **Repository** | the code of a session's project: the changes of its branch, the files, a file with its diff or with who wrote each line and in which conversation, and notes on lines handed to the session |
+| **Briefs** | long pieces a session published with questions in them, read and answered at whatever length it takes |
 | **Containers** | the "stack → containers" tree with processor, memory and size on disk; logs, start and stop, a whole stack up and down |
 | **Machine** | processor, memory, disks, network, top processes, checks on ports and external services; history rolled up by minute and by hour, charts from half an hour to a month |
-| **Profile map** | "contour → group → project": where sessions may be opened, with what parameters, in which claude account |
+| **Profile map** | "contour → group → project": where sessions may be opened, with what parameters, in which claude account; a settings page for each, the command of the next launch, and a journal of changes |
 | **Usage** | transcripts broken down: what went out over a day, by model, by tool, by account, by session |
 | **Alerts** | rules with thresholds, pushes to devices (Web Push, VAPID), acknowledged from the screen |
 | **Journal** | everything the panel did on the host: who, when, from which device, how it ended |
@@ -63,7 +67,7 @@ executor runs programs — so transcripts are closed to it. The whole of it is i
 | Linux with systemd | there is nothing to install |
 | docker + compose v2 | there is no panel |
 | Go | not a single action on the host |
-| tmux | no session will open |
+| tmux | no session will open, in the console or in the feed |
 | python3 | every screen is empty |
 | jq | the subscription percentages in the header are empty |
 | claude | there is nothing to show |

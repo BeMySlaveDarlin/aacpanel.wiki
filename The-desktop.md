@@ -13,10 +13,10 @@ the full width.
 **The header**, left to right: the host name (it opens the settings), the logo
 that goes back to the home screen, the sections — sessions, containers,
 machine, devices, briefs — the buttons of the right panels of the current
-section, three gauges of the host, and on the right: the count of open alerts,
-a chip that names what has gone silent (the collector, docker, the map, a
-snapshot older than two minutes), the route chip, the zoom, the theme and the
-way out.
+section, three gauges of the host, and on the right: a chip that names what has
+gone silent (the collector, docker, the map, a snapshot older than two minutes),
+the route chip, the zoom, the bell with the count of open alerts — it opens
+**Alerts** — the theme and the way out.
 
 **The keyboard.** `Escape` closes the right panel or a layer; in the sessions
 section `1`–`9` open a session by its number in the list and the arrows walk it.
@@ -43,8 +43,16 @@ Not a desk of windows but a grid of widgets, twelve columns wide:
 bar, the project, what the session last did and what it is waiting on; sessions
 still coming up are counted in seconds. The foot of the column carries the
 subscription limits of every contour shown. The right panel offers the
-**archive** (asked for one contour at a time, with resume), the **map of
-projects**, and the **journal**.
+**archive** (asked for one contour at a time, with resume), the **projects**,
+and the **journal**.
+
+**The settings of the map** open from the projects as three columns over the
+panel: the tree of contours and their groups, the page of the contour or the
+group picked in it, and the page of a project picked on the group — or the
+journal of the map. Each page keeps its own draft and bar, and a pick that would
+replace a page with unsaved changes asks first. A project dragged from the
+group's page onto a group of the tree moves there. See
+[Settings of the map](Settings-of-the-map).
 
 **Containers.** The left column lists the stacks with a segmented bar of running
 of total and the docker footprint underneath; the centre is the chosen stack —
@@ -57,8 +65,8 @@ consumers. The top table mixes two natures on purpose and says so: containers
 are an average and a peak over the hour, host processes are what is happening
 right now. The right panel lists the host processes.
 
-**Devices** and **briefs** are the same screens the phone shows, drawn full
-width.
+**Devices**, **briefs** and **alerts** are the same screens the phone shows,
+drawn full width.
 
 ## The usage breakdown
 
@@ -109,8 +117,8 @@ which opens **by default** here rather than on request.
 
 ## What is on the phone and not here
 
-The alerts screen with its acknowledgement and its push switches — the desktop
-has the count in the header and nothing behind it. The journal as a page that
-loads more, rather than a panel of the last sixty rows. The triage of loose
-directories on the profiles screen. And the settings, which here are a modal
-over the interface rather than a page of their own.
+The journal as a page that loads more, rather than a panel of the last sixty
+rows. The full triage of loose directories on the profiles screen — here the
+page of a group offers the directories lying next to its projects. And the
+panel's own settings, which here are a modal over the interface rather than a
+page of their own.

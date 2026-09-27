@@ -6,27 +6,67 @@ keystroke right now, and a guess that lands in an open dialog is an answer given
 blind.
 
 So the guard lives **inside** the session as a `Stop` hook and speaks at the end
-of a turn, when nothing can be open: past the threshold the session finalizes
-what it was doing and restarts itself through the restart skill. The turn after
-the block is the finalization and is never blocked again; a session that ignored
-it is told again at the end of its next turn.
+of a turn, when nothing can be open: past its cap the session puts its work on
+disk and restarts itself through the restart skill. The turn after the block is
+the finalization and is never blocked again; a session that ignored it is told
+again at the end of its next turn.
 
-## Where the threshold is set
+## Three settings of the map
 
-- in the **launch parameters** of the contour or the project, which put
-  `AACP_FINALIZE_AT` into the session's environment;
-- or in the project's own claude settings, for a session started by hand.
+They sit in the launch parameters of a contour or a project, like any other,
+and a project's value lies over its contour's. None of them is passed to claude:
+the host reads them.
 
-Where the hook is not installed the field does nothing at all. The hook is
+| Setting | Default | What it does |
+|---|---|---|
+| **Context cap** | 80% | the share of the model's window a session works up to, from 50 to 95 |
+| **Auto restart** | off | past the cap the session wraps up and starts afresh in the same place, with the project's parameters |
+| **Message after a restart** | `Continue` | the first message of the session a restart brings up, in place of the project's opening message |
+
+**The cap alone restarts nothing.** It is the point to wrap up: the prompt stamp
+names it in every prompt as `finalize from 160k`, a number of tokens beside the
+share of the window, and raises `CONTEXT past the cap` once the session is over
+it. The session, or the person, decides what to do. Only with Auto restart on
+does the hook stop the session at the end of a turn.
+
+## How the host knows
+
+The service hands the executor the cap and the switch of every project and
+contour the map knows — at its start, after every change of the map and every
+few minutes — and the executor keeps them in
+`~/.local/state/aacpanel/guards.tsv`, a line a place. The hook and the stamp
+read that file; neither talks to the panel.
+
+A session's place is the project directory claude names for its hooks, not the
+working directory, which follows every `cd` of the agent. The closest place
+above it wins, so a project inside its contour's tree has its own cap. A session
+started by hand in a project directory is guarded like one the panel brought up,
+and a change in the panel holds from the next turn.
+
+The fill comes from the collector's snapshot, the same one the stamp reads. A
+model whose window is not known does not trigger the hook.
+
+Where the account has no hook, Auto restart does nothing at all. The hook is
 `deploy/claude/context-guard.py` — see [Hooks and scripts](Hooks-and-scripts).
 
-## What a restart keeps
+## What a restart does
 
-A restart keeps the name and the directory and comes back with an empty
-context; the old conversation stays in the archive and opens from there.
+The restart skill asks the panel over its local listener to restart the session
+by its conversation. The session is closed the gentle way — the transcript is
+complete — and a new one comes up with an empty context; the old conversation
+stays in the archive and opens from there.
 
-**The machine's home session is restarted and never closed.** It is the one the
-panel lives beside, and its launch is fixed by its directory and its name. A
-project session is closed here and opened again from the map instead, because
-its launch parameters live there: a restart without them would quietly bring it
-up in another setup, possibly under another account.
+**A project session comes back as its project.** The service finds the project
+by the session's directory and starts it with the project's launch, under the
+project's contour, with the message after a restart as its first. A restart
+without them would bring the session up in another setup, possibly under
+another account.
+
+**A session no project holds** is restarted only if it is the machine's home
+session — the one the panel lives beside, whose launch is fixed by its
+directory and its name. The restart button in the panel is on that one; a
+project session asks for its own restart.
+
+**Without the local listener** a session in the feed cannot restart itself: its
+pipes belong to its holder, and only the panel reaches them. A session in the
+console then restarts in its own tmux pane, without the map's parameters.

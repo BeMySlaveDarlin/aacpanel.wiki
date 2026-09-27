@@ -38,7 +38,8 @@ make check
 A red `make check` is a reason not to send the change, not a "we will fix it
 later".
 
-**Forty tests are skipped without a database.** Give them one:
+**The tests with a database are skipped without one** — well over a hundred of
+them. Give them one:
 
 ```bash
 AACP_TEST_DSN="postgres://user:pass@127.0.0.1:5432/db?sslmode=disable" make check
@@ -46,9 +47,11 @@ AACP_TEST_DSN="postgres://user:pass@127.0.0.1:5432/db?sslmode=disable" make chec
 
 Without the variable they are skipped *silently*, which reads as a green run.
 
-**`check` stops at the target that failed.** If `test` goes red, `agent-test`,
-`agent-confined`, `delivery-test` and `vuln` do not run at all — catch them up
-by hand.
+**`check` does not stop at the target that failed.** `front` goes first, since
+the front-end tests read the bundle; the rest run side by side (`make -j`) with
+their output kept apart per target (`--output-sync=target`), so the run lasts as
+long as its longest part and a red target does not keep the others from saying
+what they found.
 
 ## Fixtures: the front end is tested in a real engine
 

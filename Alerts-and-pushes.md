@@ -3,7 +3,9 @@
 ## What raises a push
 
 A session asking a question, calling you to it, publishing a brief, waiting
-longer than it should, finishing a turn that ran long, or ending; a container
+longer than it should, finishing a turn that ran long, or ending outside the
+panel — a session in the feed that ends so means its holder or its claude died,
+and the push names the conversation to resume from the archive; a container
 that fell or went unhealthy, a whole stack gone dark, a check that stopped
 answering, a rule tripping its threshold, a subscription burning past its own.
 

@@ -42,13 +42,18 @@ the right to run programs.
                   ▼       ▼          ▼          ▼
           socket-proxy  snapshot  chat.sock  sock / term.sock
            (GET-only)  state.json usage.sock
+                                  review.sock
                   │       ▲          ▲          ▲
                   ▼       │          │          │
             docker.sock   └── aacpanel-agent    └── aacpanel-exec
                                  (host)                (host)
+                                    │  ◄── seen.sock ───  │
                                     │                     │
                             /proc, claude           docker, tmux, claude,
-                            transcripts, ask.sock   the terminal window
+                            transcripts;            the terminal window,
+                            ask, brief, page,       the holders of the
+                            notify.sock for the     stream sessions
+                            scripts of sessions
 ```
 
 **The snapshot.** The collector writes the state of the machine as a file into
@@ -60,12 +65,56 @@ runtime directory, not in the state directory: the latter is mounted into the
 service, and a session's question would become data the panel accepts from
 whatever sticks out into the internet.
 
+**The delivery socket.** The executor has no access to transcripts, yet typing
+into a console is blind without them. It asks the collector over `seen.sock`
+whether the message landed, whether the turn is over, which mode the session
+was last in — and gets a fact back, never a line of the conversation.
+
+**Questions beside the actions.** The service also asks the executor things over
+the action socket — what it can do here, a session's permission, window, models,
+MCP servers, status, commands, screens of settings, a question aside. A question
+changes nothing and goes to no journal, and its list is closed like the list of
+actions. The one that writes is the context guards: the executor keeps the cap
+and the Auto restart of every place of the map in
+`~/.local/state/aacpanel/guards.tsv` for the hook and the prompt stamp.
+
 ## The path of an action
 
 A button on the phone becomes a **structure**, not a string for a shell: the
 service validates it, writes it to the journal, hands it to the executor over
 the unix socket, and the executor matches it against a closed list. See
 [The executor](The-executor).
+
+## Sessions on the stream
+
+A session is kept one of two ways, chosen in the map. **In tmux** it is a
+terminal: text goes in as keystrokes, a question is read off the screen and
+answered with keys. **On the stream** it is `claude -p` with stream-json on both
+pipes: a message is a line of JSON, a question and a permission are requests
+with an id, and an answer is a reply to that id.
+
+The pipes need a process that outlives the executor and the panel, the way the
+tmux server does for a terminal: **the holder**, the executor's own binary in
+its holding mode, started by the launcher in place of `tmux new-session`. It
+lets out a narrow slice: a socket that answers the executor with the state of
+the session and the requests waiting for a person, passing only a closed list of
+control requests, and a state file the collector reads. The feed is still read
+off the transcript. A session moves between the two with `session.switch`,
+between turns and never under an open request. See
+[Sessions on the stream](Sessions-on-the-stream).
+
+## The map
+
+What a session of a project starts with is a **schema** in the code: each launch
+parameter says where it may be kept, what its options mean, what an absent value
+leaves to and when a running session takes a change. The screens are drawn from
+it and the launcher reads exactly its keys. An effective value carries its layer
+— the project, the contour, the account's `settings.json`, the panel's default
+or claude. A save refuses what the launcher would refuse, a draft is answered
+with the command it would run before it is written, a group is a shelf rather
+than a level, and the map keeps a journal of its own from which a deleted
+project is taken back. A contour stands for an account the host already has.
+See [Settings of the map](Settings-of-the-map).
 
 ## Collection
 
@@ -119,9 +168,11 @@ works offline as far as that makes sense.
 - **Control of other machines.** Only its own host.
 - **`POST` on the socket-proxy.** Never: that is where the point of the split
   disappears.
-- **Editing settings from the screen.** The list is shown read-only: the cost of
-  changing them differs from "right away" to "recreate the container", and one
-  identical button would deceive the human.
+- **Editing the panel's own settings from the screen.** The list of `host.env`
+  and `.env` settings is shown read-only: the cost of changing them differs from
+  "right away" to "recreate the container", and one identical button would
+  deceive the human. The map of contours, groups and projects is edited from the
+  screen; that is data, not the panel's setup.
 - **Power and the graphics card.**
 - **A task registry.** It lives as a claude plugin; on somebody else's install
   the buttons would honestly answer "not found".

@@ -42,11 +42,15 @@ shows itself long before the bill does.
 
 A session is placed by the **directory it works in**, matched against the paths
 of the map: the longest project path wins, then the more specific contour
-prefix. It is not placed by the name of its account.
+prefix. It is not placed by the name of its account. A session in a git
+worktree kept beside its repository counts toward the project of the main
+checkout: the collector notes which repository a worktree belongs to while the
+disk can still tell, since a worktree is on no map and may be gone by the time
+anyone asks.
 
 That distinction matters on a machine with several accounts. The contour a
 record carries is the name the machine gives the account — the directory of its
-configuration, as the wrapper registry spells it — while a profile of the map
+configuration, as the wrapper registry spells it — while a contour of the map
 carries the name a person typed into the panel. The two are the same word only
 by chance.
 

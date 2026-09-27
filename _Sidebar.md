@@ -4,12 +4,15 @@
 - [Install](Install)
 - [First sign-in](First-sign-in)
 - [The map: contour, group, project](The-map)
+- [Settings of the map](Settings-of-the-map)
 - [Launch parameters](Launch-parameters)
+- [Updating](Updating)
 
 **Everyday**
 - [Screens on the phone](Screens-on-the-phone)
 - [The desktop](The-desktop)
 - [Answering an agent](Answering-an-agent)
+- [Sessions on the stream](Sessions-on-the-stream)
 - [Permission modes](Permission-modes)
 - [When a session restarts itself](Restarting-a-session)
 - [Briefs](Briefs)

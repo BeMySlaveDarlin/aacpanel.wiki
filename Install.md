@@ -46,15 +46,16 @@ claude account, `loginctl enable-linger` for your user.
 - **The executor is built by hand** and does not travel with the image: after an
   update that adds an action, rebuild it or the button will answer "unknown
   action" — see [The executor](The-executor).
-- **`AACP_TEST_DSN`** (step 2.6) is only for running the tests; without it forty
-  tests with a database are skipped silently.
+- **`AACP_TEST_DSN`** is only for running the tests; without it every test with
+  a database is skipped silently — see [Development](Development).
 
 ## Updating
 
-`git pull`, rebuild the image, `docker compose up -d`, rebuild the executor,
-restart the agent. Migrations are applied when the image starts; an applied file
-is untouchable, and editing one parts it from the database — see
-[Database](Database).
+The whole stack, every time — see [Updating](Updating): `git pull`, rebuild the
+image and bring it up, build the executor beside itself and rename it into
+place, restart it, restart the collector. Migrations are applied when the image
+starts; an applied file is untouchable, and editing one parts it from the
+database — see [Database](Database).
 
 ## Removing it
 

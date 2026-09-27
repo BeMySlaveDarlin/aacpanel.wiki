@@ -1,24 +1,71 @@
 # Launch parameters
 
-A contour and a project each hold the parameters the panel passes claude. The
-project's are laid over the contour's **field by field**, and every row on the
-card says which of the two it came from.
+A contour and a project each hold the parameters a session of the project
+starts with. The project's are laid over the contour's **field by field**; the
+group is a shelf and adds no level of its own. What the rows are, what their
+options mean and when a running session takes a change is one schema in the
+code, and the settings pages are drawn from it — see
+[Settings of the map](Settings-of-the-map).
 
-| Parameter | What it does |
+## Where a value comes from
+
+Every row says which layer gave its value, from the strongest:
+
+| Layer | What it is |
 |---|---|
-| **model, effort** | what the session thinks with; left empty, claude decides. The list is the panel's own, and beside each alias stands the model behind it with the size of its window. Ultracode is not among the efforts: claude does not take it at launch and starts at its default effort, so a live session takes it from the composer |
-| **permission mode** | what the session asks about — see [Permission modes](Permission-modes) |
-| **remote control** | claude's own remote control, on only where the map says so: a switch shown as off must not turn itself on at the launch |
-| **finalize at** | a percentage of the context window; on its own it does nothing, it needs the guard hook in the account — see [When a session restarts itself](Restarting-a-session) |
-| **environment, arguments** | variables for the session's own environment and extra arguments for claude |
-| **opening message** | goes out as the first message right after the launch, to a new session and to a resumed one alike |
+| **project** | the project's own value |
+| **contour** | the contour's default for its projects |
+| **account** | the `settings.json` of the contour's account — the model, the effort and the default mode; the panel reads it and never writes it |
+| **panel** | the panel's own default, where it has one — the context cap and the message after a restart |
+| **claude** | nothing sets it, and the row says what that leaves to |
 
-## The opening message
+The account layer is shown, not passed: claude reads its own settings, and
+putting them on the command line would pin a project to what the account said
+on the day of the launch.
 
-An opening message set on a contour reaches every project under it. A project
-that should open into an empty conversation cancels it with an empty one of its
-own, and the card says the profile intent is **cancelled** rather than showing
-nothing.
+## The parameters
+
+| Parameter | What it does | A running session takes a change |
+|---|---|---|
+| **Where it lives** | **Console** — a terminal in tmux, the panel types keys and reads the screen; **Feed** — `claude -p` under a holder, answered with structure, no window on the host. See [Sessions on the stream](Sessions-on-the-stream) | on a move between the two |
+| **Model, Effort** | what the session thinks with. The list is the panel's own, and beside each alias stands the model behind it with the size of its window. Ultracode is not among the efforts: claude does not take it at launch, so a live session takes it from the composer | now |
+| **Permissions** | what the session asks about — see [Permission modes](Permission-modes). The two modes that stop a session asking at all are kept if set on the host, never offered | in the feed now, in the console at the next start |
+| **Remote Control** | claude's bridge to claude.ai, on only where the map says so. A console gets it as a flag of the start, a feed session from its holder right after the handshake | now |
+| **First message** | goes out right after the start, to a new session and to a resumed one alike | at the next start |
+| **Context cap** | the share of the model's window a session works up to, 50–95%, 80 where nothing is said | now |
+| **Auto restart** | past the cap the session wraps up and starts afresh with the project's parameters | now |
+| **Message after a restart** | the first message of the session a restart brings up; `Continue` where nothing is said | now |
+| **Environment** | variables for the session's environment, merged key by key; the ones that would move the session into another account are refused | at the next start or on a move |
+| **Extra arguments** | added to the end of the claude command, a word each; the project's list replaces the contour's. Flags the panel sets from its own parameters are refused | at the next start or on a move |
+
+The context cap, Auto restart and the message after a restart are **not passed
+to claude**: the host reads them from what the executor keeps of the map — see
+[When a session restarts itself](Restarting-a-session).
+
+## The command, before anything starts
+
+The settings page of a project shows, at its top, the command its next launch
+runs — built word by word by the launcher's own code, with every word tied to
+the parameter that put it there and the launcher's warnings beside it. For a
+session in the feed it also says what the holder does past the handshake:
+Remote Control on, the first message. A draft is answered the same way before
+it is saved, so the line changes as the rows do.
+
+**A save refuses what the launcher would refuse.** A value outside the schema,
+an argument the panel sets itself, a variable that routes into another account —
+the bar at the foot holds the save with the reason.
+
+**After a save, the running sessions are offered the change.** For each session
+of the project the page lists what it can take right away and by which action —
+the model, the effort, the mode in the feed, Remote Control, a move between the
+console and the feed — and what waits for its next start. Nothing is applied
+unasked.
+
+## The first message
+
+A first message set on a contour reaches every project under it. A project that
+should open into an empty conversation cancels it with an empty one of its own,
+and its row says **none** from the project rather than showing the contour's.
 
 One case drops it: a session started outside the route its contour holds. The
 first message would then start work in another account, so it is not sent and
@@ -39,7 +86,6 @@ the launch report says why.
 
 ## Where the parameters end up
 
-They are arguments to claude and variables in the session's environment —
-nothing is written into the account's settings. That is the reason a model set
-in the panel's card wins over the same field in `settings.json`: it is on the
-command line.
+They are arguments to claude and variables in the session's environment — the
+map writes nothing into the account's settings. That is why a model set in the
+map wins over the same field in `settings.json`: it is on the command line.

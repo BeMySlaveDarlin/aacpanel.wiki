@@ -18,7 +18,36 @@ about yet is there too — a new file is the most interesting thing in a review,
 and a tree that hides it lies.
 
 **A file** is read in windows of two hundred lines, with the next one a tap away
-rather than a scroll that never ends. It is shown as a file or as its diff.
+rather than a scroll that never ends. It is shown as a file, as its diff, or
+with the commit that last wrote each line beside it.
+
+On a phone it is a page at a time — the run, then one file. At a desk the same
+pieces stand side by side: the code in the middle, the directory in a panel
+beside it, and the open files as tabs above.
+
+## A line leads to its conversation
+
+A session leaves its own name in a trailer of the commits it writes
+(`Claude-Session:`), and that name is the address of the conversation. So the
+commit beside a line opens the conversation it was written in. A commit without
+the trailer was written by hand, and no conversation is guessed for it; a line
+nobody has committed yet is marked as the working tree's.
+
+## Notes on lines
+
+A branch is reviewed by writing notes on its lines, and the session is handed
+them. The notes are kept by the panel while they are being written, the way the
+answers of a brief are — a reload, a locked phone, a move from the sofa to the
+desk, and what was written is still there. When the reading is sent, it goes out
+as a file on a shelf of the host, and the session is told its path through its
+composer: a session finds a path, not a wall of quotes.
+
+Every note carries the text of its line. A branch moves while it is being read,
+so a number alone stops meaning anything the moment somebody commits above it:
+the text identifies the line, the number says where to look first, and three
+lines is as far as it looks. Further than that is different code wearing the
+same words, and such a note is set apart as outdated rather than dropped onto a
+stranger.
 
 ## What the screen tells you
 
@@ -44,12 +73,19 @@ again.
 
 ## What it does not do
 
-It does not write. Nothing on this screen changes a file, stages anything or
-touches a branch: the panel reads a repository, and the session that owns it is
-the one that writes.
+It does not write to the project. Nothing on this screen changes a file, stages
+anything or touches a branch: the panel reads a repository, and the session that
+owns it is the one that writes. The one thing it writes at all is the file of a
+reading, on the host's shelf, never in the project.
 
-A project that keeps no repository says so plainly — a project can be a shelf of
-notes or a stand, and there is nothing there to compare.
+## Without git
+
+A directory that is not a repository is a state of the screen, not a failure — a
+project can be a shelf of notes or a stand. Its tree, its files and a search by
+name are read off the disk. What belongs to a branch — the changes, a diff, the
+base, a commit, the notes — is left out rather than drawn empty. A search walks
+the disk breadth first under a ceiling of names and of seconds, skips the
+directories tools fill, and says when it stopped short.
 
 ## Where the work happens
 
