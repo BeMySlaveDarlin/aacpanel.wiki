@@ -74,10 +74,14 @@ A deleted project can be taken back from the journal of the map — see
 
 ## Two rules worth knowing before you name things
 
-**Two projects of the same name in different contours want different session
-names.** A session name is the machine's, not the contour's: tmux keeps one
-namespace for all of them. A session started while a namesake is alive comes up
-as `name-2`, and the conversation you were looking for is the other one.
+**Two projects never answer to one session name.** A session name is the
+machine's, not the contour's: tmux keeps one namespace for all of them, and a
+project with no session name of its own answers to the name of its directory — so
+`Work/ai-platform` and `Algo/ai-platform` collide even under different labels. A
+save that would make two projects answer to one name — a new project, a changed
+name or directory, a deleted project taken back — is refused with the project
+that holds it; give one of them a session name of its own. A pair already in the
+map stays editable until one of them is renamed.
 
 **Renaming a contour is safe.** The panel asks for a contour by the identity of
 its map entry and never by the label on the screen, so the conversations stay
