@@ -29,6 +29,12 @@ share of the window, and raises `CONTEXT past the cap` once the session is over
 it. The session, or the person, decides what to do. Only with Auto restart on
 does the hook stop the session at the end of a turn.
 
+**With Auto restart on, the context is not a topic.** The stamp names the cap as
+`auto restart at 160k` and says to leave it out of replies, raises no alarm past
+it, and does not speak up between prompts as the context grows. The hook tells
+the session to wrap up and restart silently — not a word to the person about the
+context, the cap or the restart, nor that the next session will continue.
+
 ## How the host knows
 
 The service hands the executor the cap and the switch of every project and

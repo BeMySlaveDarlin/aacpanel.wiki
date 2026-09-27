@@ -13,7 +13,7 @@ installed on its own.
 
 | Hook | Event | What it gives |
 |---|---|---|
-| `deploy/claude/prompt-stamp.py` | `UserPromptSubmit`, `PostToolBatch` | every prompt arrives with today's date, how full the context is and where the project's context cap falls in the window (`finalize from 160k`, and `CONTEXT past the cap` once it is over), the limits of the account and the load of the machine |
+| `deploy/claude/prompt-stamp.py` | `UserPromptSubmit`, `PostToolBatch` | every prompt arrives with today's date, how full the context is and where the project's context cap falls in the window (`finalize from 160k`, and `CONTEXT past the cap` once it is over; with Auto restart, `auto restart at 160k` and no alarm), the limits of the account and the load of the machine |
 | `deploy/claude/cost-snapshot.py` | `Stop`, `SubagentStop` | a line per turn into the account's own `logs/cost.jsonl`: where the tokens went |
 | `deploy/claude/artifact-copy.py` | `PostToolUse` on `Artifact` | the panel keeps a copy of every page a session publishes — see [Artifacts](Artifacts) |
 | `deploy/claude/brief-waiting.py` | `SessionStart` | a session starting in a project where a brief is answered and unsent hears about it, since the session that asked is usually gone by then |
