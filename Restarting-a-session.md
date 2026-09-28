@@ -21,7 +21,7 @@ the host reads them.
 |---|---|---|
 | **Context cap** | 80% | the share of the model's window a session works up to, from 50 to 95 |
 | **Auto restart** | off | past the cap the session wraps up and starts afresh in the same place, with the project's parameters |
-| **Message after a restart** | `Continue` | the first message of the session a restart brings up, in place of the project's opening message |
+| **Message after a restart** | none — the session comes back without a message and waits | the first message of the session a restart brings up, in place of the project's opening message |
 
 **The cap alone restarts nothing.** It is the point to wrap up: the prompt stamp
 names it in every prompt as `finalize from 160k`, a number of tokens beside the

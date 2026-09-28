@@ -18,6 +18,7 @@ installed on its own.
 | `deploy/claude/artifact-copy.py` | `PostToolUse` on `Artifact` | the panel keeps a copy of every page a session publishes — see [Artifacts](Artifacts) |
 | `deploy/claude/brief-waiting.py` | `SessionStart` | a session starting in a project where a brief is answered and unsent hears about it, since the session that asked is usually gone by then |
 | `deploy/claude/context-guard.py` | `Stop` | past its context cap a session with Auto restart wraps up and restarts itself — see [When a session restarts itself](Restarting-a-session) |
+| `deploy/claude/checklist-reminder.py` | `Stop` | a session that has the panel's checklist tool and did work past an unfinished checklist it did not touch is asked once whether the checklist changed — see [Panel tools](Panel-tools) |
 
 **An addition that a script of your own already does is not installed on top:**
 two hooks on one event give two stamps in every message.
