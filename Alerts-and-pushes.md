@@ -1,38 +1,86 @@
 # Alerts and pushes
 
+## Alerts
+
+The bell carries the number of open alerts, and the screen behind it lists what
+broke and what degraded, open and closed, each with the value that tripped it
+and its peak, the action it suggests, and the acknowledgement. A
+**degradation** is a container running well above its own norm of the past
+week, not above a fixed number.
+
+The rules travel with the panel in `internal/watchcfg/config.yaml` — containers
+(CPU, memory, unhealthy), the host (CPU, memory, swap, the run queue, heat),
+disks, the claude limits, a whole stack down, a probe that keeps failing — and
+are brought to the database at every start, **matched by key rather than by
+name**: a rule renamed keeps the alerts already attached to it, and one that
+leaves the config is switched off with its history intact. Changing a threshold
+is a change to the panel — a line in the config and a rebuild — not a field to
+edit while the alarm is going.
+
 ## What raises a push
 
-A session asking a question, calling you to it, publishing a brief, waiting
-longer than it should, finishing a turn that ran long, or ending outside the
-panel — a session in the feed that ends so means its holder or its claude died,
-and the push names the conversation to resume from the archive; a container
-that fell or went unhealthy, a whole stack gone dark, a check that stopped
-answering, a rule tripping its threshold, a subscription burning past its own.
+| News | When |
+|---|---|
+| **A session calls you** | it called with the panel's [`notify`](Panel-tools) tool; the push is in the queue within a second of the call |
+| **A question** | a session asks one |
+| **Waits for a permission** | a session stands blocked on a prompt |
+| **A brief is ready** | a [brief](Briefs) arrived on the shelf |
+| **A long turn finished** | a turn of ten minutes or longer ended |
+| **A session closed by itself** | it ended without the panel closing it; a session in the feed that ends so means its holder or its claude died, and the push names the conversation to resume from the archive |
+| **A stack went down** | the whole stack, one push rather than one per container |
+| **A container fell or is unhealthy** | while the rest of its stack runs; and, apart, when it is back |
+| **A rule tripped** | a rule of the host crossed its threshold |
+| **Probes stop answering** | a port, a tunnel or an external API went quiet |
+| **A claude limit past 80%** | the 5-hour or the weekly window of an account |
+| **The panel went blind** | the collector stopped writing, or the database is out of reach |
 
-## What the panel deliberately does not offer
+A reason is pushed when it appears and, where it has one, once more when it is
+gone; nothing reminds in between, and repeats are collapsed by the push service
+under the reason's own topic. The rule that a whole stack is down pushes
+nothing: the stack pushes the same fall itself, sooner.
 
-**One push when a reason appears and one when it is gone, with no reminders in
-between.** There are no quiet hours and no importance threshold: the only
-setting is whether the device is subscribed, and repeats are collapsed by the
-server rather than by the phone.
+## What reaches the phone is yours to choose
 
-**A push about a session does not go to the device where that session is open
-right now.** The screen marks that it is being watched and the mark goes stale
-in under a minute, so a phone put down still gets the next one.
+**Alerts → Notifications** holds the choice, kept once for every device: the
+switch of this device and a test on top, then the news by what happened, each
+switch saved the moment it is pressed.
+
+- Every kind of news can be turned off, except two: **a call** — the session was
+  asked to fetch you — and **a blind panel**, a failure that would otherwise
+  pass in silence.
+- The long turns and the closings of sessions are heard from the contours and
+  projects you pick, and not from the rest.
+- The falls of a stack are quiet for the stacks you name; the recovery of a
+  container is a switch of its own.
+- Rules are picked one by one, and the limits by account.
+
+The choice is read before every push. A choice that cannot be read holds nothing
+back.
+
+**A push that names its source carries a Quiet button.** Pressed in the
+notification shade, it turns that source off — the project, the stack, the rule,
+the probes or the limits of that account — and a quiet push of its own says
+whether the panel took it. It is turned back on on the Notifications screen. A
+tap on the push itself opens the panel, and a push about a session opens that
+session.
+
+## A push about a session does not go where the session is open
+
+The device showing that conversation is skipped. The screen marks that it is
+being watched and the mark goes stale in under a minute, so a phone put down
+gets the next one.
 
 ## Subscriptions
 
 A push is a subscription of **one browser**, made on the device and revoked with
 it (Web Push, VAPID). It needs a secure context, so an address without a
 certificate has no pushes at all — see [Network and access](Network-and-access).
+A subscription the push service reports dead is removed; the page checks its
+own against the server every time the panel opens, and the worker subscribes
+again when the browser changes the subscription.
 
-## The rules
+## What the panel deliberately does not offer
 
-The rules travel with the panel in `internal/watchcfg/config.yaml` and are
-brought to the database at every start, **matched by key rather than by name**:
-a rule renamed keeps the alerts already attached to it, and one that leaves the
-config is switched off with its history intact.
-
-The screen shows them and takes the acknowledgement. Changing a threshold is a
-change to the panel — a line in the config and a rebuild — not a field to edit
-while the alarm is going.
+Quiet hours and reminders. What is heard is chosen by kind and by source; when
+is not a setting, and a reason that stands is not pushed again until it is gone
+and comes back.

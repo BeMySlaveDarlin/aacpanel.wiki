@@ -12,7 +12,7 @@ one.
 | **Sessions** | one page per contour, paged by swipe |
 | **Containers** | stacks as cards, with their containers inside |
 | **the home button** | the middle of the menu: the host's own session — it opens the conversation if the session is live, and starts it if it is not |
-| **Briefs** | the shelf of published [briefs](Briefs) |
+| **Usage** | where the tokens went — see [Usage](Usage) |
 | **Profiles** | the [map](The-map): contour → group → project, and the settings page of each |
 
 The home button carries the state of the session in its look — live, busy,
@@ -20,11 +20,12 @@ waiting — so the machine's own conversation is one press away from anywhere. I
 starts the session from the project whose path is the home directory; with no
 such project on the map it says so instead of guessing.
 
-The tab you were last on is remembered, and **Containers is where a fresh
-browser opens**.
+Of Sessions and Containers, the one you were last on is remembered, and
+**Containers is where a fresh browser opens**.
 
 The menu disappears entirely while a layer is open — a conversation, a project,
-the archive — and on every page that is not a tab.
+the archive — and on every page it does not hold itself, such as Settings or
+Alerts.
 
 ## The header
 
@@ -45,24 +46,25 @@ On the containers tab the header grows a strip of cpu / memory / network and a
 The menu behind the host name holds the theme (space / sky), installing the app
 while it is not installed — the caret lights up then, or it would never be
 found — and the pages with no tab of their own: **Settings**, **Devices**, **The
-journal**, **Usage** and signing out. The bell leads to **Alerts**.
+journal**, **Briefs** and signing out. The bell leads to **Alerts**.
 
 ## The screens
 
 | Screen | What is on it |
 |---|---|
-| **Sessions** | the subscription limits of the contour (5 hours, 7 days, and when each window resets), live sessions with how full the context is, what the session is doing and what it is waiting on, and whether it lives in the console or the feed; sessions still coming up, counted in seconds; then the archive, dimmed, so the list is never nearly empty. A live card closes the session, the home one restarts it, an archived one resumes |
+| **Sessions** | the subscription limits of the contour (5 hours, 7 days, when each window resets, and the age of the snapshot), then the contour laid out by project: first the projects whose session waits for you, then the ones at work, then the quiet ones — a few, the rest a tap away in the archive. A block holds the project's live sessions as rows — what each does or waits on, how full its context is, the model, whether it lives in the console or the feed, the step of its checklist, Remote Control, and a mark where its claude is not checked for the feed — the sessions still coming up, counted in seconds, and a new session; a block with nothing live shows its last conversation. A session the panel did not start stands apart and is only read; a claude started inside another session's work folds under it. A tap anywhere on a row opens the conversation |
 | **A project** | opened from the contour's list in Sessions: the command its next launch runs, a warning where a running session differs from it, opening a session in the console or the feed, the project's live sessions, and the way into its [settings](Settings-of-the-map) |
-| **A conversation** | the feed — messages, thinking, tool calls, subagent messages, attachments; the composer; question and permission cards; background work with a stop on each; slash commands; files; the session terminal; a window on the host desktop — see [Answering an agent](Answering-an-agent) |
+| **A conversation** | the feed — messages, thinking, tool calls, letters from other sessions and subagents, attachments — with a strip of what each piece of work did beside the replies; the line over the composer with what the session does right now and the step of its checklist; the composer, with files, a queue and a command after `!`; the question sheet and the permission dock; background tasks, subagents and workflows with a stop on each and a feed of their own; slash commands; files and pages sent to you; the session terminal; a window on the host desktop — see [Answering an agent](Answering-an-agent) |
 | **Containers** | the stack → container tree with processor, memory and health; the filters `All / Running / Down / Unhealthy`; a stack up or down from its header; a tap opens the container — image, service, state, ports, its load chart, and restart, stop or start. With a filter or a search on, every stack is held open, because a folded stack would hide a match |
 | **Logs** | not a screen but a dock over the bottom menu: the live log of one container, stderr apart, sticking to the bottom until you scroll up. It survives switching tabs |
 | **Machine** | everything about the host in one place, and the two blocks inside it: **resources** — processor, memory, disks, network, top processes, with history rolled up by minute and by hour — and **probes**, the tunnels, ports and external APIs, with what answers, how fast, and since when it does not |
 | **Profiles** | the map, the settings page of every contour, group and project, the journal of the map, and the triage of directories found on disk that are on no shelf yet — see [The map](The-map) and [Settings of the map](Settings-of-the-map) |
-| **Briefs** | the shelf: what is waiting, who asked, how far each one is answered |
+| **Briefs** | the shelf, from the host menu: what is waiting, who asked, how far each one is answered |
 | **A brief** | the document itself, read at whatever length it takes, with the answers typed into it |
 | **A page** | an artifact a session published, shown from the panel's own copy — see [Artifacts](Artifacts) |
 | **Usage** | contour, period and project as filters, the totals, one chart and two lists — projects and the busiest conversations — plus the button that asks for another round of collection. The drill-downs, the tools and the models live on the wide layout: see [Usage](Usage) |
-| **Alerts** | what broke and what degraded, with the acknowledgement, the action an alert suggests, and the switches for pushes on this device; the bell opens it on the desktop too |
+| **Alerts** | what broke and what degraded, with the acknowledgement and the action an alert suggests, and the door to **Notifications**; the bell opens it on the desktop too |
+| **Notifications** | whether this device gets pushes, a test, and which news reaches the phone at all, by kind and by source — see [Alerts and pushes](Alerts-and-pushes) |
 | **Journal** | who did what on the host, when and how it ended, with more loaded as you go — see [The journal](Journal) |
 | **Devices** | what has access to the panel, and how to take it away |
 | **Settings** | what the panel is running with — read-only, and it says what changing each thing would cost |

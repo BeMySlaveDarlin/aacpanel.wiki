@@ -14,9 +14,10 @@ two lists equal. The rows themselves are in [Launch parameters](Launch-parameter
   project opens its page.
 - **The project screen in Sessions**: it shows the command the project's next
   launch runs and leads into the same settings page.
-- **The desktop**: three columns over the panel — the tree of contours and
-  their groups, the page of the contour or the group picked in it, and the page
-  of a project picked on the group, or the journal of the map. A project
+- **The desktop**: Projects in the sessions section opens three columns over
+  the panel, where they were left — the tree of contours and their groups, the
+  page of the contour or the group picked in it, and the page of a project
+  picked on the group, or the journal of the map. A project
   dragged from the group's page onto a group of the tree moves there. See
   [The desktop](The-desktop).
 

@@ -1,7 +1,8 @@
 # Sessions on the stream
 
 A session is kept one of two ways, and which one is a launch parameter of its
-project — **Where it lives** in its [settings](Settings-of-the-map).
+project — **Where it lives** in its [settings](Settings-of-the-map); a project
+that says nothing lives in the console.
 
 | | The console | The feed |
 |---|---|---|
@@ -29,6 +30,17 @@ A `claude -p` is a session of the panel only when a holder keeps it. An SDK
 reviewer or a script runs `-p` on the stream too; those are seen in the archive,
 not on the list of live sessions.
 
+**A holder runs the program it was started with until its session ends.** A new
+build of the executor reaches a session on the stream only through its restart,
+which keeps the conversation; until then an operation its holder does not know
+is refused with exactly that advice.
+
+**Part of the stream protocol is not public**, and claude updates itself. A
+session on the stream running a claude the stream contract has not passed on is
+marked on its row as not checked for the feed; `make stream-contract` checks the
+installed claude — a dozen short turns on haiku — and clears the mark for its
+version. See [Hooks and scripts](Hooks-and-scripts).
+
 ## What the feed does that a console does not
 
 - **A question is answered with structure.** A free answer and "discuss" are
@@ -45,6 +57,15 @@ not on the list of live sessions.
   screens of the panel, asked of the session; a console has its own screens,
   driven by keys, and the composer does not send them there.
 - **A question aside** (`/btw`) and **a rename** go to the session as requests.
+- **A command after `!`** runs as it does at a terminal: claude runs it in the
+  session's directory with its environment, beside an answer in progress and
+  with no turn of the model, and once it ends the holder hands its output to the
+  model cut the way a terminal cuts it, so the model reads it and answers. Each
+  command runs in a fresh shell, so a `cd` does not outlast its line. The feed
+  shows it as a card — going out, running with a clock, then the exit code, the
+  last lines and the whole output a tap away. A running command holds off a
+  switch: closing claude would stop it. In a console the line goes in as typed,
+  and the console's own composer runs it.
 
 A clear starts a conversation under a new id, and the session would drop off the
 panel: the holder refuses it, and the composer does not offer it.
@@ -74,7 +95,9 @@ Where the launch parameters ask for it, the holder switches claude's bridge to
 claude.ai on right after the handshake, before the project's first message:
 the session is then reached from the Claude app and the web under its account —
 a second way in when the panel is down. From the panel it is switched with
-`session.remote`, and on the stream the answer to the request is the proof.
+`session.remote`, and on the stream the answer to the request is the proof. An
+account signed in with a token has no bridge, and Remote Control is struck out
+for its contour.
 
 ## When the panel is down
 

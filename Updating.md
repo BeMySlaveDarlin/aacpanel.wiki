@@ -35,6 +35,18 @@ executor restarted after it is the new one, and the holders outlive the restart.
 Stopping the executor first does not help: the holders are not the unit, and
 they keep the file busy.
 
+So a session on the stream takes what the new build brings to it only after its
+own restart, which keeps the conversation. Until then an operation its holder
+does not know is refused with those words, not with an error nobody can act on.
+
+## After claude updates itself
+
+Part of the stream protocol the feed leans on is not public, and any claude
+release may change it. A session on the stream running a claude the stream
+contract has not passed on is marked on its row as not checked for the feed.
+`make stream-contract` checks the installed claude — a few minutes and a dozen
+short turns on haiku — and on a pass clears the mark for that version.
+
 ## Why a part alone breaks
 
 The three parts speak to each other in structures that change together — a new

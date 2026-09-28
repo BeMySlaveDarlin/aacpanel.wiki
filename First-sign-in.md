@@ -37,12 +37,13 @@ already enrolled, and a value like that is not hidden in the code.
 
 ## What to do next
 
-The "contour → group → project" map is set up from the phone after signing in,
-on the profiles screen: until there is a first contour the projects screen is
-empty. The contour is taken from an account the machine already has — the
+The "contour → group → project" map is set up after signing in, on the
+Profiles tab of the phone or from Projects in the sessions section at a desk:
+until there is a first contour the projects screen is empty. The contour is taken from an account the machine already has — the
 screen lists the accounts the map has no contour for; only a machine with no
 contour router takes one typed by hand, with its paths. Then a group and a
-project. See [The map](The-map).
+project, which lives in the console unless its launch parameters put it in the
+feed. See [The map](The-map).
 
 ## What cannot be checked with a command
 
@@ -51,7 +52,8 @@ project. See [The map](The-map).
 3. opening a session from the panel and seeing it in the list, and the window on
    the desktop;
 4. sending a message and seeing it in the feed;
-5. asking the session a question through `AskUserQuestion` and seeing the card on
-   the phone — the only check of the question hook;
-6. the subscription percentages in the header — the only check of the status
-   line; they appear only while at least one claude session is alive.
+5. asking a session in the console a question through `AskUserQuestion` and
+   seeing the card on the phone — the only check of the question hook;
+6. the 5-hour and weekly limits of the account on the sessions screen: the
+   executor's probe writes them shortly after its start, and the status line
+   keeps them fresh while a terminal of the account is open.

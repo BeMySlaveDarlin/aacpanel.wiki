@@ -30,12 +30,15 @@ block: one field handed over as a fraction where an integer is expected does not
 bring down the writing of all the metrics — a half-parsed block is zeroed out
 whole, and the failure is named on a screen rather than swallowed.
 
-**The subscription percentages are a special case.** The 5h and 7d numbers do
-not lie on disk and are not handed out by any API — the only place claude says
-them is the status line, in the payload on stdin. So they are written by a
-script the install puts first in the status line chain, and they live only while
-at least one session is running. The header shows the age of what it has instead
-of yesterday's figures.
+**The subscription limits are a special case.** The 5h and 7d numbers do not
+lie on disk and are not handed out by any API — claude says them to the status
+line of a terminal, in the payload on stdin, and with the answers it gives. So
+one snapshot per account has two writers: a script the install puts first in the
+status line chain, fresh while a terminal of the account is open, and a probe
+the executor starts once the snapshot is ten minutes old — a `claude -p` on
+haiku that says one word, a share of the very limit it reads, which is why the
+interval is the host's to set (`AACP_LIMITS_EVERY`). The screens show the age of
+what they have beside old figures, not yesterday's numbers passed off as now.
 
 ## What the panel does not watch
 
@@ -47,6 +50,9 @@ looks at.
 ## Probes
 
 Checks on ports and external services are configured in
-`internal/watchcfg/config.yaml`, built into the binary. The collector on the
+`internal/watchcfg/config.yaml`, built into the binary: the APIs of Anthropic,
+Google, Telegram and OpenAI and the status pages of Anthropic and OpenAI, as
+liveness checks that ask without a login; the ports come from the machine
+description (`AACP_PROBE_PORTS`). The collector on the
 host can send probes of its own; those arrive by name, carry no key, and are
 neither updated nor disabled when the service brings the config to the database.

@@ -38,8 +38,8 @@ make check
 A red `make check` is a reason not to send the change, not a "we will fix it
 later".
 
-**The tests with a database are skipped without one** — well over a hundred of
-them. Give them one:
+**The tests with a database are skipped without one** — every test of the map,
+the journal, the rollups, retention and the pushes. Give them one:
 
 ```bash
 AACP_TEST_DSN="postgres://user:pass@127.0.0.1:5432/db?sslmode=disable" make check
@@ -69,7 +69,8 @@ does not answer for `hover`.
 
 - a test that fails without the change and passes with it;
 - no new dependency without a reason that outweighs it;
-- migrations: a new file, never an edit of an applied one — see [Database](Database);
+- migrations: a new file under a new number, never an edit of an applied one,
+  and the number of a removed file never taken again — see [Database](Database);
 - a rule or a probe is a line in `internal/watchcfg/config.yaml` and a rebuild,
   not a migration.
 

@@ -15,7 +15,14 @@ the executor started as `aacpanel-exec -mcp`. The model calls a tool of it as
 
 The server's word to a session, in its system prompt, carries a line from every
 tool saying when to reach for it, since the tools of a server are often deferred
-and their descriptions unread.
+and their descriptions unread. Claude keeps 2048 characters of that word and
+cuts the rest mid-sentence, so the lead and every line fit it — even when the
+place holds the longest checklist the tool takes — and a test holds that.
+
+The rules of writing a brief that `brief_publish` returns are the shipped ones,
+followed by the machine's own where
+`${XDG_CONFIG_HOME:-~/.config}/aacpanel/brief-guide.md` exists. A checklist
+nobody has sent for thirty days is swept when a server starts.
 
 ## A session the panel starts
 

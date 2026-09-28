@@ -32,13 +32,17 @@ is not how that is decided.
 
 ## The prompt on the phone
 
-When a session asks whether it may run something, the prompt arrives in the
-feed as a card: the command in full and the reach of each answer spelled out.
+When a session asks whether it may run something, the prompt comes up as a
+dock — edge to edge on a phone, under the conversation at a desk: the request
+folded to its first lines with the whole a tap away, the reason it asks, and the
+answers with the reach of each spelled out, the one that holds from now on
+marked so. On a phone that is put down, the push "Waiting for permission" calls
+you to it.
 Answering here is answering the session; nothing else is typed into it on your
 behalf.
 
-**In the console** the card is read off the screen, with the three answers
-numbered as they are numbered on the machine. A keypress carries a fingerprint
+**In the console** the dock is read off the screen, with the answers numbered
+as they are numbered on the machine. A keypress carries a fingerprint
 of the dialog it was aimed at, so an answer meant for a question that has since
 changed is refused rather than applied to the new one. Spaces are not part of
 that fingerprint: the terminal of the panel sizes the window to the phone, and a

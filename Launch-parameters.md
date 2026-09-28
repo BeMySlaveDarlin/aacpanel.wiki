@@ -16,7 +16,7 @@ Every row says which layer gave its value, from the strongest:
 | **project** | the project's own value |
 | **contour** | the contour's default for its projects |
 | **account** | the `settings.json` of the contour's account — the model, the effort and the default mode; the panel reads it and never writes it |
-| **panel** | the panel's own default, where it has one — the context cap and the message after a restart |
+| **panel** | the panel's own default, where it has one — the panel tools on, the context cap at 80%, Auto restart off |
 | **claude** | nothing sets it, and the row says what that leaves to |
 
 The account layer is shown, not passed: claude reads its own settings, and
@@ -27,14 +27,15 @@ on the day of the launch.
 
 | Parameter | What it does | A running session takes a change |
 |---|---|---|
-| **Where it lives** | **Console** — a terminal in tmux, the panel types keys and reads the screen; **Feed** — `claude -p` under a holder, answered with structure, no window on the host. See [Sessions on the stream](Sessions-on-the-stream) | on a move between the two |
+| **Where it lives** | **Console** — a terminal in tmux, the panel types keys and reads the screen; **Feed** — `claude -p` under a holder, answered with structure, no window on the host. The console where nothing is said. See [Sessions on the stream](Sessions-on-the-stream) | on a move between the two |
 | **Model, Effort** | what the session thinks with. The list is the panel's own, and beside each alias stands the model behind it with the size of its window. Ultracode is not among the efforts: claude does not take it at launch, so a live session takes it from the composer | now |
 | **Permissions** | what the session asks about — see [Permission modes](Permission-modes). The two modes that stop a session asking at all are kept if set on the host, never offered | in the feed now, in the console at the next start |
 | **Remote Control** | claude's bridge to claude.ai, on only where the map says so. A console gets it as a flag of the start, a feed session from its holder right after the handshake | now |
 | **First message** | goes out right after the start, to a new session and to a resumed one alike | at the next start |
+| **Panel tools** | the session gets [the panel's tools](Panel-tools) — the checklist, the brief, the call, its own restart, letters to other sessions — from the panel's MCP server. On where nothing is said | on a move between the two, or at the next start |
 | **Context cap** | the share of the model's window a session works up to, 50–95%, 80 where nothing is said | now |
 | **Auto restart** | past the cap the session wraps up and starts afresh with the project's parameters | now |
-| **Message after a restart** | the first message of the session a restart brings up; `Continue` where nothing is said | now |
+| **Message after a restart** | the first message of the session a restart brings up, automatic or asked for; where nothing is said the session comes back without a message and waits | now |
 | **Environment** | variables for the session's environment, merged key by key; the ones that would move the session into another account are refused | at the next start or on a move |
 | **Extra arguments** | added to the end of the claude command, a word each; the project's list replaces the contour's. Flags the panel sets from its own parameters are refused | at the next start or on a move |
 

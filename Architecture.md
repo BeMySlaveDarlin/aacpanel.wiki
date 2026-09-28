@@ -104,6 +104,27 @@ off the transcript. A session moves between the two with `session.switch`,
 between turns and never under an open request. See
 [Sessions on the stream](Sessions-on-the-stream).
 
+## The panel's tools in a session
+
+Every session the launcher starts, in the console or on the stream, gets the
+executor as the MCP server `aacpanel` (`aacpanel-exec -mcp`): the checklist, the
+brief, the call to the person, its own restart and letters to other sessions.
+The list lives in one place, `internal/toolset`: the server serves it and the
+launcher allows the tools marked allowed by name, so a session is never allowed
+a tool the server does not have. The server finds the claude it serves through
+its parent process and names the session by that claude's conversation and
+directory, never by what the model says. The brief and the call go to the
+collector's sockets; the restart and the letter go to the panel's local listener
+as actions of this machine. See [The panel's tools](Panel-tools).
+
+## Pushes
+
+The service looks at the host every twenty seconds and pushes what changed, once
+when a reason appears and once when it is gone; a call of a session travels
+apart, the moment the collector takes it. What is heard is the person's choice,
+kept once for every device, and a push that names its source carries a button
+that quiets it. See [Alerts and pushes](Alerts-and-pushes).
+
 ## The map
 
 What a session of a project starts with is a **schema** in the code: each launch
@@ -179,5 +200,6 @@ works offline as far as that makes sense.
   the buttons would honestly answer "not found".
 - **Actions of its own on a session.** The panel never types into a session by
   itself — see [When a session restarts itself](Restarting-a-session).
-- **Settings for notification delivery** — see [Alerts and pushes](Alerts-and-pushes).
+- **Quiet hours and reminders for pushes.** What reaches the phone is chosen by
+  kind and by source — see [Alerts and pushes](Alerts-and-pushes).
 - **Safari.** The panel lives in one browser.

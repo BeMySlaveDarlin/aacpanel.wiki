@@ -13,9 +13,13 @@ later, whenever they are sent. Nothing waits for them in the session.
 
 ## What it is on the screen
 
-The shelf lists what is waiting, who asked and how far each one is answered. A
-document opens one at a time: a reading column, the sources in their own margin,
-a serif for the headings. Every question carries its own place to answer — a
+The shelf lists what is waiting, who asked and how far each one is answered;
+on a phone it is in the menu behind the host name. A brief also stands as a card
+in the feed of the session that published it, and a chip counts the ones
+waiting for an answer — at a desk that is the way in. A new brief raises a push.
+A document opens one at a time: a reading column, the sources in their own
+margin, a serif for the headings; at a desk the window runs the width of the
+screen with the reading column inside. Every question carries its own place to answer — a
 pick, several picks, or free text — and the draft saves itself as it is typed.
 
 "What goes" shows the exact text that will be sent, before it is sent.

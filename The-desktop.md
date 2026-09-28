@@ -12,7 +12,7 @@ the full width.
 
 **The header**, left to right: the host name (it opens the settings), the logo
 that goes back to the home screen, the sections — sessions, containers,
-machine, devices, briefs — the buttons of the right panels of the current
+machine, devices — the buttons of the right panels of the current
 section, three gauges of the host, and on the right: a chip that names what has
 gone silent (the collector, docker, the map, a snapshot older than two minutes),
 the route chip, the zoom, the bell with the count of open alerts — it opens
@@ -39,19 +39,28 @@ Not a desk of windows but a grid of widgets, twelve columns wide:
 
 ## The columns and the panels
 
-**Sessions.** The left column groups live sessions by contour, with the context
-bar, the project, what the session last did and what it is waiting on; sessions
-still coming up are counted in seconds. The foot of the column carries the
-subscription limits of every contour shown. The right panel offers the
-**archive** (asked for one contour at a time, with resume), the **projects**,
-and the **journal**.
+**Sessions.** The left column picks the contours it shows and gives each a
+section: a heading with the contour's name, how many of its sessions wait for
+you, and two rings of its subscription limits — the share of each window as the
+arc, in a colour that steps at 70 and 90, and under each ring how long until the
+window starts over (`48m`, `3h`, `5d`). Under the heading stand the contour's
+live sessions only, in the order of the project map rather than of their state,
+so the keys `1`–`9` keep naming the same places: each row says what the session
+does or waits on in the words of the phone, a quiet line of what it runs on with
+how full its context is, and the one action done to it besides opening — close,
+or restart for the home session — in its corner, visible without the pointer.
+Sessions still coming up are counted in seconds, and the runs a session started
+inside its work fold under it. Closed conversations stand apart, on a shelf at
+the foot of the column. The right panel offers the **archive** (asked for one
+contour at a time, with resume) and the **journal**; **Projects** opens the
+settings of the map.
 
-**The settings of the map** open from the projects as three columns over the
-panel: the tree of contours and their groups, the page of the contour or the
-group picked in it, and the page of a project picked on the group — or the
-journal of the map. Each page keeps its own draft and bar, and a pick that would
-replace a page with unsaved changes asks first. A project dragged from the
-group's page onto a group of the tree moves there. See
+**The settings of the map** open from Projects as three columns over the panel,
+where they were left: the tree of contours and their groups, the page of the
+contour or the group picked in it, and the page of a project picked on the group
+— or the journal of the map. Each page keeps its own draft and bar, and a pick
+that would replace a page with unsaved changes asks first. A project dragged
+from the group's page onto a group of the tree moves there. See
 [Settings of the map](Settings-of-the-map).
 
 **Containers.** The left column lists the stacks with a segmented bar of running
@@ -65,8 +74,10 @@ consumers. The top table mixes two natures on purpose and says so: containers
 are an average and a peak over the hour, host processes are what is happening
 right now. The right panel lists the host processes.
 
-**Devices**, **briefs** and **alerts** are the same screens the phone shows,
-drawn full width.
+**Devices** and **alerts**, with the notifications behind them, are the same
+screens the phone shows, drawn full width. A **brief** opens from the
+conversation that published it, in a window the width of the screen with the
+reading column inside; a page or a file sent to you opens the same way.
 
 ## The usage breakdown
 
@@ -118,7 +129,8 @@ which opens **by default** here rather than on request.
 ## What is on the phone and not here
 
 The journal as a page that loads more, rather than a panel of the last sixty
-rows. The full triage of loose directories on the profiles screen — here the
-page of a group offers the directories lying next to its projects. And the
-panel's own settings, which here are a modal over the interface rather than a
-page of their own.
+rows. The shelf of briefs — here a brief is opened from its conversation. The
+full triage of loose directories on the profiles screen — here the page of a
+group offers the directories lying next to its projects. And the panel's own
+settings, which here are a modal over the interface rather than a page of their
+own.

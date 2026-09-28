@@ -15,7 +15,7 @@ Only the service writes to the database. The executor does not reach it at all.
 | **history of the machine** | `metrics_host_*`, `metrics_container_*`, `metrics_disk_*`, `metrics_net_*`, `sessions_*` — raw, by minute, by hour |
 | **watching** | `rules`, `alerts`, `probes`, `probe_results` |
 | **usage** | `usage_sessions`, `usage_1h`, `usage_events_1h`, `usage_tools_1h`, `usage_scan` |
-| **people and devices** | `owner`, `devices`, `enroll_codes`, `push_keys`, `push_subscriptions`, `push_state` |
+| **people and devices** | `owner`, `devices`, `enroll_codes`, `push_keys`, `push_subscriptions`, `push_state`, `push_prefs` (the choice of pushes, one row for every device) |
 | **the panel's own** | `actions` (the journal), `session_views`, `brief_draft` (the answers to a brief while they are typed), `review_draft` (the notes on a branch while they are written), `hosts`, `disk_hidden`, `partition_config`, `rollup_state`, `schema_version` |
 
 ## Metrics are partitioned
@@ -33,13 +33,23 @@ has to ask for the partitions it needs.
 ## The schema travels with the service
 
 Migrations live in `deploy/migrations/` and are embedded into the binary with
-`go:embed`; they are applied when the image starts.
+`go:embed`; they are applied when the image starts, in the order of their
+numbers, each in a transaction of its own.
 
-**An applied file is untouchable.** Its checksum is recorded in the database,
-and editing any character — a comment included — parts the file from the
-database, after which the service does not come up. That is why there are no
-comments in migration files at all, and the explanation lives in the code next
-to whatever reads that table.
+**An applied file is never run again.** `schema_version` keeps the number, the
+name and the time of every file a database has run — nothing of its text — and
+a start applies the files whose number is not there and compares nothing else.
+So a change of schema ships as a new file under a new number: an edit to an
+applied file reaches only the databases set up after it, and the two part
+without a word.
+
+**A number belongs to one file for good.** A database that has logged a number
+never runs another file under it: a start that finds a number logged under
+another name than its file's says in the log that the number was reused and the
+file will not run. The numbers of removed files are therefore retired and kept
+in a list the tests hold (`TestRetiredMigrationNumbersStayRetired`). A logged
+number with no file beside it — a file removed from the tree, or a database
+newer than the binary — is named in the log and stops nothing.
 
 A number is taken by the creation of a file, not by an intention: two identical
 numbers bring down the loading of migrations entirely.
