@@ -53,7 +53,8 @@ the right to run programs.
                             transcripts;            the terminal window,
                             ask, brief, page,       the holders of the
                             notify.sock for the     stream sessions
-                            scripts of sessions
+                            hooks and tools of
+                            sessions
 ```
 
 **The snapshot.** The collector writes the state of the machine as a file into

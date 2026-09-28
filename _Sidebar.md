@@ -28,7 +28,7 @@
 - [The journal](Journal)
 
 **What a session gains**
-- [Skills](Skills)
+- [The panel's tools](Panel-tools)
 - [Hooks and scripts](Hooks-and-scripts)
 - [The executor](The-executor)
 

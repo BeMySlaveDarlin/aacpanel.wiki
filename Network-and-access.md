@@ -25,11 +25,12 @@ from anywhere but the machine itself.
 **The price: every action for every process of the machine.** The check keeps
 out a page in a browser, not a program. Any process on the machine, run by any
 of its users, reaches every action through this port with no sign-in — and the
-scripts of the sessions rely on exactly that: a session asks for its own restart
-here, and learns here that a brief is waiting to be sent. Such a request is
+tools and hooks of the sessions rely on exactly that: a session asks for its own
+restart here, writes to another session here, and learns here that a brief is
+waiting to be sent. Such a request is
 written into the [journal](Journal) as made by `this machine`. On a machine
 whose other users must not drive its sessions, close the port — `AACP_LOCAL_ADDR`
-set empty — and lose those scripts and the monitor at the machine itself.
+set empty — and lose those tools and hooks and the monitor at the machine itself.
 
 **The local network listener** holds a real certificate itself. Passkeys and
 installing the app work there, which they cannot do over plain http. A `GET

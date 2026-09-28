@@ -35,7 +35,7 @@ Each is a line in the account's `settings.json`, calling the script with
 ```
 
 Because they are called with the interpreter named, these files do not need an
-executable bit — unlike the scripts a [skill](Skills) runs by path.
+executable bit.
 
 ## The context guard is off unless asked for
 

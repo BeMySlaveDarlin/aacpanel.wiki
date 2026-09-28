@@ -7,9 +7,9 @@ blind.
 
 So the guard lives **inside** the session as a `Stop` hook and speaks at the end
 of a turn, when nothing can be open: past its cap the session puts its work on
-disk and restarts itself through the restart skill. The turn after the block is
-the finalization and is never blocked again; a session that ignored it is told
-again at the end of its next turn.
+disk and restarts itself with the panel's [`session_restart`](Panel-tools) tool.
+The turn after the block is the finalization and is never blocked again; a
+session that ignored it is told again at the end of its next turn.
 
 ## Three settings of the map
 
@@ -57,10 +57,11 @@ Where the account has no hook, Auto restart does nothing at all. The hook is
 
 ## What a restart does
 
-The restart skill asks the panel over its local listener to restart the session
-by its conversation. The session is closed the gentle way — the transcript is
-complete — and a new one comes up with an empty context; the old conversation
-stays in the archive and opens from there.
+The `session_restart` tool asks the panel over its local listener to restart the
+session by its conversation. The session is closed the gentle way — the
+transcript is complete — and a new one comes up with an empty context, the old
+conversation staying in the archive and opening from there; with `continue` it
+goes on with the same conversation instead.
 
 **A project session comes back as its project.** The service finds the project
 by the session's directory and starts it with the project's launch, under the
@@ -73,6 +74,14 @@ session — the one the panel lives beside, whose launch is fixed by its
 directory and its name. The restart button in the panel is on that one; a
 project session asks for its own restart.
 
-**Without the local listener** a session in the feed cannot restart itself: its
-pipes belong to its holder, and only the panel reaches them. A session in the
-console then restarts in its own tmux pane, without the map's parameters.
+**Without the local listener** a session cannot restart itself: a session in the
+feed has pipes that belong to its holder, and a restart without the map would
+bring a console up without its project's parameters.
+
+**A session started by hand** restarts itself the same way once its account has
+the panel's server — see [the panel's tools](Panel-tools).
+
+**The restart asks for a permission.** `session_restart` is not among the tools
+the panel allows, so where the permission mode asks, a restart past the cap
+waits on a permission prompt until the account allows
+`mcp__aacpanel__session_restart`.

@@ -7,9 +7,9 @@ console — more than four questions, an option that needs a paragraph, facts th
 choice depends on — and for a finished piece of reading with no question in it
 at all.
 
-The session publishes one with the [`/brief`](Skills) skill. The answers come
-back to it **later, as an ordinary message** — minutes or hours later, whenever
-they are sent. Nothing waits for them in the session.
+The session publishes one with the panel's [`brief_publish`](Panel-tools) tool.
+The answers come back to it **later, as an ordinary message** — minutes or hours
+later, whenever they are sent. Nothing waits for them in the session.
 
 ## What it is on the screen
 
@@ -27,9 +27,9 @@ pick, several picks, or free text — and the draft saves itself as it is typed.
   sweep on a dead session would take the document out from under the person
   reading it.
 - **It belongs to the directory of the session, not of the shell.** The shelf
-  asks the registry of live sessions where the session itself works, so a script
-  run after a `cd` still lands the document in the conversation of the project
-  the session is working on.
+  asks the registry of live sessions where the session itself works, so a
+  document published after a `cd` still lands in the conversation of the
+  project the session is working on.
 - **The id names the document, not the conversation.** Publishing the same id
   from the same project updates it and keeps the answers already given; from
   another project it is refused rather than overwritten.
@@ -49,7 +49,7 @@ the notes, the mark that it was sent.
 
 ## Taking one off the shelf
 
-Three ways: the session removes its own with `brief.py --delete <id>`, the cross
+Three ways: the session removes its own with the `brief_delete` tool, the cross
 on the shelf removes one, and so does the button in the open document. A session
 removes only the briefs of the directory it works in; a person reading the panel
 removes what they are looking at — every brief on the machine is theirs.

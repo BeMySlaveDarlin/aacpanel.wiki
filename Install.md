@@ -33,7 +33,8 @@ claude account, `loginctl enable-linger` for your user.
 6. **Linger and the socket directory**, so the user units live without a login.
 7. **Bring the panel up**, then create the application role in the database.
 8. **Wire up claude** — the question hook and the status line at least; the rest
-   of the [hooks](Hooks-and-scripts) and the [skills](Skills) as wanted.
+   of the [hooks](Hooks-and-scripts) as wanted, and [the panel's tools](Panel-tools)
+   for sessions started by hand.
 9. **The units**, then build and start the executor.
 10. **The check**, then [the first sign-in](First-sign-in).
 
