@@ -22,9 +22,10 @@ and their descriptions unread.
 Every session the launcher starts, in the console or on the stream, gets the
 server on its command line (`--mcp-config`), unless the **Panel tools** launch
 parameter of its contour or project is off. The checklist, `brief_publish`,
-`brief_delete` and `notify` are allowed by name, so a call of one never waits
-on a person. `session_restart` and `send_to_session` ask, as any tool nobody
-allowed does.
+`brief_delete`, `notify` and `session_restart` are allowed by name, so a call
+of one never waits on a person: the restart past the context cap is done with
+nobody at the screen. `send_to_session` asks, as any tool nobody allowed does —
+it puts words before another agent.
 
 ## A session started by hand
 
@@ -54,13 +55,14 @@ Such a session is allowed nothing of the server until the account says so, in
 ```json
 {"permissions": {"allow": [
   "mcp__aacpanel__checklist", "mcp__aacpanel__brief_publish",
-  "mcp__aacpanel__brief_delete", "mcp__aacpanel__notify"]}}
+  "mcp__aacpanel__brief_delete", "mcp__aacpanel__notify",
+  "mcp__aacpanel__session_restart"]}}
 ```
 
-These are the four the panel allows in its own sessions.
-`mcp__aacpanel__session_restart` beside them keeps a restart past the context
-cap from waiting on a permission prompt, in the panel's sessions too; the price
-is that the model then restarts a session without asking whenever it decides to.
+These are the five the panel allows in its own sessions. The restart among them
+keeps a restart past the context cap from waiting on a permission prompt; the
+price is that the model restarts its own session without asking whenever it
+decides to.
 
 ## Where the tools reach
 
