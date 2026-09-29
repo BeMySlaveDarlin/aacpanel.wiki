@@ -35,11 +35,11 @@ build of the executor reaches a session on the stream only through its restart,
 which keeps the conversation; until then an operation its holder does not know
 is refused with exactly that advice.
 
-**Part of the stream protocol is not public**, and claude updates itself. A
-session on the stream running a claude the stream contract has not passed on is
-marked on its row as not checked for the feed; `make stream-contract` checks the
-installed claude — a dozen short turns on haiku — and clears the mark for its
-version. See [Hooks and scripts](Hooks-and-scripts).
+**Part of the stream protocol is not public**, and claude updates itself. When
+the feed breaks after an update of claude, `make stream-contract` checks the
+installed claude against what the panel expects — a dozen short turns on haiku —
+and names the checks that fail. It is run by hand; nothing on a row depends on it. See
+[Hooks and scripts](Hooks-and-scripts).
 
 ## What the feed does that a console does not
 
