@@ -27,8 +27,8 @@ that is not claude's at all: **Docker cleanup**, the user timer
 `aacpanel-docker-gc.timer`, which once a week removes docker's build cache older
 than two weeks and the untagged images — of the whole machine, not only the
 panel's. The installer puts the timer and its service among your user units
-and enables the timer; `./install.sh check` warns when it is off, and
-uninstall takes both away.
+and enables the timer; `./install.sh check` warns when it is off. A later run
+whose kit leaves it out takes both away, as uninstall does.
 
 Two scripts in the same directory are not hooks, and nothing installs them:
 

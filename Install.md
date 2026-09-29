@@ -28,13 +28,13 @@ in the repository.
 - **One step runs as root**, in one sudo, and it is one file to read before you
   say yes: `deploy/install/root.sh`. Without sudo of your own, answer No there —
   the run stops with the command for an administrator and goes on once it ran.
-- **claude** is found with `command -v claude`. Where there is none, the
-  installer offers Anthropic's native installer — the script
-  `https://claude.ai/install.sh`, which it downloads itself and runs as you,
-  never as root — and claude lands in `~/.local/bin/claude`. The script
-  downloads claude with curl or wget: a machine with neither stops at the check
-  with `sudo apt install curl`. Signing in can wait: the installer offers the
-  terminal for it.
+- **claude** is found with `command -v claude`, or in `~/.local/bin/claude`
+  when that is not on `PATH` yet. Where there is none, the installer offers
+  Anthropic's native installer — the script `https://claude.ai/install.sh`,
+  which it downloads itself and runs as you, never as root — and claude lands
+  in `~/.local/bin/claude`. The script downloads claude with curl or wget: on a
+  machine with neither, the root step installs curl with apt along with the
+  rest. Signing in can wait: the installer offers the terminal for it.
 - **Decide where the panel is opened from** — this machine, Tailscale, the home
   network with a certificate, your own domain. See
   [Network and access](Network-and-access): the choice decides where the
