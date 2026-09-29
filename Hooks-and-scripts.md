@@ -26,8 +26,9 @@ Self-restart, checked — see [The panel's tools](Panel-tools). And one on reque
 that is not claude's at all: **Docker cleanup**, the user timer
 `aacpanel-docker-gc.timer`, which once a week removes docker's build cache older
 than two weeks and the untagged images — of the whole machine, not only the
-panel's. The installer lists it in the plan; the timer itself is installed by
-hand, as `INSTALL.md` shows under S8.
+panel's. The installer puts the timer and its service among your user units
+and enables the timer; `./install.sh check` warns when it is off, and
+uninstall takes both away.
 
 Two scripts in the same directory are not hooks, and nothing installs them:
 

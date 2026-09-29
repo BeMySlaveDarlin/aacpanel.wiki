@@ -28,16 +28,20 @@ in the repository.
 - **One step runs as root**, in one sudo, and it is one file to read before you
   say yes: `deploy/install/root.sh`. Without sudo of your own, answer No there —
   the run stops with the command for an administrator and goes on once it ran.
-- **claude is installed first**, natively:
-  `curl -fsSL https://claude.ai/install.sh | bash`. Signing in can wait: the
-  installer offers the terminal for it.
+- **claude** is found with `command -v claude`. Where there is none, the
+  installer offers Anthropic's native installer — the script
+  `https://claude.ai/install.sh`, which it downloads itself and runs as you,
+  never as root — and claude lands in `~/.local/bin/claude`. The script
+  downloads claude with curl or wget: a machine with neither stops at the check
+  with `sudo apt install curl`. Signing in can wait: the installer offers the
+  terminal for it.
 - **Decide where the panel is opened from** — this machine, Tailscale, the home
   network with a certificate, your own domain. See
   [Network and access](Network-and-access): the choice decides where the
   passkeys live, and moving them later voids every key enrolled.
 
 docker, compose, tmux and jq it offers to install with apt when they are
-missing.
+missing, and claude with its native installer.
 
 ## What it asks
 
@@ -47,7 +51,7 @@ takes the suggested answers.
 
 | Block | What it decides |
 |---|---|
-| Prerequisites | only for what is missing: whether the root step installs it |
+| Prerequisites | only for what is missing: whether the root step installs it with apt, or, for claude, the native installer as you |
 | This machine | the name of the host, the home session, where projects live, the state directory |
 | Session windows | the terminal a window to a session opens in, whether it opens on start, the display, the locale — the first three only where there is a display |
 | Claude | what starts claude, which accounts the panel serves, whether sessions live on the stream or in tmux |
@@ -118,6 +122,11 @@ it stops after that step.
 ./install.sh --yes --plain --transport tmux --no-windows --kit +stamp,-cap
 ```
 
+`--plain` asks nothing of its own. With a terminal at the input it still hands
+the part as root to sudo, which asks for its password there; without one, sudo
+has to go through without a password, or the run stops with the command for an
+administrator.
+
 `./install.sh plan` asks the same and shows the plan without changing anything;
 `./install.sh demo` walks the whole install on a made-up machine.
 
@@ -134,7 +143,9 @@ it stops after that step.
 Smaller traces: the machine description `/var/lib/aacpanel/host.env`, the
 secrets in the clone's `.env`, the kit in the `settings.json` of every claude
 account and the panel's server in each, linger for your user, the executor's
-state under `~/.local/state`. The installer's own account — the manifest, the
+state under `~/.local/state`; with the kit's docker cleanup, the user timer
+`aacpanel-docker-gc.timer` and its service; and claude in `~/.local/bin` where
+the installer put it there. The installer's own account — the manifest, the
 journals of its runs, the copies of the files it changed — lies in
 `~/.local/state/aacpanel-install`.
 

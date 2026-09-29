@@ -23,7 +23,8 @@ goes in the order that keeps the machine working to the end:
    for byte; one changed since loses the panel's hooks, status line and rules
    and keeps the rest. The panel's server comes out of every account through
    `claude mcp remove`.
-2. **Your units** — the executor's — disabled, their files and links removed.
+2. **Your units** — the executor's, and the docker cleanup's timer and service
+   when the kit held it — disabled, their files and links removed.
    Sessions on the stream end with the executor, and it names them first.
 3. **The executor's binary**, and the directories the installer made for it if
    nothing else lives there now.
@@ -58,7 +59,9 @@ flags name the data, with no host name typed:
 ## What stays
 
 The end of the run names what stays, each with the command that removes it:
-the data you kept, the apt packages the installer put in, your user in the
+the data you kept, the apt packages the installer put in, claude where its
+native installer put it (`rm -f ~/.local/bin/claude && rm -rf
+~/.local/share/claude`), your user in the
 docker group, linger that was on before, the tailnet node — removed in the
 tailnet's admin console, under Machines — and docker's build cache, which the
 build of the image filled and which docker keeps without a mark of whose it is
