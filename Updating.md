@@ -1,39 +1,57 @@
 # Updating
 
+```bash
+~/aacpanel/install.sh update
+```
+
 The panel is three parts that travel three ways, and an update is **all of them,
 in order, every time** — also when the change seems to live in one part.
+`./install.sh update` does exactly that.
 
 | Part | How it travels | What runs from it |
 |---|---|---|
 | the service | an image, built from the tree | the screens, the API, the rules, the migrations |
-| the executor | a binary built by hand into `~/bin/aacpanel-exec` | every action on the host: sending text into a session, answers, windows, the holders of feed sessions |
+| the executor | a binary built on the machine into `~/bin/aacpanel-exec` | every action on the host: sending text into a session, answers, windows, the holders of feed sessions |
 | the collector | python run straight from the working tree by a system unit | the snapshot, the feed, the questions, the briefs, usage, the repository |
 
-## The order
+## What `update` does
 
-```bash
-git pull
-docker compose build
-docker compose up -d                                             # the service as an image
-go build -o ~/bin/aacpanel-exec.new ./cmd/aacpanel-exec           # the executor, built beside itself
-mv ~/bin/aacpanel-exec.new ~/bin/aacpanel-exec                    #   and renamed into place
-systemctl --user restart aacpanel-exec
-sudo systemctl restart "aacpanel-agent@$USER.service"             # the collector, from the tree
-```
+1. **It moves the clone.** A clone on a branch pulls it, forward only
+   (`git pull --ff-only`). A clone on a release goes to the newest release of its
+   paradigm. Changes of your own to the tracked files stop it before anything
+   moves: `git status` names them.
+2. **It hands over to the installer of the new tree**, which `install.sh` builds
+   with the Go the new `go.mod` names.
+3. **It pulls the images that are not built here** — the socket proxy, the
+   database, and the tailnet node when it runs.
+4. **It asks one question**, "Keep the current settings?" — Yes keeps every
+   answer as it was written, or review them, or change only how the panel is
+   reached. Then the plan, and the run goes on as an install: the image is built
+   and brought up, the executor is rebuilt and put in place, a unit that changed
+   is installed again, the collector is restarted on the new tree, and the check
+   runs. Whatever is in place already is passed by.
+5. **The report names the new settings**: keys `.env.example` gained since the
+   tree the clone was on, which are optional and described in the file.
 
-Migrations are applied when the new image starts. Compare `.env` with
-`.env.example` afterwards — the template's new keys are worth carrying over —
-and install the units again if the shipped ones changed their directives. Then
-the check from `INSTALL.md`.
+Migrations are applied when the new image starts. An applied file is never run
+again, so a change of schema is always a new file — see [Database](Database).
+
+## Releases
+
+Releases are tagged `vP.M.m` — Paradigm, Major, Minor. A minor brings fixes, a
+major brings features and migrations, and a paradigm is a change of approach:
+an update never crosses one on its own. When a release of a later paradigm is
+out, the update says so, and `./install.sh update --to P` takes it — knowingly.
+`--to` moves a clone that is on a release; a clone on a branch just pulls.
 
 ## Why the executor is renamed, not overwritten
 
 The holders of feed sessions run from the same file (`aacpanel-exec -hold`).
-Building over a file a process runs from answers "text file busy". A rename
-leaves the running holders on the old copy until their sessions end; the
-executor restarted after it is the new one, and the holders outlive the restart.
-Stopping the executor first does not help: the holders are not the unit, and
-they keep the file busy.
+Building over a file a process runs from answers "text file busy". So the new
+binary is built beside the old one and renamed into place: the running holders
+stay on the old copy until their sessions end, the executor restarted after it
+is the new one, and the holders outlive the restart. Stopping the executor
+first would not help: the holders are not the unit, and they keep the file busy.
 
 So a session on the stream takes what the new build brings to it only after its
 own restart, which keeps the conversation. Until then an operation its holder
@@ -42,10 +60,14 @@ does not know is refused with those words, not with an error nobody can act on.
 ## After claude updates itself
 
 Part of the stream protocol the feed leans on is not public, and any claude
-release may change it. A session on the stream running a claude the stream
-contract has not passed on is marked on its row as not checked for the feed.
-`make stream-contract` checks the installed claude — a few minutes and a dozen
-short turns on haiku — and on a pass clears the mark for that version.
+release may change it. When the feed of a session on the stream breaks after
+claude updated itself, the stream contract says which request changed: it runs
+every request the feed needs against the installed claude, in a directory of
+its own — a few minutes and a dozen short turns on haiku.
+
+```bash
+python3 deploy/claude/stream-contract.py     # or make stream-contract; exit 0: every required check holds
+```
 
 ## Why a part alone breaks
 
@@ -64,3 +86,9 @@ for it:
 
 The sign of a skipped part: the change is merged, the tests are green, and the
 behaviour on the phone is the old one.
+
+## By hand
+
+For an install made without the installer, the same order by hand is in
+[`INSTALL.md`](https://github.com/BeMySlaveDarlin/aacpanel/blob/main/INSTALL.md),
+"Updating by hand".

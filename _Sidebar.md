@@ -7,6 +7,7 @@
 - [Settings of the map](Settings-of-the-map)
 - [Launch parameters](Launch-parameters)
 - [Updating](Updating)
+- [Removing the panel](Removing-the-panel)
 
 **Everyday**
 - [Screens on the phone](Screens-on-the-phone)

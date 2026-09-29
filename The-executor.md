@@ -86,12 +86,15 @@ The unit runs the executor itself. The same file is called in other roles:
 
 ## A new action does not arrive with a rollout
 
-The service travels as an image, the executor as a separate binary that is built
-by hand. Until it is rebuilt, the button is there on the phone and the journal
+The service travels as an image, the executor as a separate binary built on the
+machine. Until it is rebuilt, the button is there on the phone and the journal
 says "unknown action". The rule works both ways: the mismatch is the same
-whether an action was added or removed.
+whether an action was added or removed. `./install.sh update` rebuilds it
+together with the rest of the stack, with the Go the installer keeps in its
+cache.
 
-**It is built beside itself and renamed into place:**
+**It is built beside itself and renamed into place** — by the installer, or by
+hand:
 
 ```bash
 go build -o ~/bin/aacpanel-exec.new ./cmd/aacpanel-exec

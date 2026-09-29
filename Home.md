@@ -27,6 +27,7 @@ project. Self-hosted under MIT: no account of ours, no plan, no server of ours.
 | understand how it is built | [Architecture](Architecture) |
 | reach it from outside | [Network and access](Network-and-access) |
 | update it | [Updating](Updating) |
+| take it off the machine | [Removing the panel](Removing-the-panel) |
 | change something in it | [Development](Development) |
 
 ## What it does
@@ -68,11 +69,18 @@ executor runs programs — so transcripts are closed to it. The whole of it is i
 |---|---|
 | Linux with systemd | there is nothing to install |
 | docker + compose v2 | there is no panel |
-| Go | not a single action on the host |
 | tmux | no session will open, in the console or in the feed |
 | python3 | every screen is empty |
 | jq | the status line writes nothing: the limits of an account wait for the executor's probe |
 | claude | there is nothing to show |
 | a terminal (`konsole`, `gnome-terminal`, `alacritty`…) | no windows; the normal mode for a machine without graphics |
 
-Postgres does not have to be installed — it arrives as a container.
+Postgres does not have to be installed — it arrives as a container — and neither
+does Go: the installer downloads its own into a cache and builds itself and the
+executor with it. On Debian, Ubuntu and their kin it offers to install docker,
+compose, tmux and jq with apt as well, and the whole install is one command —
+see [Install](Install):
+
+```bash
+git clone https://github.com/BeMySlaveDarlin/aacpanel ~/aacpanel && ~/aacpanel/install.sh
+```

@@ -2,6 +2,37 @@
 
 ## Four ways in
 
+This machine is always a way in: `http://localhost:8776`. The other three are
+parts of the kit the [installer](Install) offers under "Ways in besides this
+machine", and each one checked asks its own questions:
+
+| Way in | The installer asks | It writes into `.env` | What stays yours |
+|---|---|---|---|
+| **this machine** | nothing | `AACP_RP_ID=localhost`, `AACP_RP_ORIGINS=http://localhost:8776`, while it is the home of the passkeys | — |
+| **Tailscale** | the one-time auth key, read from a file (`--ts-authkey-file`), never shown; the node's name, `aacpanel` unless told | `AACP_TAILSCALE=1`, `AACP_TS_HOSTNAME`, and the key only until the node signs in. Then the node's name: as the home of the passkeys, or — beside a domain — as a further leg with a listener of its own (`AACP_TS_URL`, `AACP_TS_SERVE`, `AACP_TS_ADDR=:8778`) | a tailnet with MagicDNS and HTTPS Certificates on; the Tailscale app on the phone; the node in the admin console, which uninstall does not remove |
+| **home network, TLS** | the address to listen on, from the machine's own; the certificate, from the pairs `<name>.crt` and `<name>.key` in `/etc/ssl/aacpanel` and `~/certs`, or plain http | `AACP_LAN_BIND`, `AACP_TLS_DIR`, `AACP_TLS_CERT`, `AACP_TLS_KEY`, `AACP_LAN_ADDR`, `AACP_LAN_PORT`, `AACP_LAN_URL`; for plain http `AACP_BIND` on that address and `AACP_SECURE=0` | issuing and renewing the certificate — a DNS-01 one, since a public CA does not issue for a home address |
+| **own domain** | the domain; where your reverse proxy reaches the panel — `127.0.0.1`, the `docker0` address, a WireGuard address, a home address | `AACP_PUBLIC_URL`, `AACP_RP_ID`, `AACP_RP_ORIGINS`, `AACP_BIND` | the DNS record, the proxy and its certificate; a sample proxy is `deploy/nginx-aacpanel.conf` |
+
+**The passkeys have one home**, and the kit decides it: the domain when there is
+one, else the tailnet node, else this machine. The other ways in hand a sign-in
+over to it. A key is baked with its home, so moving the home voids every key
+enrolled: the installer asks you to type the new address before it does, and a
+run without a terminal moves it only with `--passkey-home`.
+
+**The home network alone** hands its sign-in over to localhost, which a phone
+cannot open, so the installer offers a token instead (`AACP_TOKEN`): a phone at
+home signs in with it. Keep it like a password.
+
+**The live terminal from other devices** is asked once a way in besides this
+machine is checked, and the answer suggested is No (`AACP_TERM_PUBLIC`): Yes is
+raw input into a live session past the confirmation gate, for whoever holds a
+passkey, from wherever the panel is reachable.
+
+Port 8443 taken by something else moves the home-network listener to a free
+port of 18443–18499.
+
+## Four listeners
+
 The panel answers on up to four listeners at once. They carry **the same
 routes**; what differs is what guards the door and whether the live session
 terminal is in the set.

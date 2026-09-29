@@ -37,7 +37,14 @@ it puts words before another agent.
 ## A session started by hand
 
 A session started in a terminal, not by the panel, gets the same tools from its
-account. One command an account adds the server at the user level, for every
+account. The [installer](Install) gives every account it serves the server —
+Panel tools is a part of the kit that does not come off — and allows the
+checklist, `brief_publish`, `brief_delete` and `notify` in the account's
+`permissions.allow`, plus `session_restart` while Self-restart stays checked,
+as it is unless you take it out. It adds the server with claude's own command
+and only reads claude's `.claude.json`, which claude rewrites all the time.
+
+By hand, one command an account adds the server at the user level, for every
 project of that account:
 
 ```bash
@@ -57,7 +64,8 @@ claude mcp get aacpanel          # Scope: User config, Status: Connected
   line, takes the place of the account's: the tools are there once.
 
 Such a session is allowed nothing of the server until the account says so, in
-`permissions.allow` of `<account>/settings.json`:
+`permissions.allow` of `<account>/settings.json` — the lines the installer
+writes:
 
 ```json
 {"permissions": {"allow": [

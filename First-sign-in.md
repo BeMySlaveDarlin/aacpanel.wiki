@@ -6,16 +6,35 @@ all: a browser hands out a key only over https or on localhost.
 
 ## The first device
 
-The enrolment code for the first device is printed by the binary on the machine
-itself — there is no other way in:
+The enrolment code for the first device comes from the machine itself — there
+is no other way in. The install ends with it when no device is enrolled yet: a
+frame with the code, the address to open and a countdown, `r` for a new code.
 
-```bash
-docker compose exec aacpanel /aacpanel -enroll
+```
+╭─ First device ───────────────────────────────────────────────────────────────╮
+│ Open  http://localhost:8776  and enter the code                              │
+│                                                                              │
+│                                 7KQ2M-X9D4P                                  │
+│                                                                              │
+│ valid 4:37 · once · r — a new code · q — finish                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
 ```
 
-The code lives five minutes and works once. Then open the panel at your address,
-enrol a passkey (or sign in with the token) — and the second device is already
-enrolled with a code from the panel itself.
+Another code, later, from the clone:
+
+```bash
+./install.sh enroll                              # the same frame
+docker compose exec aacpanel /aacpanel -enroll   # the code alone, from the panel's binary in its container
+```
+
+The code lives five minutes and works once. Open the panel where the passkeys
+live — the domain, else the tailnet name, else `http://localhost:8776` on the
+machine itself — and enrol a passkey. On a machine without a browser, forward
+the port from your computer, `ssh -L 8776:127.0.0.1:8776 <user>@<host>`, and
+open `http://localhost:8776` there. Where the home network is the only way in
+besides the machine, a phone signs in with the token instead: `AACP_TOKEN` in
+the clone's `.env`. The second device is enrolled with a code from the panel
+itself.
 
 ## The session
 
@@ -33,17 +52,27 @@ signs everyone out at once.
 
 The domain is baked into the key itself, which is why the default is `localhost`
 and not somebody's production address: changing the domain voids every key
-already enrolled, and a value like that is not hidden in the code.
+already enrolled, and a value like that is not hidden in the code. The installer
+takes it from the kit — the domain, else the tailnet node, else localhost — and
+asks you to type the new address before a run moves it; see
+[Network and access](Network-and-access).
 
 ## What to do next
 
-The "contour → group → project" map is set up after signing in, on the
-Profiles tab of the phone or from Projects in the sessions section at a desk:
-until there is a first contour the projects screen is empty. The contour is taken from an account the machine already has — the
-screen lists the accounts the map has no contour for; only a machine with no
-contour router takes one typed by hand, with its paths. Then a group and a
-project, which lives in the console unless its launch parameters put it in the
-feed. See [The map](The-map).
+The installer puts on the "contour → group → project" map what it was told: a
+contour for every account it serves, a first group and its projects. The rest
+is done after signing in, on the Profiles tab of the phone or from Projects in
+the sessions section at a desk; with no contour at all the projects screen is
+empty. A contour is taken from an account the machine already has — the screen
+lists the accounts the map has no contour for; only a machine with no contour
+router takes one typed by hand, with its paths. A project's sessions live on the
+stream or in the console, as its launch parameters say — the installer writes
+the answer to "How are sessions kept?" into the contours it makes. See
+[The map](The-map).
+
+`./install.sh check` walks the chain the panel works through, a line a link, and
+`./install.sh check --session` opens a test session through the executor and
+closes it.
 
 ## What cannot be checked with a command
 

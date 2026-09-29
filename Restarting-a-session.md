@@ -54,6 +54,8 @@ model whose window is not known does not trigger the hook.
 
 Where the account has no hook, Auto restart does nothing at all. The hook is
 `deploy/claude/context-guard.py` — see [Hooks and scripts](Hooks-and-scripts).
+The installer puts it into every account it serves unless Context cap is taken
+out of the kit.
 
 ## What a restart does
 

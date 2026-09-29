@@ -77,7 +77,7 @@ A deleted project can be taken back from the journal of the map — see
 **Two projects never answer to one session name.** A session name is the
 machine's, not the contour's: tmux keeps one namespace for all of them, and a
 project with no session name of its own answers to the name of its directory — so
-`Work/ai-platform` and `Algo/ai-platform` collide even under different labels. A
+`Work/api` and `Clients/api` collide even under different labels. A
 save that would make two projects answer to one name — a new project, a changed
 name or directory, a deleted project taken back — is refused with the project
 that holds it; give one of them a session name of its own. A pair already in the

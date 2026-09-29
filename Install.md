@@ -1,9 +1,125 @@
 # Install
 
-The step-by-step is [`INSTALL.md`](https://github.com/BeMySlaveDarlin/aacpanel/blob/main/INSTALL.md)
-in the repository — eighteen steps, written to be followed on a fresh machine.
-This page is the map of it: what appears, in what order, and which steps have a
-cost worth knowing before you start.
+One command, on a machine of the Debian and Ubuntu family with systemd:
+
+```bash
+git clone https://github.com/BeMySlaveDarlin/aacpanel ~/aacpanel && ~/aacpanel/install.sh
+```
+
+`install.sh` downloads the Go that `go.mod` names into
+`~/.cache/aacpanel-install`, checked against the checksum go.dev publishes,
+builds the installer with it and hands over. The installer looks the machine
+over, asks its questions, shows a plan — and changes nothing before you approve
+it. Then it goes step by step, each step checked on the machine before the next
+begins, and writes every change into a manifest before making it, so that
+[removing the panel](Removing-the-panel) takes back exactly that.
+
+The whole of it — every flag, every diagnosis, and every step written out to be
+done by hand or by an agent where the installer cannot run — is
+[`INSTALL.md`](https://github.com/BeMySlaveDarlin/aacpanel/blob/main/INSTALL.md)
+in the repository.
+
+## Before you run it
+
+- **The clone stays where it is.** The collector and the hooks of claude run
+  straight from the tree: moving it is a reinstall. It belongs to you, lies on a
+  disk rather than tmpfs, and its path has no spaces or quotes.
+- **Run it as the user whose sessions the panel manages**, not as root.
+- **One step runs as root**, in one sudo, and it is one file to read before you
+  say yes: `deploy/install/root.sh`. Without sudo of your own, answer No there —
+  the run stops with the command for an administrator and goes on once it ran.
+- **claude is installed first**, natively:
+  `curl -fsSL https://claude.ai/install.sh | bash`. Signing in can wait: the
+  installer offers the terminal for it.
+- **Decide where the panel is opened from** — this machine, Tailscale, the home
+  network with a certificate, your own domain. See
+  [Network and access](Network-and-access): the choice decides where the
+  passkeys live, and moving them later voids every key enrolled.
+
+docker, compose, tmux and jq it offers to install with apt when they are
+missing.
+
+## What it asks
+
+Blocks of questions, a tab a question, the way Claude Code asks. The first
+option is what the machine gives, with where it came from; Enter all the way
+takes the suggested answers.
+
+| Block | What it decides |
+|---|---|
+| Prerequisites | only for what is missing: whether the root step installs it |
+| This machine | the name of the host, the home session, where projects live, the state directory |
+| Session windows | the terminal a window to a session opens in, whether it opens on start, the display, the locale — the first three only where there is a display |
+| Claude | what starts claude, which accounts the panel serves, whether sessions live on the stream or in tmux |
+| Sign in | an account not signed in: now, with the terminal handed to claude, or later |
+| Kit | what goes in besides the panel — see below |
+| Access | the questions of each way in the kit holds, and whether the live terminal is shown to other devices |
+| More settings | only when asked for: probes of local services, the contact for pushes, how long a sign-in lasts |
+| Map | the name of each account's contour, a first group, its projects |
+
+**The kit** is one list. Three parts are the panel itself and do not come off:
+the question relay, the limits snapshot, the panel's tools. Five are checked for
+you: copies of published pages, the brief reminder, the context cap, the
+checklist nudge and the self-restart. The rest waits to be asked for: the prompt
+stamp, the cost snapshot, the weekly docker cleanup, the three ways in besides
+this machine, and the test database for `make check`. What each part is:
+[Hooks and scripts](Hooks-and-scripts), [The panel's tools](Panel-tools).
+
+## How it looks
+
+What is done goes into the terminal's scrollback and stays there; only the
+bottom part lives. The check of the machine:
+
+```
+⏺ Check the machine
+  ⎿  ✓ Ubuntu 24.04.3 LTS · x86_64 · systemd 255
+     ✓ docker 27.5.1 · compose 2.33.1 · system daemon
+     ✓ claude 2.1.283 · ~/.local/bin/claude
+     ⚠ tmux is missing: sessions live in it, and without it the executor turns
+       off every action on sessions. The installer offers to install it.
+     ✓ ports 8776, 8777, 8443 are free
+     … +7 checks (ctrl+o to expand)
+```
+
+The plan, with where every value came from:
+
+```
+╭─ Install plan ───────────────────────────────────────────────────────────────╮
+│ As root — one sudo                                                           │
+│   · apt install tmux                                                     new │
+│   · /var/lib/aacpanel, owner dev                                         new │
+│   · aacpanel-agent@.service, enabled for dev                             new │
+│   · linger for dev                                                       new │
+│ As you                                                                       │
+│   · ~/bin/aacpanel-exec, built with the installer's Go                   new │
+│   · aacpanel-exec.service, user unit                                     new │
+│   · compose: aacpanel, aacpanel-db, socket-proxy                         new │
+│   · map: contour personal (~/.claude)                                    new │
+│ In claude settings — ~/.claude/settings.json                                 │
+│   · question hook · status line before yours · MCP server                    │
+│ Values                                                                       │
+│   host lab (hostname) · home session lab (host name)                         │
+│   …                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+```
+
+The part as root is framed on its own, with the command whole, what it does, and
+"Show the script first". A long step shows its last lines and the list of steps;
+Ctrl+O opens everything it printed. A step that fails stops the run with a
+diagnosis in a line and what to do about it, and the run goes on from that step
+once it is fixed — every step looks at the machine first and passes by what is
+in place. Ctrl+C while it asks leaves the machine as it was; while a step works,
+it stops after that step.
+
+**Without a terminal** — a script, CI, an agent — every question has a flag, and
+`--yes` takes the suggested answer of the rest:
+
+```bash
+./install.sh --yes --plain --transport tmux --no-windows --kit +stamp,-cap
+```
+
+`./install.sh plan` asks the same and shows the plan without changing anything;
+`./install.sh demo` walks the whole install on a made-up machine.
 
 ## What appears on the machine
 
@@ -13,59 +129,21 @@ cost worth knowing before you start.
 | `aacpanel-db` | container, Postgres | the service will not come up |
 | `aacpanel-socket-proxy` | container | the container tree is empty |
 | `aacpanel-agent` | systemd **system** unit, python from the working tree | every screen is empty |
-| `aacpanel-exec` | systemd **user** unit, the Go binary `<home>/bin/aacpanel-exec` | the panel only shows, not a single button |
+| `aacpanel-exec` | systemd **user** unit, the Go binary `~/bin/aacpanel-exec` | the panel only shows, not a single button |
 
-Smaller traces: the machine description `<state>/host.env`, the secrets in the
-repository's `.env`, the question hook and the status line in the
-`settings.json` of every claude account (and the [hooks](Hooks-and-scripts) you
-choose), the panel's MCP server in the accounts whose sessions are started by
-hand, the executor's state under `~/.local/state`, `loginctl enable-linger` for
-your user.
+Smaller traces: the machine description `/var/lib/aacpanel/host.env`, the
+secrets in the clone's `.env`, the kit in the `settings.json` of every claude
+account and the panel's server in each, linger for your user, the executor's
+state under `~/.local/state`. The installer's own account — the manifest, the
+journals of its runs, the copies of the files it changed — lies in
+`~/.local/state/aacpanel-install`.
 
-## The order
+## What comes next
 
-1. **Dependencies** — docker with compose v2, Go, tmux, python3, jq, curl, git,
-   openssl, claude, and a terminal emulator if the machine has a desktop.
-2. **The clone goes somewhere permanent.** The agent and the executor are run
-   from the working tree, so the path is part of the install.
-3. **Decide where the panel is opened from** — this fixes the passkey domain,
-   and changing it later voids every key already enrolled.
-4. **The state directory and `host.env`** — what only the host knows: the
-   display, the claude wrapper, the registry of contours, the roots to walk.
-5. **Secrets in `.env`** — the signing key, the database password, and the
-   variables of the way in chosen above. The VAPID keys of pushes are made
-   by the service on its first start and kept in the database.
-6. **Linger and the socket directory**, so the user units live without a login.
-7. **Bring the panel up**, then create the application role in the database.
-8. **Wire up claude** — the question hook and the status line at least; the rest
-   of the [hooks](Hooks-and-scripts) as wanted, and [the panel's tools](Panel-tools)
-   for sessions started by hand.
-9. **The units**, then build and start the executor.
-10. **The check**, then [the first sign-in](First-sign-in).
-
-## The steps with a price
-
-- **The passkey domain** (§4 of `INSTALL.md`) is baked into every key. Pick the address you
-  will actually use.
-- **The application role** (§9) is created by hand once; its rights are
-  brought to the declared set by the service at every start.
-- **The executor is built by hand** and does not travel with the image: after an
-  update that adds an action, rebuild it or the button will answer "unknown
-  action" — see [The executor](The-executor).
-- **`AACP_TEST_DSN`** is only for running the tests; without it every test with
-  a database is skipped silently — see [Development](Development).
-
-## Updating
-
-The whole stack, every time — see [Updating](Updating): `git pull`, rebuild the
-image and bring it up, build the executor beside itself and rename it into
-place, restart it, restart the collector. Migrations are applied when the image
-starts; an applied file is never run again, so a change of schema is a new file
-— see [Database](Database).
-
-## Removing it
-
-§17 of `INSTALL.md`: the containers, the units and the executor first; then,
-one at a time because they are data, the volumes of the database and of the
-tailnet node, the state directory, the lines in the accounts' `settings.json`,
-the panel's MCP server in the accounts, the executor's state, and the linger.
+- The code of the first device ends the install — see
+  [First sign-in](First-sign-in).
+- `./install.sh check` walks the chain the panel works through, a line a link;
+  `--session` opens a test session through the executor and closes it.
+- `./install.sh enroll` gives a code for another device.
+- [Updating](Updating) is `./install.sh update`.
+- [Removing the panel](Removing-the-panel) is `./install.sh uninstall`.
