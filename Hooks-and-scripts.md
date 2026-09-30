@@ -19,7 +19,8 @@ the kit for you, two wait to be asked for:
 | `deploy/claude/context-guard.py` | `Stop` | Context cap, checked | past its context cap a session with Auto restart wraps up and restarts itself — see [When a session restarts itself](Restarting-a-session) |
 | `deploy/claude/checklist-reminder.py` | `Stop` | Checklist nudge, checked | a session that has the panel's checklist tool and did work past an unfinished checklist it did not touch is asked once whether the checklist changed — see [Panel tools](Panel-tools) |
 | `deploy/claude/prompt-stamp.py` | `UserPromptSubmit`, `PostToolBatch` | Prompt stamp, on request | every prompt arrives with today's date, how full the context is and where the project's context cap falls in the window (`finalize from 160k`, and `CONTEXT past the cap` once it is over; with Auto restart, `auto restart at 160k` and no alarm), the limits of the account and the load of the machine. It costs tokens in every message |
-| `deploy/claude/cost-snapshot.py` | `Stop`, `SubagentStop` | Cost snapshot, on request | a line per turn into the account's own `logs/cost.jsonl`: where the tokens went |
+| `deploy/claude/cost-snapshot.py` | `Stop`, `SubagentStop` | Cost snapshot, on request | a line per turn into the account's own `logs/cost.jsonl`: where the tokens went, the session apart from its subagents |
+| `deploy/claude/background-reminder.py` | `Stop` | Background work, on request | a command or a watch left running in the background for over an hour is named to the session, once every two hours at most, with a word more for a wait loop that has no time limit; subagents and workflows end on their own and are not named |
 
 The kit holds two more parts that are not hooks: Panel tools, always, and
 Self-restart, checked — see [The panel's tools](Panel-tools). And one on request
@@ -43,22 +44,30 @@ two hooks on one event give two stamps in every message.
 ## How they are wired
 
 Each is an entry in the account's `settings.json`, in a group of its own under
-its event, calling the script with `python3` and the path in the clone:
+its event, calling the script with `python3` and the path in the clone, behind
+a check that the script is there:
 
 ```json
 {"hooks": {"PostToolUse": [
   {"matcher": "Artifact",
-   "hooks": [{"type": "command", "command": "python3 <clone>/deploy/claude/artifact-copy.py", "timeout": 10}]}
+   "hooks": [{"type": "command", "command": "test -f <clone>/deploy/claude/artifact-copy.py && python3 <clone>/deploy/claude/artifact-copy.py", "timeout": 10}]}
 ]}}
 ```
+
+The check is there because python on a missing file exits 2, which claude reads
+as "do not stop" for a `Stop` hook, "throw the prompt away" for
+`UserPromptSubmit` and "refuse the call" for `PreToolUse`: a clone moved or a
+script renamed would hold every session of the account. Behind the check such
+a hook exits 1, an error claude reports under every turn and passes over, until
+the clone is back or the installer runs again.
 
 Because they are called with the interpreter named, these files do not need an
 executable bit. The installer edits the file as JSON, keeping the order of its
 keys and every hook of your own; a hook of the panel's already there is changed
 where it stands, never added twice, and a file that does not parse is left
 untouched with the run stopped on it. Where the state directory is not
-`/var/lib/aacpanel`, the context guard and the prompt stamp are told it:
-`AACP_STATE_DIR='<state>' python3 …`.
+`/var/lib/aacpanel`, the context guard, the prompt stamp and the background
+reminder are told it: `… && AACP_STATE_DIR='<state>' python3 …`.
 
 A part taken out of the kit on a later run takes its hook out, and uninstall
 takes out all of them: a `settings.json` nobody touched since the installer
