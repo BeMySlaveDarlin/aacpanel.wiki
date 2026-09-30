@@ -63,7 +63,10 @@ The `session_restart` tool asks the panel over its local listener to restart the
 session by its conversation. The session is closed the gentle way — the
 transcript is complete — and a new one comes up with an empty context, the old
 conversation staying in the archive and opening from there; with `continue` it
-goes on with the same conversation instead.
+goes on with the same conversation instead. A restart the person asks for is a
+fresh one: the tool's word keeps `continue` for their ask to keep the
+conversation, since a model left to choose takes it to spare itself the notes a
+fresh start wants first.
 
 **A project session comes back as its project.** The service finds the project
 by the session's directory and starts it with the project's launch, under the
