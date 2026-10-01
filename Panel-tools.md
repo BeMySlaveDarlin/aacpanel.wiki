@@ -15,9 +15,13 @@ the executor started as `aacpanel-exec -mcp`. The model calls a tool of it as
 
 The server's word to a session, in its system prompt, carries a line from every
 tool saying when to reach for it, since the tools of a server are often deferred
-and their descriptions unread. Claude keeps 2048 characters of that word and
-cuts the rest mid-sentence, so the lead and every line fit it — even when the
-place holds the longest checklist the tool takes — and a test holds that.
+and their descriptions unread. Claude keeps 2048 UTF-16 units of that word by
+default and cuts the rest mid-sentence. The launcher lifts the ceiling to 4096
+with `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH` in the environment of every
+session it hands the tools — claude holds the description of every tool of
+every server to the same ceiling, so those are lifted too — and the lead and
+every line fit the lifted ceiling, even when the place holds the longest
+checklist the tool takes; a test holds that.
 
 The rules of writing a brief that `brief_publish` returns are the shipped ones,
 followed by the machine's own where
@@ -59,6 +63,10 @@ claude mcp get aacpanel          # Scope: User config, Status: Connected
   after the name: `-e AACP_STATE_DIR=<state>`.
 - **A second `add` of the same name is refused**: a new path goes in after
   `claude mcp remove aacpanel -s user`.
+- **A session started by hand keeps 2048 units of the server's word**, claude's
+  default, and past them loses the lines of the last tools: it gets the panel's
+  ceiling with `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH=4096` in the environment
+  claude starts in.
 - **A session the panel starts in such an account still has one server.**
   claude keeps one server of a name, and the launcher's, given on the command
   line, takes the place of the account's: the tools are there once.
