@@ -106,6 +106,9 @@ conversations sorted by the worst cache hit first.
 and bytes done during it, the contours as bars, the failures and what was
 skipped. Closing it does not stop the round.
 
+**Ctrl+F over a conversation** searches the whole of it on the host rather
+than the loaded part of the page — see [Finding a place in a conversation](Screens-on-the-phone#finding-a-place-in-a-conversation).
+
 ## The size is yours to set
 
 One number moves the whole interface: the root font size, `1.0` to `1.6` in

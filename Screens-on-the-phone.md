@@ -54,7 +54,7 @@ journal**, **Briefs** and signing out. The bell leads to **Alerts**.
 |---|---|
 | **Sessions** | the subscription limits of the contour (5 hours, 7 days, when each window resets, and the age of the snapshot), then the contour laid out by project: first the projects whose session waits for you, then the ones at work, then the quiet ones — a few, the rest a tap away in the archive. A block holds the project's live sessions as rows — what each does or waits on, how full its context is, the model, whether it lives in the console or the feed, the step of its checklist and Remote Control — the sessions still coming up, counted in seconds, and a new session; a block with nothing live shows its last conversation. A session the panel did not start stands apart and is only read; a claude started inside another session's work folds under it. A tap anywhere on a row opens the conversation |
 | **A project** | opened from the contour's list in Sessions: the command its next launch runs, a warning where a running session differs from it, opening a session in the console or the feed, the project's live sessions, and the way into its [settings](Settings-of-the-map) |
-| **A conversation** | the feed — messages, thinking, tool calls, letters from other sessions and subagents, attachments — with a strip of what each piece of work did beside the replies; the line over the composer with what the session does right now and the step of its checklist; the composer, with files, a queue and a command after `!`; the question sheet and the permission dock; background tasks, subagents and workflows with a stop on each and a feed of their own; slash commands; files and pages sent to you; the session terminal; a window on the host desktop — see [Answering an agent](Answering-an-agent) |
+| **A conversation** | the feed — messages, thinking, tool calls, letters from other sessions and subagents, attachments — with a strip of what each piece of work did beside the replies; the line over the composer with what the session does right now and the step of its checklist; the composer, with files, a queue and a command after `!`; the question sheet and the permission dock; background tasks, subagents and workflows with a stop on each and a feed of their own; slash commands; files and pages sent to you; the session terminal; a window on the host desktop; a search through the whole conversation — see [Answering an agent](Answering-an-agent) |
 | **Containers** | the stack → container tree with processor, memory and health; the filters `All / Running / Down / Unhealthy`; a stack up or down from its header; a tap opens the container — image, service, state, ports, its load chart, and restart, stop or start. With a filter or a search on, every stack is held open, because a folded stack would hide a match |
 | **Logs** | not a screen but a dock over the bottom menu: the live log of one container, stderr apart, sticking to the bottom until you scroll up. It survives switching tabs |
 | **Machine** | everything about the host in one place, and the two blocks inside it: **resources** — processor, memory, disks, network, top processes, with history rolled up by minute and by hour — and **probes**, the tunnels, ports and external APIs, with what answers, how fast, and since when it does not |
@@ -69,6 +69,19 @@ journal**, **Briefs** and signing out. The bell leads to **Alerts**.
 | **Devices** | what has access to the panel, and how to take it away |
 | **Settings** | what the panel is running with — read-only, and it says what changing each thing would cost |
 | **Sign-in** | a passkey for a known device, an enrolment code for a new one, and a token where a passkey cannot work at all |
+
+## Finding a place in a conversation
+
+**Find in the conversation**, in the conversation's menu (⋯), opens a bar over
+the feed; at a desk Ctrl+F (Cmd+F) does the same instead of the browser's own
+find, which sees only the part of the feed that is loaded. The search runs on
+the host through the whole transcript: your messages, the model's answers,
+letters from other sessions and subagents, and the titles of cards — not tool
+calls, their output or thinking. The newest match comes first; Enter (or the
+up arrow) goes to an older one, Shift+Enter back. A match far up loads the
+part of the conversation around it, and **Back to the end** returns to the live
+tail. Matches are marked in place, the current one brighter. Esc, the close
+button or the back gesture puts the bar away.
 
 ## Three things that are not obvious
 
