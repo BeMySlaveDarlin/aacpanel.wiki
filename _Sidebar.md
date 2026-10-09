@@ -17,6 +17,7 @@
 - [Permission modes](Permission-modes)
 - [When a session restarts itself](Restarting-a-session)
 - [Briefs](Briefs)
+- [Secrets](Secrets)
 - [Artifacts](Artifacts)
 - [Dictation](Dictation)
 - [The session terminal](Terminal)

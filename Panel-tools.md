@@ -10,6 +10,7 @@ the executor started as `aacpanel-exec -mcp`. The model calls a tool of it as
 | **`brief_publish`** | publishes a long piece with questions in it, read in the panel at whatever length it takes; the answers come back as an ordinary message — see [Briefs](Briefs). Called without a document it returns the rules of writing one |
 | **`brief_delete`** | takes a brief of the session's directory off the shelf |
 | **`notify`** | the session calls the person to it: one line arrives on the phone as a push that opens that very session. It is not a question — nothing waits for an answer and the turn goes on |
+| **`secret_ask`** | asks the person for a credential without the value entering the conversation: a card in the feed opens a notepad the session prepared, the host saves what is typed to a file only its owner reads, and the session gets the path — see [Secrets](Secrets) |
 | **`session_restart`** | restarts the session as its project from the map: the project's launch, its contour, and the message after a restart as the first; with `continue` it goes on with the same conversation — see [When a session restarts itself](Restarting-a-session) |
 | **`send_to_session`** | lists the live sessions of every account on the machine, and sends a letter to one of them, which reads it as a letter from another session and never as its person's words |
 
@@ -33,7 +34,7 @@ nobody has sent for thirty days is swept when a server starts.
 Every session the launcher starts, in the console or on the stream, gets the
 server on its command line (`--mcp-config`), unless the **Panel tools** launch
 parameter of its contour or project is off. The checklist, `brief_publish`,
-`brief_delete`, `notify` and `session_restart` are allowed by name, so a call
+`brief_delete`, `notify`, `secret_ask` and `session_restart` are allowed by name, so a call
 of one never waits on a person: the restart past the context cap is done with
 nobody at the screen. `send_to_session` asks, as any tool nobody allowed does —
 it puts words before another agent.
@@ -43,7 +44,7 @@ it puts words before another agent.
 A session started in a terminal, not by the panel, gets the same tools from its
 account. The [installer](Install) gives every account it serves the server —
 Panel tools is a part of the kit that does not come off — and allows the
-checklist, `brief_publish`, `brief_delete` and `notify` in the account's
+checklist, `brief_publish`, `brief_delete`, `notify` and `secret_ask` in the account's
 `permissions.allow`, plus `session_restart` while Self-restart stays checked,
 as it is unless you take it out. It adds the server with claude's own command
 and only reads claude's `.claude.json`, which claude rewrites all the time.
@@ -79,10 +80,10 @@ writes:
 {"permissions": {"allow": [
   "mcp__aacpanel__checklist", "mcp__aacpanel__brief_publish",
   "mcp__aacpanel__brief_delete", "mcp__aacpanel__notify",
-  "mcp__aacpanel__session_restart"]}}
+  "mcp__aacpanel__secret_ask", "mcp__aacpanel__session_restart"]}}
 ```
 
-These are the five the panel allows in its own sessions. The restart among them
+These are the six the panel allows in its own sessions. The restart among them
 keeps a restart past the context cap from waiting on a permission prompt; the
 price is that the model restarts its own session without asking whenever it
 decides to.
@@ -99,6 +100,7 @@ it, and a restart or a letter comes from the session that asked.
 | `checklist` | a file of the place in the owner's state, `~/.local/state/aacpanel/checklists/` |
 | `brief_publish`, `brief_delete` | the collector's `brief.sock` |
 | `notify` | the collector's `notify.sock` |
+| `secret_ask` | the collector's `notify.sock`, to call the phone; the card is drawn from the call in the transcript, and the panel keeps nothing of the request |
 | `session_restart`, `send_to_session` | the panel's local listener (`AACP_PANEL_URL`, `http://127.0.0.1:8777` by default), as the actions `session.restart` and `session.letter` |
 
 **The restart goes through the panel on purpose.** A project session has to come
@@ -125,5 +127,5 @@ and tools of the sessions dial them:
 |---|---|---|
 | `ask.sock` | a session's question | the question hook |
 | `brief.sock` | a published brief and its removal | `brief_publish`, `brief_delete` |
-| `notify.sock` | a call to the person | `notify` |
+| `notify.sock` | a call to the person | `notify`, `secret_ask` |
 | `page.sock` | a copy of a published artifact | the artifact hook |
