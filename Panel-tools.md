@@ -13,6 +13,8 @@ the executor started as `aacpanel-exec -mcp`. The model calls a tool of it as
 | **`secret_ask`** | asks the person for a credential without the value entering the conversation: a card in the feed opens a notepad the session prepared, the host saves what is typed to a file only its owner reads, and the session gets the path — see [Secrets](Secrets) |
 | **`session_restart`** | restarts the session as its project from the map: the project's launch, its contour, and the message after a restart as the first; with `continue` it goes on with the same conversation — see [When a session restarts itself](Restarting-a-session) |
 | **`session_open`** | opens a new session of the machine as a project of the map, on the person's word: the directory names the project, the account and the launch are the map's, and `agent` starts claude or codex for this once over the project's own. It carries no words for the new session — work goes to it as a letter |
+| **`session_close`** | closes the session that calls it: on the person's word, or when the session was opened for one job and the job is done |
+| **`observer_start`**, `observer_list`, `observer_stop`, `observer_tail` | the session hands the panel a command to watch; the host keeps it in a unit of its own and wakes the session with a letter on every line, on a line that matches, or when the command ends. An observer belongs to the session that started it and ends with it, a restart included; only sessions on the stream and codex threads can be woken |
 | **`send_to_session`** | lists the live sessions of every account on the machine, codex threads among them, and sends a letter to one of them, which reads it as a letter from another session and never as its person's words |
 
 The server's word to a session, in its system prompt, carries a line from every
@@ -157,7 +159,8 @@ it, and a restart or a letter comes from the session that asked.
 | `brief_publish`, `brief_delete` | the collector's `brief.sock` |
 | `notify` | the collector's `notify.sock` |
 | `secret_ask` | the collector's `notify.sock`, to call the phone; the card is drawn from the call in the transcript, and the panel keeps nothing of the request |
-| `session_restart`, `session_open`, `send_to_session` | the panel's local listener (`AACP_PANEL_URL`, `http://127.0.0.1:8777` by default), as the actions `session.restart`, `session.open` and `session.letter` |
+| `session_restart`, `session_open`, `session_close`, `send_to_session` | the panel's local listener (`AACP_PANEL_URL`, `http://127.0.0.1:8777` by default), as the actions `session.restart`, `session.open`, `session.close` and `session.letter` |
+| `observer_*` | the executor's own socket `$XDG_RUNTIME_DIR/aacpanel-observers/sock`, never the panel's listener: an observer runs a command, and the service must not be able to start one |
 
 **The restart goes through the panel on purpose.** A project session has to come
 back with the project's parameters, and those live in the map; a session in the
