@@ -26,7 +26,7 @@ hand — `/var/lib/aacpanel/host.env`, or the one in your state directory — an
 the executor and the collector read them at their start:
 
 ```
-AACP_CODEX_HOMES=<home>/.codex:<home>/.codex-profiles/claude-work
+AACP_CODEX_HOMES=<home>/.codex:<home>/.codex-profiles/work
 AACP_CODEX=<path to the codex program>
 ```
 
@@ -38,14 +38,17 @@ sudo systemctl restart "aacpanel-agent@$USER.service"
 **`AACP_CODEX_HOMES`** names the codex homes — the directories `CODEX_HOME`
 points at — joined by `:` like the claude accounts. A home is named the way a
 claude account is: `~/.codex` is the personal one, any other directory its last
-part without the leading dot. A contour of the [map](The-map) gets codex from
-the home of the same name as its claude account — the name the machine gives
-the account, not the label typed in the panel (see
-[Usage](Usage#how-a-session-finds-its-place-on-the-map)) — and only while that
-directory is there: the registry's name where the registry holds the account,
-the directory's otherwise, so `~/.claude-work` pairs with a home named
-`claude-work`, such as `~/.codex-profiles/claude-work`, and `~/.codex-work`
-would be a contour `codex-work` of its own, paired with no account.
+part without the leading dot. A home pairs with the claude account of its name
+— the registry's name where the registry holds the account, the directory's
+otherwise (see [Usage](Usage#how-a-session-finds-its-place-on-the-map)), so
+`~/.claude-work` is `claude-work` — and, failing that, with the contour the
+installer put on the [map](The-map) under that name: `work` for the same
+account. So `~/.codex-profiles/claude-work` and `~/.codex-profiles/work` both
+serve `~/.claude-work`. Where both are listed, the one named after the account
+wins and the other stands as a contour of its own; of two homes of one name,
+the first listed. A contour renamed on the map after the install pairs only by
+its account's name, since the host does not read the map. A contour gets codex
+only while its home is there.
 
 **`AACP_CODEX`** names the codex program the panel starts a home's daemon and
 codex in tmux with. The panel sets `CODEX_HOME` itself, so a wrapper that picks
