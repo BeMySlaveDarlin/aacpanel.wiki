@@ -19,7 +19,7 @@ the route chip, the zoom, the bell with the count of open alerts — it opens
 **Alerts** — the theme and the way out.
 
 **The keyboard.** `Escape` closes the right panel or a layer; in the sessions
-section `1`–`9` open a session by its number in the list and the arrows walk it.
+section the arrows walk the list of sessions, row by row as they stand.
 All of it goes quiet while you are typing, while the settings are open, and
 while a terminal is on the screen.
 
@@ -44,8 +44,12 @@ section: a heading with the contour's name, how many of its sessions wait for
 you, and two rings of its subscription limits — the share of each window as the
 arc, in a colour that steps at 70 and 90, and under each ring how long until the
 window starts over (`48m`, `3h`, `5d`). Under the heading stand the contour's
-live sessions only, in the order of the project map rather than of their state,
-so the keys `1`–`9` keep naming the same places: each row says what the session
+live sessions only, in blocks of their projects as on the phone: every project
+has a heading of its own — its name, the group of the map and a plus that starts
+a new session in it — even with one session under it, and a session no project
+holds gets a block of its own, marked "outside the map". The blocks keep the order of
+the project map rather than of their sessions' state, so a place does not move
+when a session starts or stops working: each row says what the session
 does or waits on in the words of the phone, a quiet line of what it runs on with
 how full its context is, and the one action done to it besides opening — close,
 or restart for the home session — in its corner, visible without the pointer.

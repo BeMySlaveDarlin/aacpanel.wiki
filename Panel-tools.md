@@ -12,6 +12,7 @@ the executor started as `aacpanel-exec -mcp`. The model calls a tool of it as
 | **`notify`** | the session calls the person to it: one line arrives on the phone as a push that opens that very session. It is not a question — nothing waits for an answer and the turn goes on |
 | **`secret_ask`** | asks the person for a credential without the value entering the conversation: a card in the feed opens a notepad the session prepared, the host saves what is typed to a file only its owner reads, and the session gets the path — see [Secrets](Secrets) |
 | **`session_restart`** | restarts the session as its project from the map: the project's launch, its contour, and the message after a restart as the first; with `continue` it goes on with the same conversation — see [When a session restarts itself](Restarting-a-session) |
+| **`session_open`** | opens a new session of the machine as a project of the map, on the person's word: the directory names the project, the account and the launch are the map's, and `agent` starts claude or codex for this once over the project's own. It carries no words for the new session — work goes to it as a letter |
 | **`send_to_session`** | lists the live sessions of every account on the machine, codex threads among them, and sends a letter to one of them, which reads it as a letter from another session and never as its person's words |
 
 The server's word to a session, in its system prompt, carries a line from every
@@ -156,7 +157,7 @@ it, and a restart or a letter comes from the session that asked.
 | `brief_publish`, `brief_delete` | the collector's `brief.sock` |
 | `notify` | the collector's `notify.sock` |
 | `secret_ask` | the collector's `notify.sock`, to call the phone; the card is drawn from the call in the transcript, and the panel keeps nothing of the request |
-| `session_restart`, `send_to_session` | the panel's local listener (`AACP_PANEL_URL`, `http://127.0.0.1:8777` by default), as the actions `session.restart` and `session.letter` |
+| `session_restart`, `session_open`, `send_to_session` | the panel's local listener (`AACP_PANEL_URL`, `http://127.0.0.1:8777` by default), as the actions `session.restart`, `session.open` and `session.letter` |
 
 **The restart goes through the panel on purpose.** A project session has to come
 back with the project's parameters, and those live in the map; a session in the
