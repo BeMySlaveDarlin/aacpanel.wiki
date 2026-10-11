@@ -25,6 +25,10 @@ on the day of the launch.
 
 ## The parameters
 
+These are the rows of the **Claude** tab, with the first message, which both
+agents read. Which agent a project starts, and codex's own rows, are
+[below](#the-agent-and-the-codex-tab).
+
 | Parameter | What it does | A running session takes a change |
 |---|---|---|
 | **Where it lives** | **Console** — a terminal in tmux, the panel types keys and reads the screen; **Feed** — `claude -p` under a holder, answered with structure, no window on the host. The console where nothing is said. See [Sessions on the stream](Sessions-on-the-stream) | on a move between the two |
@@ -42,6 +46,31 @@ on the day of the launch.
 The context cap, Auto restart and the message after a restart are **not passed
 to claude**: the host reads them from what the executor keeps of the map — see
 [When a session restarts itself](Restarting-a-session).
+
+## The agent, and the Codex tab
+
+**Agent** — Claude Code or Codex, Claude Code where nothing is said — is what
+New of the project starts; a session that runs keeps its agent. It and the
+first message are common to both agents, every other key is one agent's, and
+the settings page lays them out under two tabs: **Claude**, the table above,
+and **Codex**:
+
+| Parameter | What it does |
+|---|---|
+| **Where it lives** | **Daemon** — the thread lives in the daemon of the contour and the panel is its client; **tmux** — codex in a terminal in tmux, on the same daemon. Daemon where nothing is said |
+| **Model** | picked from the models the codex daemon lists, never typed; without a daemon that answers, the row says why the list is empty |
+| **Effort** | the efforts the daemon lists for the chosen model; one the model does not take is struck out |
+| **Approvals** | **Untrusted** — asks about everything not known to be safe; **On request** — asks when the model asks |
+| **Sandbox** | **Read only** — reads the machine, writes nothing; **Workspace** — writes in the project's directory, reads the rest |
+
+A codex key left unset leaves it to `config.toml` of the contour's codex home.
+Never asking and the sandbox off are kept where the map has them and never
+offered, as the modes that stop claude asking are. A change of a codex key
+reaches no running thread, only the next start, and a save offers it to none:
+the model, the effort and the permissions of a running thread change from its
+conversation. Claude's keys — the panel tools, the context cap, Auto restart,
+the environment, extra arguments — do not reach a codex thread. See
+[Codex sessions](Codex-sessions).
 
 ## The command, before anything starts
 

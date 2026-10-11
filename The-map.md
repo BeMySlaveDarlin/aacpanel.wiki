@@ -41,7 +41,9 @@ panel at all. An account on a token has no bridge to claude.ai, so Remote
 Control is struck out there.
 
 A contour also holds the launch parameters its projects inherit — see
-[Launch parameters](Launch-parameters).
+[Launch parameters](Launch-parameters). Where a codex home is named after its
+account, the contour runs codex threads too — see
+[Codex sessions](Codex-sessions).
 
 ## Groups
 

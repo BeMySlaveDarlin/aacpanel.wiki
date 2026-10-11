@@ -14,6 +14,7 @@
 - [The desktop](The-desktop)
 - [Answering an agent](Answering-an-agent)
 - [Sessions on the stream](Sessions-on-the-stream)
+- [Codex sessions](Codex-sessions)
 - [Permission modes](Permission-modes)
 - [When a session restarts itself](Restarting-a-session)
 - [Briefs](Briefs)

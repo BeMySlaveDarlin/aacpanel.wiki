@@ -156,5 +156,7 @@ journals of its runs, the copies of the files it changed — lies in
 - `./install.sh check` walks the chain the panel works through, a line a link;
   `--session` opens a test session through the executor and closes it.
 - `./install.sh enroll` gives a code for another device.
+- Codex threads beside claude take two keys of `host.env` and the panel's
+  server in each codex home, by hand — see [Codex sessions](Codex-sessions).
 - [Updating](Updating) is `./install.sh update`.
 - [Removing the panel](Removing-the-panel) is `./install.sh uninstall`.

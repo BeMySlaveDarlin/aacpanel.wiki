@@ -68,6 +68,10 @@ build of the image filled and which docker keeps without a mark of whose it is
 (`docker builder prune` clears the cache of every build of the machine). The
 clone itself is never touched: delete it once the run is over.
 
+The run knows nothing of codex: a codex home given the panel's server by hand
+keeps it until `CODEX_HOME=<codex home> <codex> mcp remove aacpanel` — see
+[The panel's tools](Panel-tools#under-codex).
+
 A run that stopped — a part as root that needed an administrator, say — is
 taken up again with `./install.sh uninstall`: what went is not taken twice, and
 the manifest still holds the rest.

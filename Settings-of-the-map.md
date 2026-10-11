@@ -23,10 +23,13 @@ two lists equal. The rows themselves are in [Launch parameters](Launch-parameter
 
 ## The page of a project
 
-From the top: the command its next launch runs, where the session lives as two
-cards — the console and the feed — the launch parameters as rows, the project
-itself (directory, session name, base branch), the map's hints and the
-deletion.
+From the top: the agent and the first message, which both agents read; a tab
+for each agent, the project's open first — **Claude**, with the command its
+next launch runs, where the session lives as two cards (the console and the
+feed) and its launch parameters as rows, and **Codex**, with codex's rows (see
+[Launch parameters](Launch-parameters#the-agent-and-the-codex-tab)); then the
+project itself (directory, session name, base branch), the map's hints and the
+deletion. A contour's page has the same two tabs.
 
 Every row says what the value comes to and from which layer — the project, the
 contour, the account's `settings.json`, the panel's own default, or claude —

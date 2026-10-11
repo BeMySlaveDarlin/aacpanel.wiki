@@ -49,11 +49,11 @@ so the keys `1`–`9` keep naming the same places: each row says what the sessio
 does or waits on in the words of the phone, a quiet line of what it runs on with
 how full its context is, and the one action done to it besides opening — close,
 or restart for the home session — in its corner, visible without the pointer.
-Sessions still coming up are counted in seconds, and the runs a session started
-inside its work fold under it. Closed conversations stand apart, on a shelf at
-the foot of the column. The right panel offers the **archive** (asked for one
-contour at a time, with resume) and the **journal**; **Projects** opens the
-settings of the map.
+Sessions still coming up are counted in seconds, the runs a session started
+inside its work fold under it, and the sessions it opened stand a step in under
+it. Closed conversations stand apart, on a shelf at the foot of the column. The
+right panel offers the **archive** (asked for one contour at a time, with
+resume) and the **journal**; **Projects** opens the settings of the map.
 
 **The settings of the map** open from Projects as three columns over the panel,
 where they were left: the tree of contours and their groups, the page of the

@@ -12,7 +12,7 @@ the executor started as `aacpanel-exec -mcp`. The model calls a tool of it as
 | **`notify`** | the session calls the person to it: one line arrives on the phone as a push that opens that very session. It is not a question — nothing waits for an answer and the turn goes on |
 | **`secret_ask`** | asks the person for a credential without the value entering the conversation: a card in the feed opens a notepad the session prepared, the host saves what is typed to a file only its owner reads, and the session gets the path — see [Secrets](Secrets) |
 | **`session_restart`** | restarts the session as its project from the map: the project's launch, its contour, and the message after a restart as the first; with `continue` it goes on with the same conversation — see [When a session restarts itself](Restarting-a-session) |
-| **`send_to_session`** | lists the live sessions of every account on the machine, and sends a letter to one of them, which reads it as a letter from another session and never as its person's words |
+| **`send_to_session`** | lists the live sessions of every account on the machine, codex threads among them, and sends a letter to one of them, which reads it as a letter from another session and never as its person's words |
 
 The server's word to a session, in its system prompt, carries a line from every
 tool saying when to reach for it, since the tools of a server are often deferred
@@ -87,6 +87,61 @@ These are the six the panel allows in its own sessions. The restart among them
 keeps a restart past the context cap from waiting on a permission prompt; the
 price is that the model restarts its own session without asking whenever it
 decides to.
+
+## Under codex
+
+A [codex thread](Codex-sessions) gets the same server with all its tools but
+two: the checklist, `brief_publish`, `brief_delete`, `notify`, `secret_ask` and
+`send_to_session`. The restart is claude's — the daemon keeps the thread, and
+the panel refuses it — and a thread opens no new sessions, which would spend an
+account's limits besides what codex starts on its own. One codex serves many
+threads, and the server takes the thread that calls from the call itself: the
+checklist is kept by the thread, its briefs, calls and secrets go under it, and
+a call that names no thread the codex holds is refused. A letter from a thread
+is signed `codex-<tail> — <contour> — <directory>`; a codex has no socket to be
+answered at, so an answer is a letter of its own.
+
+**A thread the panel starts** gets the server in its configuration at its
+start, with codex's approval mode `approve` on every tool a claude session is
+allowed: codex asks the person before any other call of a tool of a server, so
+the checklist would ask before every update. The letter still asks.
+
+**The threads of codex in a terminal and the runs of `codex exec`** read the
+server from the home's `config.toml`. The installer gives the server to claude
+accounts alone, so every codex home the panel watches gets it by hand, with
+codex's own command, which writes `[mcp_servers.aacpanel]` there:
+
+```bash
+CODEX_HOME=<codex home> <codex> mcp add aacpanel -- <home>/bin/aacpanel-exec -mcp   # every codex home
+CODEX_HOME=<codex home> <codex> mcp get aacpanel                                    # the command above
+```
+
+`<codex>` is the program `AACP_CODEX` names, or `codex` without it: a wrapper
+that picks the home by the directory writes into another home. A second `add`
+of the name replaces the first. Such a thread asks the person before every call
+of a tool of a server, and a run that may not ask (`approval_policy = "never"`)
+has the call refused. The home lets the tools through a tool at a time, since
+the mode of the whole server would let the letter through too:
+
+```toml
+[mcp_servers.aacpanel.tools.checklist]
+approval_mode = "approve"
+[mcp_servers.aacpanel.tools.brief_publish]
+approval_mode = "approve"
+[mcp_servers.aacpanel.tools.brief_delete]
+approval_mode = "approve"
+[mcp_servers.aacpanel.tools.notify]
+approval_mode = "approve"
+[mcp_servers.aacpanel.tools.secret_ask]
+approval_mode = "approve"
+```
+
+The letter is left to ask; a home whose runs may not ask and still write
+letters lets it through the same way,
+`[mcp_servers.aacpanel.tools.send_to_session]`. A run started with
+`--ignore-user-config` reads no `config.toml` and gets the server only from its
+own command line:
+`-c 'mcp_servers.aacpanel.command="<home>/bin/aacpanel-exec"' -c 'mcp_servers.aacpanel.args=["-mcp"]'`.
 
 ## Where the tools reach
 

@@ -117,6 +117,23 @@ directory, never by what the model says. The brief and the call go to the
 collector's sockets; the restart and the letter go to the panel's local listener
 as actions of this machine. See [The panel's tools](Panel-tools).
 
+## Codex sessions
+
+A codex conversation is a thread of the app-server daemon of its codex home,
+which serves every client of that home at once and plays the holder's part:
+it outlives its clients and keeps the turn and the requests that wait for a
+person. The executor keeps one connection per home over the daemon's control
+socket and lists the loaded threads every two seconds; it holds a thread the
+panel started until it closes it, and joins any other only while the panel
+has something to do in it. The notifications that carry the
+conversation are turned off at the handshake, so the executor stays as blind to
+it as it is to claude's transcripts; the feed is the thread's rollout, read by
+the collector as a transcript is. A codex no daemon serves is found by the
+collector by its process, and a run of `codex exec` stands among the agents of
+the claude session that started it. What the panel does to a thread is what the
+protocol does, and every other action is refused by name. See
+[Codex sessions](Codex-sessions).
+
 ## Pushes
 
 The service looks at the host every twenty seconds and pushes what changed, once

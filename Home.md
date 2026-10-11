@@ -18,6 +18,7 @@ project. Self-hosted under MIT: no account of ours, no plan, no server of ours.
 | put it on a machine | [Install](Install), then [First sign-in](First-sign-in) |
 | open your first session | [The map](The-map), [Settings of the map](Settings-of-the-map) and [Launch parameters](Launch-parameters) |
 | keep a session in the feed rather than a terminal | [Sessions on the stream](Sessions-on-the-stream) |
+| run codex threads beside claude | [Codex sessions](Codex-sessions) |
 | know what every screen shows | [Screens on the phone](Screens-on-the-phone), [The desktop](The-desktop) |
 | work with an agent from the phone | [Answering an agent](Answering-an-agent), [Permission modes](Permission-modes) |
 | give a session the checklist, briefs, calls and its own restart | [The panel's tools](Panel-tools), [Hooks and scripts](Hooks-and-scripts) |
@@ -73,6 +74,7 @@ executor runs programs — so transcripts are closed to it. The whole of it is i
 | python3 | every screen is empty |
 | jq | the status line writes nothing: the limits of an account wait for the executor's probe |
 | claude | there is nothing to show |
+| codex, if you want it | no codex sessions; see [Codex sessions](Codex-sessions) |
 | a terminal (`konsole`, `gnome-terminal`, `alacritty`…) | no windows; the normal mode for a machine without graphics |
 
 Postgres does not have to be installed — it arrives as a container — and neither

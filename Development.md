@@ -53,6 +53,29 @@ their output kept apart per target (`--output-sync=target`), so the run lasts as
 long as its longest part and a red target does not keep the others from saying
 what they found.
 
+## After codex updates itself
+
+The codex daemon updates itself, and a release may drop a field the panel
+decodes, rename a status or require a new parameter without a word.
+`make codex-contract` has the installed codex write the schema of its protocol
+— no daemon, no thread, no tokens — and compares it with
+`internal/codex/contract/uses.txt`, every method, field and value the panel
+reads or sends, and with the reference of the release it last passed, kept in
+the tree:
+
+```bash
+make codex-contract                       # what the panel uses that is gone or changed is red, with its name
+make codex-contract CONTRACT_ARGS=-write  # once the report is read: this release becomes the reference
+```
+
+A new kind of item, status or notification is a warning. It is not in
+`make check`, since codex is not on every machine; the comparison itself is,
+over fixtures made of the reference. The rollout the feed reads, the state
+database of a home and the words of a refusal are no part of the schema, and the
+check does not see them change. A call added to `internal/codex` goes into
+`uses.txt` with it: a test of the package fails while the contract does not
+name a method the link uses.
+
 ## Fixtures: the front end is tested in a real engine
 
 `web/check` serves the front-end tree with a fixture page on top of it, opens it

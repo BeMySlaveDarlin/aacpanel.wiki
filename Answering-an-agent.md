@@ -7,7 +7,8 @@ Beside the replies stands what each piece of work did — its calls by kind, the
 files it touched — and a call opens whole with a tap. Below it is the
 composer. Everything that goes into a session from
 here is one of the actions the [executor](The-executor) knows — nothing is typed
-into a session on your behalf.
+into a session on your behalf. A [codex thread](Codex-sessions) is answered from
+the same feed, with the actions codex takes.
 
 ## What you can do from the feed
 

@@ -12,6 +12,9 @@ that says nothing lives in the console.
 | a window on the host | yes | none — the window button moves the session to the console first |
 | reached when the panel is down | `tmux attach` | through the executor, see below |
 
+A [codex thread](Codex-sessions) is kept neither way: the daemon of its codex
+home holds it, as a holder holds a session in the feed.
+
 ## The holder
 
 The pipes of a stream session need a process that outlives the executor and the
