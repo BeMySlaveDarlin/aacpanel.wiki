@@ -90,5 +90,6 @@ the panel's server — see [the panel's tools](Panel-tools).
 it starts, so a restart past the cap never waits on a permission prompt; a
 session started by hand needs `mcp__aacpanel__session_restart` in the
 `permissions.allow` of its account for the same. The price is that the model
-restarts its own session without asking whenever it decides to — its agents
-and background commands still hold the restart off.
+restarts its own session without asking whenever it decides to — its agents,
+workflows, background commands and the panel's observers still hold the restart
+off. An alarm does not: it runs nothing.
