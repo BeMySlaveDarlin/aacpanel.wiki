@@ -9,7 +9,7 @@ the executor started as `aacpanel-exec -mcp`. The model calls a tool of it as
 | **`checklist`** | the session's list of steps, shown to the person over the composer, on the desk and on the card of the sessions list. It belongs to the place the session works in — the account and the directory — so a session started again there finds it |
 | **`brief_publish`** | publishes a long piece with questions in it, read in the panel at whatever length it takes; the answers come back as an ordinary message — see [Briefs](Briefs). Called without a document it returns the rules of writing one |
 | **`brief_delete`** | takes a brief of the session's directory off the shelf |
-| **`notify`** | the session calls the person to it: one line arrives on the phone as a push that opens that very session. It is not a question — nothing waits for an answer and the turn goes on |
+| **`notify`** | the session calls the person to it: one line arrives on the phone as a push that opens that very session, stands in the conversation as a card, and marks the session in the lists with a bell until the person opens it on any device. It is not a question — nothing waits for an answer and the turn goes on |
 | **`secret_ask`** | asks the person for a credential without the value entering the conversation: a card in the feed opens a notepad the session prepared, the host saves what is typed to a file only its owner reads, and the session gets the path — see [Secrets](Secrets) |
 | **`session_restart`** | restarts the session as its project from the map: the project's launch, its contour, and the message after a restart as the first; with `continue` it goes on with the same conversation — see [When a session restarts itself](Restarting-a-session) |
 | **`session_open`** | opens a new session of the machine as a project of the map, on the person's word: the directory names the project, the account and the launch are the map's, and `agent` starts claude or codex for this once over the project's own. It carries no words for the new session — work goes to it as a letter |
@@ -157,7 +157,7 @@ it, and a restart or a letter comes from the session that asked.
 |---|---|
 | `checklist` | a file of the place in the owner's state, `~/.local/state/aacpanel/checklists/` |
 | `brief_publish`, `brief_delete` | the collector's `brief.sock` |
-| `notify` | the collector's `notify.sock` |
+| `notify` | the collector's `notify.sock`; the card is drawn from the call in the transcript, and the service keeps the last call of each conversation and whether the person has opened its session since |
 | `secret_ask` | the collector's `notify.sock`, to call the phone; the card is drawn from the call in the transcript, and the panel keeps nothing of the request |
 | `session_restart`, `session_open`, `session_close`, `send_to_session` | the panel's local listener (`AACP_PANEL_URL`, `http://127.0.0.1:8777` by default), as the actions `session.restart`, `session.open`, `session.close` and `session.letter` |
 | `observer_*` | the executor's own socket `$XDG_RUNTIME_DIR/aacpanel-observers/sock`, never the panel's listener: an observer runs a command, and the service must not be able to start one |
