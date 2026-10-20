@@ -23,6 +23,15 @@ the host reads them.
 | **Auto restart** | off | past the cap the session wraps up and starts afresh in the same place, with the project's parameters |
 | **Message after a restart** | none — the session comes back without a message and waits | the first message of the session a restart brings up, in place of the project's opening message |
 
+**A session can carry its own messages.** **Session messages…** among the tools
+of a conversation on the phone, and in the right-click menu of a session on the
+desk, give that session alone a first message and a message after a restart.
+They stay with its name in its repository and account across a restart, a close
+and a reopen; an empty field inherits the project's, then the contour's. A
+`continue` that carries `intent` still opens with the words the session wrote,
+and a file of its messages the panel cannot read leaves the inherited message
+and says so in the launch report.
+
 **The cap alone restarts nothing.** It is the point to wrap up: the prompt stamp
 names it in every prompt as `finalize from 160k`, a number of tokens beside the
 share of the window, and raises `CONTEXT past the cap` once the session is over

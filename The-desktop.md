@@ -30,9 +30,10 @@ project, a container or a stack, a message, a path or a file in the feed, a
 picture, a terminal. A menu offers what the buttons of the same thing do
 elsewhere, through the same code and the same confirmations, and an item that
 cannot be pressed now says why. The menu of a live claude session holds opening
-it, the terminal of its project, rename, the move between tmux and the stream,
-a window on the host, Remote Control, taking it from under its parent, the ids
-to find it again, stopping the turn, **Restart the session** and closing it; a
+it, the terminal of its project, rename, its role and its own messages,
+stopping the turn, the move between tmux and the stream, a window on the host,
+Remote Control, taking it from under its parent, pinning its group first in
+its contour, the ids to find it again, **Restart the session** and closing it; a
 codex thread has what codex takes. The menu key and Shift+F10 open the same
 menu from the keyboard. The browser keeps its own menu with Shift held, in a
 field, in a terminal, and over text selected inside the thing clicked.
@@ -87,7 +88,8 @@ holds gets a block of its own, marked "outside the map". The blocks keep the ord
 the project map rather than of their sessions' state, so a place does not move
 when a session starts or stops working: each row says what the session
 does or waits on in the words of the phone, a quiet line of what it runs on with
-how full its context is, its role where it has one, and the one action done to
+how full its context is, its role where it has one, a pin where its group is
+pinned first in its contour, and the one action done to
 it besides opening — close, or restart for the home session — in its corner,
 visible without the pointer; the rest, a restart of any claude session among
 it, is in the menu of a right click. Sessions still coming up are counted in
