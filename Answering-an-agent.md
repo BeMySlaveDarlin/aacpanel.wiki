@@ -94,8 +94,10 @@ session left with the panel's `request` tool, an unopened call, its briefs to
 answer and its secrets to fill in. A question and a permission prompt are not in
 it — they stop the turn and take the screen themselves. An item scrolls the feed
 to its card. A request is answered on its card, **Done** or **Can't** with an
-optional note, and the answer goes to the session as a message; it leaves the
-queue when the session has it. A call leaves once the session is opened on any
+optional note, and the answer goes to the session as a message, which the feed
+shows as the panel's card — the answer and the note, with the words the session
+got behind a fold; it leaves the queue when the session has it. The line under
+the feed, **last reply**, is when the model last answered. A call leaves once the session is opened on any
 device. The same count stands on the session's row in the lists, in place of
 the mark of a call.
 
