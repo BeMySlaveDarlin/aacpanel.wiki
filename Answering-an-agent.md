@@ -88,6 +88,17 @@ that holds from now on marked so — see [Permission modes](Permission-modes).
 
 ## Waiting, and what the panel says about it
 
+**What the session waits on from you outside its turn** stands as a queue over the
+composer, **Waiting for you** with its count, folded or open: the requests the
+session left with the panel's `request` tool, an unopened call, its briefs to
+answer and its secrets to fill in. A question and a permission prompt are not in
+it — they stop the turn and take the screen themselves. An item scrolls the feed
+to its card. A request is answered on its card, **Done** or **Can't** with an
+optional note, and the answer goes to the session as a message; it leaves the
+queue when the session has it. A call leaves once the session is opened on any
+device. The same count stands on the session's row in the lists, in place of
+the mark of a call.
+
 The header of a conversation says what the session is doing and how full its
 context is; the badge is what the session itself last said, with how long ago it
 said it. The line over the composer says what it does right now — the call out,

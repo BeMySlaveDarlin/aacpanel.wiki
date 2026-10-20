@@ -12,6 +12,7 @@ the executor started as `aacpanel-exec -mcp`. The model calls a tool of it as
 | **`brief_delete`** | takes a brief of the session's directory off the shelf |
 | **`notify`** | the session calls the person to it: one line arrives on the phone as a push that opens that very session, stands in the conversation as a card, and marks the session in the lists with a bell until the person opens it on any device. It is not a question — nothing waits for an answer and the turn goes on |
 | **`secret_ask`** | asks the person for a credential without the value entering the conversation: a card in the feed opens a notepad the session prepared, the host saves what is typed to a file only its owner reads, and the session gets the path — see [Secrets](Secrets) |
+| **`request`** | leaves the person a task for their own hands — run a command on another machine, sign in, flip a device, approve something elsewhere: a title, steps in Markdown with commands in code blocks, and whether the session waits on it. It pushes to the phone always, stands in the conversation as a card the person answers **Done** or **Can't** with an optional note, and the answer comes back to the session as a message; the session withdraws its own open request with its id. Not for a question that blocks (the client's question tool), a mere call (`notify`) or a credential (`secret_ask`) |
 | **`session_restart`** | restarts the session as its project from the map: the project's launch, its contour, and the message after a restart as the first. With `continue` it goes on with the same conversation and takes `intent`, the message the session writes itself — what it was doing and its next step — which comes first in the resumed conversation; without it nothing is restarted. See [When a session restarts itself](Restarting-a-session) |
 | **`session_open`** | opens a session of the machine on the person's word: `dir` is a project of the map, a directory inside one or a worktree of one — one made a moment ago, or kept beside its repository, included — and the account and the launch are the map's. `agent` starts claude or codex for this once over the project's own, and a codex helper takes `model`, `effort`, `sandbox` and `writableRoots` for this start alone. `resume`, the id of a closed claude conversation, brings it back where it ran, under the name it had unless `name` is given. `role` gives a claude session its role. A session opened from a session of the same project stands under it. It carries no words for the new session — work goes to it as a letter |
 | **`session_close`** | closes the session that calls it, on the person's word or when the session was opened for one job and the job is done; with `name`, a session this conversation opened through `session_open` |
@@ -70,9 +71,9 @@ server starts.
 
 Every session the launcher starts, in the console or on the stream, gets the
 server on its command line (`--mcp-config`), unless the **Panel tools** launch
-parameter of its contour or project is off. Fourteen tools are allowed by name,
+parameter of its contour or project is off. Fifteen tools are allowed by name,
 so a call of one never waits on a person: the checklist, `role`,
-`brief_publish`, `brief_delete`, `notify`, `secret_ask`, `session_close`,
+`brief_publish`, `brief_delete`, `notify`, `secret_ask`, `request`, `session_close`,
 `observer_list`, `observer_stop`, `observer_tail`, the three alarm tools, and
 `session_restart` — the restart past the context cap is done with nobody at the
 screen. Each touches only the session itself or what it started. Three ask, as
@@ -85,7 +86,7 @@ which puts words before another agent.
 A session started in a terminal, not by the panel, gets the same tools from its
 account. The [installer](Install) gives every account it serves the server —
 Panel tools is a part of the kit that does not come off — and allows the
-thirteen tools of that part in the account's `permissions.allow`, plus
+fourteen tools of that part in the account's `permissions.allow`, plus
 `session_restart` while Self-restart stays checked, as it is unless you take it
 out. It also writes `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH=6656` into the `env`
 of the account's `settings.json`, so a claude started by hand keeps the panel's
@@ -123,14 +124,14 @@ writes:
 {"permissions": {"allow": [
   "mcp__aacpanel__checklist", "mcp__aacpanel__role",
   "mcp__aacpanel__brief_publish", "mcp__aacpanel__brief_delete",
-  "mcp__aacpanel__notify", "mcp__aacpanel__secret_ask",
+  "mcp__aacpanel__notify", "mcp__aacpanel__secret_ask", "mcp__aacpanel__request",
   "mcp__aacpanel__session_close", "mcp__aacpanel__observer_list",
   "mcp__aacpanel__observer_stop", "mcp__aacpanel__observer_tail",
   "mcp__aacpanel__alarm_set", "mcp__aacpanel__alarm_list",
   "mcp__aacpanel__alarm_cancel", "mcp__aacpanel__session_restart"]}}
 ```
 
-These are the fourteen the panel allows in its own sessions. The restart among
+These are the fifteen the panel allows in its own sessions. The restart among
 them keeps a restart past the context cap from waiting on a permission prompt;
 the price is that the model restarts its own session without asking whenever it
 decides to.
@@ -188,6 +189,8 @@ approval_mode = "approve"
 [mcp_servers.aacpanel.tools.alarm_list]
 approval_mode = "approve"
 [mcp_servers.aacpanel.tools.alarm_cancel]
+approval_mode = "approve"
+[mcp_servers.aacpanel.tools.request]
 approval_mode = "approve"
 ```
 

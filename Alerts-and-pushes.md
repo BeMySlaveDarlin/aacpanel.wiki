@@ -21,7 +21,8 @@ edit while the alarm is going.
 
 | News | When |
 |---|---|
-| **A session calls you** | it called with the panel's [`notify`](Panel-tools) tool; the push is in the queue within a second of the call. The push goes stale in minutes; the bell on the session in the lists stays until you open it |
+| **A session calls you** | it called with the panel's [`notify`](Panel-tools) tool; the push is in the queue within a second of the call. The push goes stale in minutes; the counter on the session in the lists keeps it until you open the session |
+| **A session asks you to act** | it left a task for your hands with the panel's [`request`](Panel-tools) tool; always pushed, like a call, and not to a device already showing that session. It stays in the session's counter until you answer it Done or Can't, or the session withdraws it |
 | **A question** | a session asks one |
 | **Waits for a permission** | a session stands blocked on a prompt |
 | **A brief is ready** | a [brief](Briefs) arrived on the shelf |

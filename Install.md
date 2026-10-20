@@ -71,7 +71,7 @@ weekly docker cleanup, the three ways in besides this machine, and the test
 database for `make check`. What each part is:
 [Hooks and scripts](Hooks-and-scripts), [The panel's tools](Panel-tools).
 
-**The panel's tools** are fourteen allow rules in each account: the thirteen
+**The panel's tools** are fifteen allow rules in each account: the fourteen
 tools of that part and the restart of Self-restart, which comes off on its own.
 The installer also puts `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH=6656` into the
 `env` of every account's `settings.json`, so a claude started by hand keeps the
