@@ -28,12 +28,28 @@ for each agent, the project's open first — **Claude**, with the command its
 next launch runs, where the session lives as two cards (the console and the
 feed) and its launch parameters as rows, and **Codex**, with codex's rows (see
 [Launch parameters](Launch-parameters#the-agent-and-the-codex-tab)); then the
-project itself (directory, session name, base branch), the map's hints and the
-deletion. A contour's page has the same two tabs.
+project itself (directory, session name, base branch), the map's hints, the
+move to another contour and the deletion. A contour's page has the same two
+tabs.
 
 Every row says what the value comes to and from which layer — the project, the
 contour, the account's `settings.json`, the panel's own default, or claude —
 never just "not set".
+
+**Move to another contour** takes the project to a group of another contour
+and its claude history with it — the conversations, their subagents, the
+project's memory, the file history and the session files of its conversations
+— into the account of that contour, in one action of the host
+(`project.move`) with one confirmation, journalled. New sessions of the project
+start in the new account. It is refused while a session of the project lives
+in any contour, while the settings page holds an unsaved draft, and where a
+file at the destination differs from the one that would move; an identical one
+is merged. The source stays recoverable until the map has taken the change, and
+a map that fails to take it puts both accounts back. Where a wrapper registry
+(`AACP_CLAUDE_REGISTRY`) picks the account by directory, it has to send the
+project's directory to the new account first, or the move is refused. Codex
+threads stay in their account, and so do what claude keeps for every project
+at once — the prompt history, the paste cache, plans no conversation names.
 
 ## The page of a contour
 

@@ -57,6 +57,25 @@ So a session on the stream takes what the new build brings to it only after its
 own restart, which keeps the conversation. Until then an operation its holder
 does not know is refused with those words, not with an error nobody can act on.
 
+## Codex and claude
+
+The two agents are not parts of the panel and are not updated with it. Their
+versions stand on the Machine page, each with **Update now**.
+
+**Codex is the panel's to update** — the standalone install under
+`~/.codex/packages/standalone`. The user timer `aacpanel-codex-update.timer`,
+which the installer puts in place, has the executor update it every six hours
+(`aacpanel-exec -update-codex`), and the button does the same at once. A new
+release is checked against the protocol the panel speaks before any daemon is
+touched, and goes back to the one before when it fails; a daemon restarts on it
+only while no turn runs in it — see [Codex sessions](Codex-sessions#updates).
+
+**Claude updates itself.** Its button runs `~/.local/bin/claude update` — the
+program itself, never a wrapper found on `PATH` — and then checks the feed
+against the release it got, as the stream contract below does, in a short
+session on haiku that spends tokens of the default account. A session keeps the
+release it started with until it restarts.
+
 ## After claude updates itself
 
 Part of the stream protocol the feed leans on is not public, and any claude
@@ -66,7 +85,7 @@ every request the feed needs against the installed claude, in a directory of
 its own — a few minutes and a dozen short turns on haiku.
 
 ```bash
-python3 deploy/claude/stream-contract.py     # or make stream-contract; exit 0: every required check holds
+make stream-contract     # go run ./cmd/stream-contract; exit 0: every required check holds, 1: the contract broke, 2: no session started
 ```
 
 ## Why a part alone breaks

@@ -41,8 +41,10 @@ is refused with exactly that advice.
 **Part of the stream protocol is not public**, and claude updates itself. When
 the feed breaks after an update of claude, `make stream-contract` checks the
 installed claude against what the panel expects — a dozen short turns on haiku —
-and names the checks that fail. It is run by hand; nothing on a row depends on it. See
-[Hooks and scripts](Hooks-and-scripts).
+and names the checks that fail. It is run by hand, and **Update now** of claude
+on the Machine page runs the same checks after the update and keeps the
+verdict there; nothing on a row depends on it. See
+[Updating](Updating#codex-and-claude).
 
 ## What the feed does that a console does not
 

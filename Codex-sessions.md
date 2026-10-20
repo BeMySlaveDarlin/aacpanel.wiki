@@ -18,12 +18,19 @@ what codex's protocol does, and refuses every other action by name.
 |---|---|
 | codex | no codex sessions; claude's do not need it |
 | `AACP_CODEX_HOMES` in `host.env` | the panel watches `~/.codex` alone |
-| `AACP_CODEX` in `host.env` | the panel runs `codex` from the executor's `PATH` |
-| the panel's server in each codex home | codex in a terminal and the runs of `codex exec` have none of the panel's tools — see [The panel's tools](Panel-tools#under-codex) |
+| `AACP_CODEX` in `host.env` | the panel runs the standalone codex, `~/.codex/packages/standalone/current/bin/codex`, where it is, and `codex` from the executor's `PATH` otherwise |
+| the panel's hooks and server in each codex home | codex in a terminal and the runs of `codex exec` have none of the panel's tools, and their questions do not reach the phone — see [The panel's tools](Panel-tools#under-codex) |
 
-No question of the installer asks about codex. The keys go into `host.env` by
-hand — `/var/lib/aacpanel/host.env`, or the one in your state directory — and
-the executor and the collector read them at their start:
+Where codex is found, the [installer](Install) asks both keys — what starts
+codex and which homes the panel watches — writes them into `host.env`, and
+wires every home it names: the question hook and the prompt stamp in its
+`hooks.json`, the panel's server and its tools in its `config.toml`. A home
+codex has not made yet is watched all the same and wired by a run after codex
+made it; a codex that came after the install is taken in by running the
+installer again. By
+hand, the keys go into `host.env` — `/var/lib/aacpanel/host.env`, or the one in
+your state directory — and the executor and the collector read them at their
+start:
 
 ```
 AACP_CODEX_HOMES=<home>/.codex:<home>/.codex-profiles/work
@@ -86,14 +93,38 @@ it as it opens a claude session. Where it lives is the map's **Where it lives**:
   are not passed again as flags: the thread has them from its start.
 
 A thread another session had the panel open stands under that session on the
-lists, a step in, as a claude session opened that way does.
+lists, a step in, as a claude session opened that way does, and is taken from
+under it from its menu. A **codex helper** a session opened with `session_open`
+lives in the daemon with no first message, takes its task as a letter and
+hands its last message of every turn back to that session — see
+[The panel's tools](Panel-tools).
 
 **The panel starts the daemon where none runs** — `codex app-server daemon
 start` with the home in `CODEX_HOME`, in a transient unit of its own, so it goes
 down with neither the executor nor the session that asked. A daemon that puts
 up no socket in that home is named in the answer: most often a program that
-chose the home by itself. The daemon updates itself as codex does, and a turn
-an update cuts is resumed like any other.
+chose the home by itself.
+
+## Updates
+
+**The panel updates the standalone codex** — the one under
+`~/.codex/packages/standalone`, which `AACP_CODEX` has to name where it is set.
+The installer puts the user timer `aacpanel-codex-update.timer` in place, which
+asks the executor every six hours, and **Update now** on the Machine page does
+the same at once. The executor pins the release of codex's channel, installs it
+beside the one in use and the same release into the daemon package of every
+home, and runs the protocol check of `make codex-contract` on it: a release
+that fails goes back to the one before and leaves the daemons alone. A daemon
+is restarted on the new release only while nothing in it works — a running
+turn, or activity the panel cannot tell, keeps it waiting for the next run of
+the timer or the button, and the Machine page names the contour that waits. A
+home with no daemon running takes the new release at its next start. The
+release in use and the one before are kept for a way back; older ones go once
+their daemon has restarted.
+
+A daemon that runs a release the protocol was not checked against, and the
+verdict of a check, are a push of the kind **codex**, once a release — see
+[Alerts and pushes](Alerts-and-pushes).
 
 ## In the conversation
 
@@ -102,14 +133,17 @@ word **Codex** opens the line of its model.
 
 | What | The action behind it |
 |---|---|
-| write a message — a turn on a free thread, the panel's queue on a busy one; take it back while it waits | `session.send`, `session.unqueue` |
+| write a message — a turn on a free thread, into the turn that runs on a busy one, the panel's queue where that turn takes none; take it back while it waits there | `session.send`, `session.unqueue` |
 | send a file — a picture into the turn, any other file as its path | `session.file` |
 | answer an approval, a grant of permissions, a question, a form; put a question away; decline all that waits | `session.permit`, `session.answer`, `session.dismiss`, `session.escape` |
 | stop the turn | `session.stop` |
 | pick the model and the effort, what codex may do, Plan first | `session.set` |
 | compact, review, a goal; stop the background processes, all or one | `session.command`, `task.stop` |
 | stop an agent the thread started | `agent.stop` |
+| stop an observer, cancel an alarm the thread asked the panel for | `observer.stop`, `alarm.cancel` |
+| reconnect the thread's MCP servers, from the row of the panel's own: the thread leaves the daemon and comes back in with every server started anew, so it takes the tools of an updated executor — refused while a turn, a background process, an agent or a goal is at work | `session.mcp` |
 | save a secret the thread asked for | `secret.put` |
+| take the thread from under the session that opened it | `session.detach` |
 | rename the thread, close the session | `session.rename`, `session.close` |
 
 **What codex asks to be allowed is the permission dock.** A command, a change
@@ -132,11 +166,14 @@ a turn on a free thread; words typed in the composer while it hangs are its
 answer the same way, and the card closes as they leave. Until an answer comes
 the row says the thread asks and a push goes out, as for a claude question.
 
-**A message to a busy thread waits in the panel's queue**, not in the turn that
-runs, and goes as a turn of its own once the thread is free, one a turn, in the
-order they came. The queue is kept on the disk: it outlives a dropped
-connection and a restart of the executor, and goes with its thread when the
-thread is closed or unloaded.
+**A message to a busy thread goes into the turn that runs**, as claude takes
+one written during a turn: codex reads it at the next step of that turn. A turn
+that takes no message — a review, a compaction, or one the daemon has not
+listed yet — leaves it in the panel's queue, and so does a message that has one
+waiting before it, so that none overtakes another; the queue hands it to the
+first turn that takes it, or starts a turn with it once the thread is free. The
+queue is kept on the disk: it outlives a dropped connection and a restart of
+the executor, and goes with its thread when the thread is closed or unloaded.
 
 **The band under the composer** holds what a running thread takes from the next
 message on: **How codex thinks** — the model and the effort, from the catalogue
@@ -148,11 +185,13 @@ at the start or in codex itself, and a thread whose settings match none reads
 changes, against a branch, of a commit, or by your own words, a turn of its own
 and so refused while one runs — **Rename**, and **Goal**, which codex works
 towards turn after turn until it is met, paused or its token budget is spent.
-**MCP servers** and **Skills** are shown read-only, set in codex's own config.
+**MCP servers** and **Skills** are shown read-only, set in codex's own config;
+the panel's server offers the reconnect.
 
 **Under the composer** two chips count what the thread has in flight: the
 background processes it left running, each with a stop and **Stop all**, and
-the agents it started. An agent is listed as a claude subagent is — its name,
+the agents it started; a third, while there is any, counts the observers and
+alarms it asked the panel for, each with its stop or cancel. An agent is listed as a claude subagent is — its name,
 role and model, how it stands and since when, how full its context is — opens
 its own thread, and is stopped while it runs a turn: the turn in its thread is
 interrupted, and the agent waits for a task more. While the agents work on
@@ -183,12 +222,13 @@ not shown, since the protocol does not tell it from a person's name. Actions
 find the thread by `codex-<8 hex>` whatever it reads as.
 
 **The panel's tools.** A thread the panel starts keeps a checklist, publishes
-briefs, calls the person and asks for secrets as a claude session does, without
-asking before each call; its checklist stands on its row and in its
-conversation, and a saved secret reaches it as a message. A letter to a thread
-is a message of the panel, drawn in the feed as a letter; a letter from one asks
-the person first and is answered with a letter of its own. See
-[The panel's tools](Panel-tools#under-codex).
+briefs, calls the person, asks for secrets, keeps observers and alarms and
+closes the sessions it opened as a claude session does, without asking before
+each call; its checklist stands on its row and in its conversation, and a saved
+secret reaches it as a message. A letter to a thread is a message of the panel,
+drawn in the feed as a letter; a letter from one, the opening of a session and
+the start of an observer ask the person first, and a letter is answered with a
+letter of its own. See [The panel's tools](Panel-tools#under-codex).
 
 **A close lets the thread go.** The turn that runs breaks off, the panel leaves
 the thread, and codex in tmux closes with its tmux session. The daemon unloads
@@ -241,8 +281,8 @@ transcripts: a codex thread's tokens are not among them.
   the session terminal, Remote Control.
 - **A question aside, a command after `!`**, claude's slash commands.
 - **Switching an MCP server or a skill**: both are codex's config.
-- **Opening a new session or restarting itself** from the thread: the panel's
-  server under codex has neither tool.
+- **Restarting itself or keeping a role** from the thread: the panel's server
+  under codex has neither tool.
 
 ## When the panel is down
 

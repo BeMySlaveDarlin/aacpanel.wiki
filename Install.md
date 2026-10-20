@@ -21,8 +21,8 @@ in the repository.
 
 ## Before you run it
 
-- **The clone stays where it is.** The collector and the hooks of claude run
-  straight from the tree: moving it is a reinstall. It belongs to you, lies on a
+- **The clone stays where it is.** The collector runs straight from the tree:
+  moving it is a reinstall. It belongs to you, lies on a
   disk rather than tmpfs, and its path has no spaces or quotes.
 - **Run it as the user whose sessions the panel manages**, not as root.
 - **One step runs as root**, in one sudo, and it is one file to read before you
@@ -40,7 +40,7 @@ in the repository.
   [Network and access](Network-and-access): the choice decides where the
   passkeys live, and moving them later voids every key enrolled.
 
-docker, compose, tmux and jq it offers to install with apt when they are
+docker, compose and tmux it offers to install with apt when they are
 missing, and claude with its native installer.
 
 ## What it asks
@@ -56,18 +56,37 @@ takes the suggested answers.
 | Session windows | the terminal a window to a session opens in, whether it opens on start, the display, the locale — the first three only where there is a display |
 | Claude | what starts claude, which accounts the panel serves, whether sessions live on the stream or in tmux |
 | Sign in | an account not signed in: now, with the terminal handed to claude, or later |
+| Codex | only where codex is found: what starts it (`--codex`, written as `AACP_CODEX`) and which codex homes the panel watches (`--codex-home`, written as `AACP_CODEX_HOMES`; `~/.codex` unless told) |
 | Kit | what goes in besides the panel — see below |
 | Access | the questions of each way in the kit holds, and whether the live terminal is shown to other devices |
-| More settings | only when asked for: probes of local services, the contact for pushes, how long a sign-in lasts |
+| More settings | only when asked for: the cores sessions run on (`--cores`, written as `AACP_CORES`), probes of local services, the contact for pushes, how long a sign-in lasts |
 | Map | the name of each account's contour, a first group, its projects |
 
 **The kit** is one list. Three parts are the panel itself and do not come off:
 the question relay, the limits snapshot, the panel's tools. Five are checked for
-you: copies of published pages, the brief reminder, the context cap, the
-checklist nudge and the self-restart. The rest waits to be asked for: the prompt
-stamp, the cost snapshot, the weekly docker cleanup, the three ways in besides
-this machine, and the test database for `make check`. What each part is:
+you: copies of published pages, the context cap, the checklist nudge, the
+self-restart and the prompt stamp — the stamp is how a resumed session learns
+its role. The rest waits to be asked for: the reminder of background work, the
+weekly docker cleanup, the three ways in besides this machine, and the test
+database for `make check`. What each part is:
 [Hooks and scripts](Hooks-and-scripts), [The panel's tools](Panel-tools).
+
+**The panel's tools** are fourteen allow rules in each account: the thirteen
+tools of that part and the restart of Self-restart, which comes off on its own.
+The installer also puts `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH=6656` into the
+`env` of every account's `settings.json`, so a claude started by hand keeps the
+panel's word whole. **Every codex home it wires** — the homes `AACP_CODEX_HOMES`
+names — gets the question hook and the prompt stamp in `hooks.json` with their
+trust in `config.toml`, and the panel's server with the tools a thread calls
+without asking — see [The panel's tools](Panel-tools#under-codex).
+
+**The cores of the sessions** are off by default: the system puts them. Named,
+every unit the executor starts — a session with its window, a terminal of the
+panel, a codex daemon, an observer — runs on those cores, as systemd's
+`CPUAffinity=` takes them; on a machine with fast and efficient cores the
+question offers the efficient ones the kernel lists, which leaves the fast ones
+to you. A value the executor cannot use is logged at its start, and the units
+start without a binding until it is fixed.
 
 ## How it looks
 
@@ -96,6 +115,7 @@ The plan, with where every value came from:
 │   · linger for dev                                                       new │
 │ As you                                                                       │
 │   · ~/bin/aacpanel-exec, built with the installer's Go                   new │
+│   · aacpanel-codex-update.timer, every six hours                         new │
 │   · aacpanel-exec.service, user unit                                     new │
 │   · compose: aacpanel, aacpanel-db, socket-proxy                         new │
 │   · map: contour personal (~/.claude)                                    new │
@@ -106,6 +126,9 @@ The plan, with where every value came from:
 │   …                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ```
+
+Where codex homes are wired, the plan names the edits of their `hooks.json`
+and `config.toml` as well.
 
 The part as root is framed on its own, with the command whole, what it does, and
 "Show the script first". A long step shows its last lines and the list of steps;
@@ -119,7 +142,7 @@ it stops after that step.
 `--yes` takes the suggested answer of the rest:
 
 ```bash
-./install.sh --yes --plain --transport tmux --no-windows --kit +stamp,-cap
+./install.sh --yes --plain --transport tmux --no-windows --kit +background,-cap
 ```
 
 `--plain` asks nothing of its own. With a terminal at the input it still hands
@@ -142,10 +165,13 @@ administrator.
 
 Smaller traces: the machine description `/var/lib/aacpanel/host.env`, the
 secrets in the clone's `.env`, the kit in the `settings.json` of every claude
-account and the panel's server in each, linger for your user, the executor's
-state under `~/.local/state`; with the kit's docker cleanup, the user timer
-`aacpanel-docker-gc.timer` and its service; and claude in `~/.local/bin` where
-the installer put it there. The installer's own account — the manifest, the
+account and the panel's server in each, the hooks and the server in the
+`hooks.json` and `config.toml` of every codex home it wires, linger for your
+user, the executor's state under `~/.local/state`; the user timer
+`aacpanel-codex-update.timer` and its service, which have the executor update
+codex every six hours — see [Updating](Updating#codex-and-claude); with the
+kit's docker cleanup, the user timer `aacpanel-docker-gc.timer` and its
+service; and claude in `~/.local/bin` where the installer put it there. The installer's own account — the manifest, the
 journals of its runs, the copies of the files it changed — lies in
 `~/.local/state/aacpanel-install`.
 
@@ -156,7 +182,7 @@ journals of its runs, the copies of the files it changed — lies in
 - `./install.sh check` walks the chain the panel works through, a line a link;
   `--session` opens a test session through the executor and closes it.
 - `./install.sh enroll` gives a code for another device.
-- Codex threads beside claude take two keys of `host.env` and the panel's
-  server in each codex home, by hand — see [Codex sessions](Codex-sessions).
+- Codex threads beside claude are set up by the same run where codex is found;
+  see [Codex sessions](Codex-sessions).
 - [Updating](Updating) is `./install.sh update`.
 - [Removing the panel](Removing-the-panel) is `./install.sh uninstall`.

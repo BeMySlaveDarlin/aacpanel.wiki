@@ -98,3 +98,34 @@ passwords get typed in a terminal. See [The session terminal](Terminal).
 A Web Push subscription needs a secure context. An address without a certificate
 has no pushes at all — which is one of the reasons the local network listener
 holds a real one rather than a self-signed stub.
+
+## A socket for voice input
+
+A container of the same machine that turns speech into text can hand the
+words to a live session as the person's own, without a sign-in and without a
+port. The service serves a unix socket of its own for it, where
+`AACP_VOICE_DIR` is set, and the socket takes one request alone: `POST
+/session.send` with `{"to": "<session>", "text": "…"}` and the bearer token from
+the file `token` beside it. The text goes the composer's way — the same checks,
+the same journal, the same lookup by the session's name, the same queue — and
+the journal names `voice` as its source. A name no live session answers to is
+404, a name several answer to is 409, a missing or wrong token 401.
+
+**It is never a letter.** Where the composer would fall back to a session's
+message socket for lack of a terminal to type into, a send from the voice
+socket is refused instead: voice promises the owner's typed words, and a letter
+would reach the model as another session's request.
+
+The overlay `deploy/voice.yml` binds a directory of its own on the host,
+`~/.local/share/aacpanel/voice` by convention, where the service puts `sock`
+and finds `token`, both `0600` and owned by the panel's uid; the consumer mounts
+the directory read-only and runs under the same uid and gid. Nothing else of the
+host is in that directory — never the executor's socket, which would give the
+consumer every action. The token is read on every request, so a new file
+renamed over it changes access without a restart. **The overlay has to be part
+of every `docker compose` call on the host**, updates among them —
+`COMPOSE_FILE=docker-compose.yml:deploy/voice.yml` in the compose `.env` keeps
+it there: a plain `docker compose up` without it takes the socket away. The
+installer does not set this up; the steps are in
+[`INSTALL.md`](https://github.com/BeMySlaveDarlin/aacpanel/blob/main/INSTALL.md),
+"Optional voice input from a host container".

@@ -107,15 +107,20 @@ between turns and never under an open request. See
 ## The panel's tools in a session
 
 Every session the launcher starts, in the console or on the stream, gets the
-executor as the MCP server `aacpanel` (`aacpanel-exec -mcp`): the checklist, the
-brief, the call to the person, its own restart and letters to other sessions.
-The list lives in one place, `internal/toolset`: the server serves it and the
-launcher allows the tools marked allowed by name, so a session is never allowed
-a tool the server does not have. The server finds the claude it serves through
-its parent process and names the session by that claude's conversation and
-directory, never by what the model says. The brief and the call go to the
-collector's sockets; the restart and the letter go to the panel's local listener
-as actions of this machine. See [The panel's tools](Panel-tools).
+executor as the MCP server `aacpanel` (`aacpanel-exec -mcp`): the checklist, its
+role in the project, the brief, the call to the person, the notepad of secrets,
+its own restart and close, new sessions and letters to other sessions, and the
+observers and alarms that wake it later. The list lives in one place,
+`internal/toolset`: the server serves it and the launcher allows the tools
+marked allowed by name, so a session is never allowed a tool the server does
+not have. The server finds the claude it serves through its parent process and
+names the session by that claude's conversation and directory, never by what
+the model says. The checklist and the role are files of the owner's state; the
+brief, the call and the secrets go to the collector's sockets; the restart, the
+close, the opening and the letter go to the panel's local listener as actions
+of this machine; the observers and alarms go to the executor's own socket,
+since the service must have no way to start a command on the host. See
+[The panel's tools](Panel-tools).
 
 ## Codex sessions
 
@@ -131,8 +136,10 @@ it as it is to claude's transcripts; the feed is the thread's rollout, read by
 the collector as a transcript is. A codex no daemon serves is found by the
 collector by its process, and a run of `codex exec` stands among the agents of
 the claude session that started it. What the panel does to a thread is what the
-protocol does, and every other action is refused by name. See
-[Codex sessions](Codex-sessions).
+protocol does, and every other action is refused by name. The panel also owns
+the updates of the standalone codex: a user timer has the executor install a
+release, check its protocol before any daemon moves, and restart each daemon on
+it once no turn runs there. See [Codex sessions](Codex-sessions).
 
 ## Pushes
 

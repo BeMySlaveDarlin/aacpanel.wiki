@@ -15,17 +15,19 @@ contour.
 
 ## In a hand
 
-The page reads top down: a contour, a period and a project narrow everything
-under them; then the three totals — in, out and what the answers came to, with
-the share the subagents took of each; then one chart by hour or by day; then
-projects and the busiest conversations. A conversation opens into its own feed
-from that list.
+The page opens from the Usage tile of the host menu, or from the tokens under
+the composer of a conversation. It reads top down: a contour, a period and a
+project narrow everything under them; then the three totals — in, out and what
+the answers came to, with the share the subagents took of each; then one chart
+by hour or by day; then projects and the busiest conversations. A conversation
+opens into its own feed from that list.
 
 ## At a desk
 
-The same numbers stand as widgets — by hour, today, cache efficiency, top
-projects, models and subagents, tools — and a click opens the breakdown behind
-one. It opens on projects, or on conversations where the way in was a column of
+The same numbers stand on the home screen: today, with its cache efficiency,
+beside the graph of the sessions, and under one switch of the period four tiles
+— by hour, top projects, models and subagents, tools. A click opens the
+breakdown behind one. It opens on projects, or on conversations where the way in was a column of
 the chart, and drills down to the conversations and, for what belongs to no
 project, to the directories underneath.
 

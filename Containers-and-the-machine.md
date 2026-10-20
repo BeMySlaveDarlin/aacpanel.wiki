@@ -22,7 +22,22 @@ the host.
 
 Processor, memory, disks, network, top processes, and checks on ports and
 external services. History is rolled up by minute and by hour, and the charts
-run from half an hour to a month.
+run from half an hour to a month. On the phone the machine is a page of the
+**Host** tab, beside the containers and the journal, and a tile of the menu
+behind the host name; at a desk it is a section of its own.
+
+**The agents** stand on the same page: the versions of claude and codex the
+host runs, each with **Update now**. Codex is updated by the panel — the user
+timer `aacpanel-codex-update.timer` asks the executor every six hours, and the
+button asks at once; the page names a contour whose daemon waits for its turns
+to end before it restarts, and the verdict of the protocol check of the new
+release. Claude updates itself; its button runs claude's own `claude update`
+and then checks the feed against the new release in a short session on haiku,
+which spends tokens of the default account. The versions are read every
+minute, so claude's own updates show too. See [Updating](Updating#codex-and-claude).
+
+Where the home-network listener holds its own certificate, the page shows its
+name and how many days it has left, and says when the renewal needs a look.
 
 The collector writes all of it as a **snapshot file** into the state directory,
 which is mounted into the service read-only. The snapshot is parsed block by
@@ -33,12 +48,16 @@ whole, and the failure is named on a screen rather than swallowed.
 **The subscription limits are a special case.** The 5h and 7d numbers do not
 lie on disk and are not handed out by any API — claude says them to the status
 line of a terminal, in the payload on stdin, and with the answers it gives. So
-one snapshot per account has two writers: a script the install puts first in the
-status line chain, fresh while a terminal of the account is open, and a probe
-the executor starts once the snapshot is ten minutes old — a `claude -p` on
-haiku that says one word, a share of the very limit it reads, which is why the
-interval is the host's to set (`AACP_LIMITS_EVERY`). The screens show the age of
-what they have beside old figures, not yesterday's numbers passed off as now.
+one snapshot per account has two writers: the executor's status line, which the
+install puts first in the status line chain, fresh while a terminal of the
+account is open, and a probe the executor starts once the snapshot is a minute
+old — a `claude -p` on haiku that says one word, a share of the very limit it
+reads, every minute for every account. That price is why the interval is the
+host's to set: `AACP_LIMITS_EVERY` makes it longer, never shorter than a
+minute, and only under a longer interval does an open terminal spare a probe. A
+window whose reset time has passed reads as started over — nothing used, no
+reset known — until the next snapshot. The screens show the age of what they
+have beside old figures, not yesterday's numbers passed off as now.
 
 ## What the panel does not watch
 

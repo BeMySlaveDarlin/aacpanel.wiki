@@ -31,6 +31,6 @@ of the page it sits in and therefore stays without scripts.
 
 ## How the copy gets there
 
-A `PostToolUse` hook on the `Artifact` tool —
-`deploy/claude/artifact-copy.py` — hands the page to the collector over a
+A `PostToolUse` hook on the `Artifact` tool — `aacpanel-exec hook
+artifact-copy`, Page copies in the kit — hands the page to the collector over a
 socket of its own. Without the hook the card has only its link.

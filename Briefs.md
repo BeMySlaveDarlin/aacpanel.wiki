@@ -24,6 +24,18 @@ pick, several picks, or free text — and the draft saves itself as it is typed.
 
 "What goes" shows the exact text that will be sent, before it is sent.
 
+## The guide for writing one
+
+`brief_publish` called without a document returns the rules of writing a brief:
+the panel's own, then the machine's guide — your rules and examples, which hold
+where the two differ. The guide is edited in **Settings → Briefs** and kept in
+the panel's database; every call reads it afresh, so a change reaches the next
+call of any session, claude or codex. Saved empty, it leaves the panel's rules
+alone. With the panel out of reach a session gets the panel's rules and a word
+that the machine's were not read. On its first start the panel takes the guide
+once from `${XDG_CONFIG_HOME:-~/.config}/aacpanel/brief-guide.md`, where that
+file exists.
+
 ## The rules the panel keeps
 
 - **A brief outlives the conversation that wrote it.** It is kept for a month

@@ -17,14 +17,16 @@ before the installer stays on, whatever happens.
 It shows the plan first and asks "Remove the panel?", No suggested. Then it
 goes in the order that keeps the machine working to the end:
 
-1. **Claude's settings**, while the clone the hooks run from is still there — a
-   hook calling a file that is gone breaks every question of every session. A
-   `settings.json` nobody touched since the installer wrote it goes back byte
-   for byte; one changed since loses the panel's hooks, status line and rules
-   and keeps the rest. The panel's server comes out of every account through
-   `claude mcp remove`.
-2. **Your units** — the executor's, and the docker cleanup's timer and service
-   when the kit held it — disabled, their files and links removed.
+1. **Claude's settings and codex's**, while the executor the hooks run is still
+   there. A `settings.json` nobody touched since the installer wrote it goes
+   back byte for byte; one changed since loses the panel's hooks, status line,
+   rules and environment and keeps the rest. The panel's server comes out of
+   every account through `claude mcp remove`. Every codex home the installer
+   wired loses the panel's hooks in `hooks.json`, their trust, and the server
+   with the tables under it in `config.toml`; the rest of both files stays.
+2. **Your units** — the executor's, the codex update timer and its service,
+   and the docker cleanup's timer and service when the kit held it — disabled,
+   their files and links removed.
    Sessions on the stream end with the executor, and it names them first.
 3. **The executor's binary**, and the directories the installer made for it if
    nothing else lives there now.
@@ -68,9 +70,10 @@ build of the image filled and which docker keeps without a mark of whose it is
 (`docker builder prune` clears the cache of every build of the machine). The
 clone itself is never touched: delete it once the run is over.
 
-The run knows nothing of codex: a codex home given the panel's server by hand
-keeps it until `CODEX_HOME=<codex home> <codex> mcp remove aacpanel` — see
-[The panel's tools](Panel-tools#under-codex).
+A codex home given the panel's server by hand rather than by the installer
+keeps it until the `[mcp_servers.aacpanel]` tables are taken out of its
+`config.toml` — see [The panel's tools](Panel-tools#under-codex). Codex itself
+stays, at the release the panel last put in.
 
 A run that stopped — a part as root that needed an administrator, say — is
 taken up again with `./install.sh uninstall`: what went is not taken twice, and

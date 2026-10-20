@@ -32,6 +32,7 @@ edit while the alarm is going.
 | **A rule tripped** | a rule of the host crossed its threshold |
 | **Probes stop answering** | a port, a tunnel or an external API went quiet |
 | **A claude limit past 80%** | the 5-hour or the weekly window of an account |
+| **Codex moved on** | the daemon of a codex home runs a release other than the one the panel's protocol was checked against — the push names both and `make codex-contract` — or the panel's update checked a new release, with the verdict; once a release |
 | **The panel went blind** | the collector stopped writing, or the database is out of reach |
 
 A reason is pushed when it appears and, where it has one, once more when it is
@@ -53,6 +54,8 @@ switch saved the moment it is pressed.
 - The falls of a stack are quiet for the stacks you name; the recovery of a
   container is a switch of its own.
 - Rules are picked one by one, and the limits by account.
+- The news of codex releases is one switch, and the Quiet button of its push
+  turns it off whole.
 
 The choice is read before every push. A choice that cannot be read holds nothing
 back.

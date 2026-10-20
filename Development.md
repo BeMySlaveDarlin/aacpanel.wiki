@@ -32,8 +32,10 @@ make check
 | `test` | the Go tests with a substituted home directory |
 | `agent-test` | the collector's tests with a substituted state directory |
 | `agent-confined` | the same tests inside the restrictions of the collector's production unit |
-| `delivery-test` | the python deployment scripts |
 | `vuln` | `govulncheck ./...` |
+
+The hooks of claude are the executor's own (`aacpanel-exec hook <name>`), and
+`test` covers them, against the fixtures in `deploy/claude/testdata`.
 
 A red `make check` is a reason not to send the change, not a "we will fix it
 later".
@@ -51,12 +53,15 @@ Without the variable they are skipped *silently*, which reads as a green run.
 the front-end tests read the bundle; the rest run side by side (`make -j`) with
 their output kept apart per target (`--output-sync=target`), so the run lasts as
 long as its longest part and a red target does not keep the others from saying
-what they found.
+what they found. It ends with the wall time of every part, the longest first:
+what a change adds to the cost of the check is read off the check itself.
 
-## After codex updates itself
+## After codex moves to a new release
 
-The codex daemon updates itself, and a release may drop a field the panel
-decodes, rename a status or require a new parameter without a word.
+A codex release may drop a field the panel decodes, rename a status or require
+a new parameter without a word. The panel runs this check itself on every
+release its update installs, and a daemon on a release the check has not seen
+is a push.
 `make codex-contract` has the installed codex write the schema of its protocol
 — no daemon, no thread, no tokens — and compares it with
 `internal/codex/contract/uses.txt`, every method, field and value the panel

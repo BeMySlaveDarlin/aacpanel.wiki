@@ -40,6 +40,15 @@ question, a slash command, a file — the ordinary buttons are better: they are
 journalled, they are confirmed, and they say when the executor on this host
 cannot do them.
 
+## Copying out of a terminal
+
+tmux keeps what is selected with the mouse, or copied from its own menu, in a
+buffer on the host and hands it to the terminal as OSC 52. The panel's terminal
+puts it into the clipboard of the browser — of the device in focus only, since
+tmux hands it to every device that shows the pane — and answers no question
+about the clipboard. The same holds for the shells of the **Terminals** screen,
+which are drawn by the same terminal.
+
 ## The emulator loads separately
 
 xterm weighs three hundred kilobytes and is not always needed, so it is a file

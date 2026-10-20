@@ -53,7 +53,7 @@ The fill comes from the collector's snapshot, the same one the stamp reads. A
 model whose window is not known does not trigger the hook.
 
 Where the account has no hook, Auto restart does nothing at all. The hook is
-`deploy/claude/context-guard.py` — see [Hooks and scripts](Hooks-and-scripts).
+`aacpanel-exec hook context-guard` — see [Hooks and scripts](Hooks-and-scripts).
 The installer puts it into every account it serves unless Context cap is taken
 out of the kit.
 
@@ -62,22 +62,40 @@ out of the kit.
 The `session_restart` tool asks the panel over its local listener to restart the
 session by its conversation. The session is closed the gentle way — the
 transcript is complete — and a new one comes up with an empty context, the old
-conversation staying in the archive and opening from there; with `continue` it
-goes on with the same conversation instead. A restart the person asks for is a
-fresh one: the tool's word keeps `continue` for their ask to keep the
-conversation, since a model left to choose takes it to spare itself the notes a
-fresh start wants first.
+conversation staying in the archive and opening from there. A restart the
+person asks for is a fresh one: the tool's word keeps `continue` for their ask
+to keep the conversation, since a model left to choose takes it to spare itself
+the notes a fresh start wants first.
+
+**With `continue` the session goes on with the same conversation, and says where
+it was.** The call carries `intent`, the message the session writes itself —
+what it was doing and the step it takes next — and the panel sends it first in
+the resumed conversation, in tmux and on the stream alike, in place of the
+map's message after a restart. A `continue` without `intent` restarts nothing:
+the session would come back and wait. A conversation on the stream in which
+nothing was said yet has no transcript to go on with, and starts anew.
+
+**The person restarts a session too**: from its row on the phone, and from the
+menu of a right click on its row at a desk, where the home session has the
+button in the corner of its row as well. A restart from a screen is a fresh one
+and comes back the same way a session's own does. A codex thread has none.
 
 **A project session comes back as its project.** The service finds the project
 by the session's directory and starts it with the project's launch, under the
 project's contour, with the message after a restart as its first. A restart
 without them would bring the session up in another setup, possibly under
-another account.
+another account. It comes back in the directory it ran in: a session of a
+worktree goes on in the worktree, with the launch of its repository's project —
+a worktree kept beside its repository included.
 
 **A session no project holds** is restarted only if it is the machine's home
 session — the one the panel lives beside, whose launch is fixed by its
-directory and its name. The restart button in the panel is on that one; a
-project session asks for its own restart.
+directory and its name.
+
+**A session restarted afresh keeps the sessions it opened.** The records of its
+children move to the new conversation, so it can still close them and their
+reports still reach it. A session in tmux names no conversation at its start,
+and its children stay with the conversation it had.
 
 **Without the local listener** a session cannot restart itself: a session in the
 feed has pipes that belong to its holder, and a restart without the map would

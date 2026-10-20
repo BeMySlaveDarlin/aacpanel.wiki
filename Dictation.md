@@ -1,6 +1,7 @@
 # Dictation into the composer
 
-It is **off** until it is turned on for the device, in settings. The microphone
+It is **off** until it is turned on for the device, in **Settings → This
+device**. The microphone
 belongs to a browser and not to an account, so a phone that dictates and a desk
 that does not is an ordinary arrangement. The switch asks for the microphone
 once, at the moment it goes on, rather than in the middle of the first press.
@@ -28,3 +29,6 @@ without a login.
 
 Recognition is not done on the host because that is a model running on the
 machine the panel is watching — a different feature with a different price.
+Where such a model runs in a container of its own, the panel takes its words
+over a socket of its own — see
+[Network and access](Network-and-access#a-socket-for-voice-input).
