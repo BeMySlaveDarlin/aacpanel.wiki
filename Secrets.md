@@ -1,66 +1,19 @@
 # Secrets
 
-A session that needs a credential — a token, a password, the env file of a
-database — asks the person for it through the panel instead of the
-conversation. Typed into the conversation, the value would settle in the
-transcript, in the feed and in whatever the phone keeps of the feed. Through
-the panel it goes into a file on the host, and the session gets only the path.
+When an agent needs a token, password or environment file, ask it to use **secret_ask**. Enter the value in the panel's secret form, not in the composer. The session receives a file path rather than the value in its conversation.
 
-The session asks with the panel's [`secret_ask`](Panel-tools) tool. It gives a
-name for the file, a title, and the notepad to start from: `KEY=` lines with
-the values left empty and a comment on where each one is found. The answer
-comes **later, as an ordinary message** — whenever the person saves the
-notepad. Nothing waits for it in the session.
+## Fill in or replace a credential
 
-## What it is on the screen
+Open the secret card or pending move and press **Fill in**. Read the destination path and the template. **Hide** masks the text on screen; **Save** writes the file. If that name already exists, the form warns that saving replaces it. This is also how to rotate a token.
 
-The ask stands as a card in the feed of the session, and the phone gets a push
-unless that session is already open on it. **Fill in** opens a sheet:
+The form does not save a draft in browser storage. Closing it discards unsubmitted text. In **Settings → Secrets**, inspect saved names, sizes and times, or delete a file after confirmation; that list does not reveal its contents.
 
-- the path the file will be saved to, and a warning when a secret of that name
-  is already there — saving replaces it, which is how a token is rotated;
-- the notepad, prefilled with what the session prepared, with spelling,
-  autocorrection and autofill off;
-- **Hide** draws the text as dots, for a screen someone else can see;
-- **Save** sends it, and a toast names the file.
+By default files live in `~/.local/state/aacpanel/secrets`, moved by `XDG_STATE_HOME`. The directory is owner-only (`0700`) and files are `0600`. They remain until removed. The receipt tells the agent the path, key names and empty fields, never the values. The agent should pass the file to its consumer, for example as an env file or password stdin, without printing it.
 
-The text lives on the sheet until it closes. It is never kept as a draft or in
-the storage of the browser, and closing the sheet drops it: the next opening
-starts from the session's notepad again.
+## Protection and limits
 
-Settings lists the saved secrets — name, size, when it was saved — and removes
-one after a confirmation. The text itself is never shown there.
+The panel keeps values out of its transcript receipts, push, database and action logs. Its file reader and `file_send` refuse the secrets directory, including paths that resolve into it.
 
-## Where it lands
+The agent still runs as the file's owner and can read it. A command that prints the file, an environment dump, shell tracing or an error containing a credential can put it back in the transcript. Treat backups of these files as secrets too.
 
-`~/.local/state/aacpanel/secrets/<name>` (`$XDG_STATE_HOME` moves it), readable
-by the owner alone (0600, in a directory of 0700). A name is 1 to 64 characters
-of `a-z`, `0-9`, `.`, `_` and `-`, starting with a letter or a digit. A file
-stays until it is removed in Settings.
-
-The session is told the path, the number of lines, the names of the keys and
-which of them were left empty — never a value — and how to use the file:
-`--env-file`, `< file`, `cp`, `source`, `--password-stdin`.
-
-## What keeps the value out
-
-- The text travels once, in the body of the `secret.put` action. The
-  [journal](Journal) keeps the name and the length; no log, audit line, push,
-  database table or answer of the panel carries a byte of it.
-- The panel's reader of files refuses the directory of secrets, even for a
-  session running in the home directory: the message names the path, the feed
-  makes a path a link, and the phone would keep what the link opened.
-
-**What it does not stop.** The session runs as the owner and can read the file.
-The tool tells the model to use it by its path and never to read or print it,
-since whatever it reads goes into the transcript — and that rule is all there
-is. Output of commands can leak a value too: a database URL in an error, a
-shell with tracing on, `env`.
-
-**The way in matters.** On the main address TLS ends at the reverse proxy in
-front of the panel, and the text passes through it in the clear. Fill the most
-valuable secrets in over the local network or tailscale, where TLS ends at the
-panel itself — see [Network and access](Network-and-access).
-
-**The phone's keyboard** may learn what is typed into a text area. Pasting from
-a password manager avoids that.
+Use a trusted [access route](Access). A domain reverse proxy terminates TLS before forwarding to the panel; LAN TLS terminates at the panel, and Tailscale uses its configured local serving path. Pasting from a password manager also avoids teaching a phone keyboard the credential.

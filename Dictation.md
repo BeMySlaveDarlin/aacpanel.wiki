@@ -1,34 +1,16 @@
 # Dictation into the composer
 
-It is **off** until it is turned on for the device, in **Settings → This
-device**. The microphone
-belongs to a browser and not to an account, so a phone that dictates and a desk
-that does not is an ordinary arrangement. The switch asks for the microphone
-once, at the moment it goes on, rather than in the middle of the first press.
+Turn it on under **Settings → This device**. It is off by default, belongs to that browser and asks for microphone access when enabled.
 
-## There is no second button
+| Composer | Send-button gesture |
+|---|---|
+| Empty | Tap to start listening; tap again to stop and review the text. |
+| Already has text | Tap sends. Hold to dictate until released. |
 
-With nothing to send, the send button is a switch: one press starts listening,
-the next stops it, and what was heard stays in the field to be read over before
-it goes.
+Recognized words append to the current text. Read them before sending.
 
-With words already in the field it is the send button — a press sends, and only
-a press **held** talks, until the finger comes off.
+Recognition is provided by the browser; in Chrome the recording goes to Google. The host does not run speech recognition for this feature. A separately configured host speech service can send text through the optional [voice socket](Access#connections-and-voice-input).
 
-Either way what is heard lands after what is already written.
+The browser's recognition traffic is separate from the panel's server-side push, model/probe and update checks. Enabling dictation does not enable those checks or send every conversation to a speech provider.
 
-## Where the sound goes
-
-The recognition is the browser's own, and in Chrome that means the recording
-goes to Google. It is the one thing a page of the panel sends off the machine,
-the switch says so before it is flipped, and nothing turns it on for you. The
-panel's own traffic out is the push service carrying notifications, the model
-catalogue of each account, read from the Anthropic API with that account's
-token, and the probes of the external services it watches — liveness checks
-without a login.
-
-Recognition is not done on the host because that is a model running on the
-machine the panel is watching — a different feature with a different price.
-Where such a model runs in a container of its own, the panel takes its words
-over a socket of its own — see
-[Network and access](Network-and-access#a-socket-for-voice-input).
+[Conversation](Conversation) · [Phone and desktop](Phone-and-desktop)
