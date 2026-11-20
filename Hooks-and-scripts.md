@@ -3,12 +3,13 @@
 The [installer](Install) puts the hooks into the `settings.json` of every claude
 account it serves, as the kit says. Every hook is the executor itself,
 `aacpanel-exec hook <name>`: it needs neither python nor the tree of the panel
-on the machine, only the binary every install has. Two additions go into
+on the machine, only the binary every install has. Three additions go into
 **every account** and do not come off:
 
 | Addition | Why it goes everywhere |
 |---|---|
 | **the question hook** (`aacpanel-exec hook ask-hook`, on `PreToolUse` with the matcher `AskUserQuestion`) — Question relay in the kit | a session in the console reports a question only through it: the record of the call reaches the transcript after the answer, so without the hook the card never arrives. A session on the stream hands its question to its holder as a request, hook or not |
+| **the turn-end check** (`aacpanel-exec hook turn`, on `Stop`) — Question relay in the kit | a question to the person left in prose reaches nobody: the panel shows only the card of the question tool. A model reads the end of a candidate turn once, and a session that asks in words, or leaves a task for the person's hands in words, is held with one line: ask through `AskUserQuestion`, hand the task over with [`request`](Panel-tools). The second end of the same turn passes. Off with **Check turn endings with haiku** in [Notifications](Alerts-and-pushes); a session of codex is not checked |
 | **the status line** (`aacpanel-exec statusline`) — Limits snapshot in the kit | claude says the 5h and 7d percentages to the status line of a terminal; the executor writes them for its account, with the model and the effort the console runs, and passes the payload on to whatever status line was there. Without it the limits come only from the executor's probe — a `claude -p` on haiku per account once its snapshot is a minute old (`AACP_LIMITS_EVERY` makes that longer), a share of the very limit it reads |
 
 The rest is convenience for sessions, not the panel's eyes. Four are checked in
