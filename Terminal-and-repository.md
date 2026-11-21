@@ -20,11 +20,11 @@ tmux copy operations can reach the focused browser's clipboard through OSC 52. C
 
 ## Review a repository
 
-Open **Repository** from the conversation header. Start with **Changes** for the branch's changes, or **Files** to browse the working tree, including untracked files. Open a file for text, diff or blame. On the phone these are successive pages; the desktop can put the directory and files beside the reading.
+Open **Files** from the conversation header; the button counts the changed files. On the desktop it opens a column beside the conversation, on the phone a full-screen list. The list has a search (Ctrl K at a keyboard), **Changed** with each file's mark and +/−, and **All files** — the working tree, untracked files included, where a folder counts the changes inside it. A file opens in place of the feed, one at a time, with the composer still under it: **Changes** for a changed file, **File** otherwise, **Who wrote** for blame. **‹ Feed** brings the feed back; on the phone, back returns to the list.
 
-Check the **base branch** shown in the header before reviewing. It can be changed for this reading or set as the project's default in [Map and launch](Map-and-launch). A hunk says whether it is committed or still in the working tree. If the tree changes during reading, refresh the stale reading before relying on a diff.
+Check the base the changes are compared against — **vs …** beside the branch in the list — before reviewing. It can be changed for this reading or set as the project's default in [Map and launch](Map-and-launch). A hunk says whether it is committed or still in the working tree. If the tree changes during reading, refresh the stale reading before relying on a diff.
 
-Write notes on lines, then send the review to the session. Draft notes are kept by the panel; sending writes a review file on the host and gives its path to the agent. Notes carry line text so changed or outdated lines can be identified. The repository screen reads files; it does not stage, commit or edit the project.
+Write notes on lines, then send the review to the session from **Notes** in the file's row. Draft notes are kept by the panel; sending writes a review file on the host and gives its path to the agent. Notes carry line text so changed or outdated lines can be identified. The repository screen reads files; it does not stage, commit or edit the project.
 
 A blame entry with a conversation trailer can open the conversation behind that commit. Without one, the panel does not guess an authoring session.
 

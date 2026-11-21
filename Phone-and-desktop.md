@@ -12,7 +12,7 @@ The same conversations and data have two layouts. The wide layout starts at 1100
 | Model and conversation tools | Compact controls around the composer. | Tools share the model row **inside the composer frame**. |
 | Archive and action journal | Archive from Sessions; Journal under Host or the Settings menu. | Side panels beside Sessions. |
 | Brief | Card in the conversation or **Briefs** from Settings. | Card in its conversation opens the reading. |
-| Repository | Changes, file and directory as successive views. | Directory, tabs and file reading can stand side by side. |
+| Files | **Files** in the conversation header opens a full-screen list; a file opens as a page. | **Files** opens a column beside the conversation; a file takes the feed's place. |
 | Containers and logs | Under **Host**; logs stay in a bottom dock across tabs. | Stacks, containers and logs in columns. |
 | Machine | Under **Host**, with resource/history and probe views. | Resource categories, history and processes beside them. |
 
