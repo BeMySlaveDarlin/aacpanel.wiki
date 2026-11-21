@@ -8,7 +8,7 @@ The same conversations and data have two layouts. The wide layout starts at 1100
 | Configure the map | **Settings → Profiles**, or a project's settings link. | **Projects** in Sessions opens the map's columns. |
 | Open a session | Tap its card. | Click a row or a session on the Home graph. |
 | Session actions | Long-press its card for the action circle. | Right-click a row for its actions; the list also supports the action circle. |
-| Fold a project | Use the available list controls. | Click the **project name** in the Sessions list; waiting counts remain on its folded heading. |
+| Fold a project | Tap the **project name**; the clock button of its heading opens the project's conversations. | Click the **project name** in the Sessions list; waiting counts remain on its folded heading. |
 | Model and conversation tools | Compact controls around the composer. | Tools share the model row **inside the composer frame**. |
 | Archive and action journal | Archive from Sessions; Journal under Host or the Settings menu. | Side panels beside Sessions. |
 | Brief | Card in the conversation or **Briefs** from Settings. | Card in its conversation opens the reading. |
