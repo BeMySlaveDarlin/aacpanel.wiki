@@ -12,7 +12,7 @@ Open **Tasks** from the contour heading in **Sessions**. Tasks are scoped to a m
 | **Deferred** | Deferred work, grouped by project. |
 | **Closed** | Done and cancelled tasks, with periods, months and **Report**. |
 
-Search matches titles, numbers, projects, actors, tags and external references. Open a card to read its description, blockers, authors, events and related handoffs. **Report** shows events over the selected period; **Summarize** asks a model to summarize them and spends account usage.
+Search matches titles, numbers, projects, actors, tags and external references. Open a card to read its description, blockers, authors, events and related handoffs. **Report** shows events over the selected period; **Summarize** builds a stand-up summary with per-item voiced marks and selectable agent/model/effort (spending account usage).
 
 ## Ask the agent to keep tasks and a handoff
 
@@ -27,7 +27,7 @@ For example: “Read the current handoff, take the next unblocked task, and save
 
 ## File writer or panel writer
 
-A project has one active writer. File-backed cc-task-manager registries can be imported for the board while their existing file workflow remains the writer. Panel-written tasks and handoffs live in Postgres, with event history. The panel's task tools are exposed **only for a project whose writer is panel**.
+A project has one active writer. File-backed task registries can be imported for the board while their existing file workflow remains the writer. Panel-written tasks and handoffs live in Postgres, with event history. The panel's task tools are exposed **only for a project whose writer is panel**.
 
 ### Switch a project's writer
 
@@ -49,6 +49,6 @@ Then switch the selected project:
 ~/bin/aacpanel-exec task switch -project <project-id>
 ```
 
-The service imports the available file registry and changes the writer after validation. Read its response; do not keep editing both stores. Reopen the session or reconnect its panel tools so it discovers the project-scoped tool list. The installed `cctm` adapter, when present, guards panel-written projects and passes file-written ones to their own tool.
+The service imports the available file registry and changes the writer after validation. Read its response; do not keep editing both stores. Reopen the session or reconnect its panel tools so it discovers the project-scoped tool list. External CLI adapters for file-backed task registries, when present, should guard panel-written projects and pass file-written ones to their own tool.
 
 A missing task tool does not mean every project must be migrated. Check the writer and [tool connection](Agent-tools-and-hooks#check-the-connection). Preserve the database once it is the sole copy; [Data and backups](Data-and-backups) lists the other required data.

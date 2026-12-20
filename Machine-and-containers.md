@@ -26,16 +26,20 @@ Admission depends on available slots, host memory reserve, the agents' slice and
 
 The optional hook directs heavy launches through `aacpanel-exec -heavy -- COMMAND`. A waiting build is different from a hung model turn: inspect this card before interrupting the session. See [Troubleshooting](Troubleshooting#heavy-runs).
 
+## Host shutdown
+
+**Machine → Host shutdown** (`host.shutdown`) coordinates a planned reboot or poweroff. It sends a save cycle to all active managed sessions, collects `session_ready` replies, issues a stop and final warning one minute before the deadline (or halfway for a one-minute countdown), and marks saved sessions (`shutdown_saved`) so two-phase revival after reboot resumes them with a continuation message.
+
 ## Agents, panel release and certificate
 
-**Agents** shows installed Claude and Codex versions and **Update now**. Codex updates check the protocol before moving daemons and can wait for busy turns. Claude's update also runs a short Stream contract check on Haiku, spending account usage. Sessions can keep the version they started with until restarted.
+**Agents** shows installed Claude and Codex versions and **Update now**. Codex updates check the protocol before moving daemons and can wait for busy turns. Claude's update also runs a short Stream contract check on Haiku, spending account usage. Updating `agy` stays outside **Agents**; the panel tracks `agy`'s release against its checked protocol contract and sends an `agy` notification when it moves past it. Sessions can keep the version they started with until restarted.
 
 The panel's **Release** view reports its built version and a newer GitHub release when known. The automatic check can be disabled with `AACP_UPDATE_CHECK=0`. A failed check retains the last known release; offline operation is supported.
 
-When LAN TLS is configured, the certificate view shows the **served** name and expiry. With fourteen days or less left, an expiry alert asks you to inspect renewal; a replacement closes that certificate's alert. Managed renewal is described in [Access](Access#lan-tls).
+When LAN TLS is configured, the **Certificate** view shows the **served** name and expiry (read-only status, not a self-signed certificate download). With fourteen days or less left, an expiry alert asks you to inspect renewal; a replacement closes that certificate's alert. Managed renewal is described in [Access](Access#lan-tls).
 
 ## Subscription limits
 
-Contour limit cards show Claude's and, where available, Codex's account windows and reading age. Claude readings come from the status line and a small model probe when due. The probe consumes usage; `AACP_LIMITS_EVERY` can lengthen its interval. Codex readings come from its daemon.
+Contour limit cards show Claude's and Codex's account windows and reading age, and Gemini quotas (`gemini-5h` / `gemini-weekly`) appear in **Sessions** and the desktop status bar. Claude readings come from the status line and a small model probe when due. The probe consumes usage; `AACP_LIMITS_EVERY` can lengthen its interval. Codex readings come from its daemon.
 
-These are account windows, separate from [Usage](Usage-and-journals)'s Claude transcript totals. A reset that has passed without a new reading does not prove an exact current API balance.
+These are account windows, separate from [Usage](Usage-and-journals)'s Claude and Codex transcript totals (which do not include Gemini). A reset that has passed without a new reading does not prove an exact current API balance.

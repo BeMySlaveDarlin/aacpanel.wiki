@@ -6,6 +6,7 @@
 - [Access](Access)
 - [First session](First-session)
 - [Map and launch](Map-and-launch)
+- [Accounts and contours](Accounts-and-contours)
 
 **Work**
 
@@ -17,8 +18,11 @@
 - [Files and pages](Files-and-pages)
 - [Secrets](Secrets)
 - [Codex sessions](Codex-sessions)
+- [Gemini sessions](Gemini-sessions)
+- [Plugins](Plugins)
 - [Tasks and handoffs](Tasks-and-handoffs)
 - [Terminal and repository](Terminal-and-repository)
+- [Dictation](Dictation)
 - [Phone and desktop](Phone-and-desktop)
 
 **Operate**
@@ -34,3 +38,4 @@
 **Reference**
 
 - [Agent tools and hooks](Agent-tools-and-hooks)
+- [External peers](External-peers)

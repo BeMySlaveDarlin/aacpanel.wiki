@@ -38,7 +38,7 @@ In the installer's **Access** questions, select the LAN address and either:
 - **Your certificate:** provide the `.crt` path with its `.key` alongside it. You renew the pair.
 - **Issue and renew with lego (DNS-01):** provide the DNS name, ACME email, lego state directory and either your executable DNS hook or the shipped Hetzner Cloud DNS hook, with zone name and a user-owned token file of mode `0600`.
 
-The managed option installs lego when missing, accepts Let's Encrypt's terms, issues a missing certificate and adopts a valid existing pair without a new request. The user timer `aacpanel-lego.timer` checks renewal daily with 30 days left. Settings are in `~/.config/aacpanel/lan-tls.json`; the token stays in its separate file, and ACME accounts and tokens stay on the host.
+The managed option installs lego when missing, accepts Let's Encrypt's terms, issues a missing certificate and adopts a valid existing pair without a new request. The user timer `aacpanel-lego.timer` checks renewal daily with 30 days left. On fresh installs (`layout=1`), settings live in `~/.aacpanel/config/tls/lan-tls.json` (and ACME state in `~/.aacpanel/config/lego/`); the token stays in its separate file, and ACME accounts and tokens stay on the host.
 
 The panel reloads a readable matching certificate/key pair without a service restart. **Machine** shows the served certificate; **install.sh check** also checks its expiry and managed timer. An expiry alert means renewal needs attention. Uninstall removes the renewal units but keeps certificate and ACME account data.
 
@@ -48,8 +48,10 @@ Remote session terminals and the **Terminals** screen require the installer's te
 
 The local panel at `http://127.0.0.1:8777` needs no sign-in. It is bound to loopback and intended for programs and the browser on the host. Any local process can reach its actions. Setting `AACP_LOCAL_ADDR` empty disables it, at the cost of panel tools, hooks and local monitoring that use it. Never publish this port through a proxy.
 
-## Connections and voice input
+## Connections, voice and peers
 
 After sign-in, the browser measures configured routes and uses the nearest working one for data, falling back on failure. The page keeps its original address.
 
 An optional host speech service can send text through a dedicated Unix socket. It needs its own bearer-token file and the `deploy/voice.yml` overlay in every Compose invocation. The installer does not configure it. Follow [Optional voice input](https://github.com/BeMySlaveDarlin/aacpanel/blob/main/INSTALL.md#optional-voice-input-from-a-host-container); never give a speech container the executor socket. Browser [dictation](Dictation) is a separate feature.
+
+Optional host processes and external agent runtimes can also exchange letters over per-peer Unix sockets using `deploy/peers.yml` (`AACP_PEERS_DIR`), without access to the executor socket or a panel login. See [External peers](External-peers).

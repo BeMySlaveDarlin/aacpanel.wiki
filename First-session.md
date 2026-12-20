@@ -10,9 +10,9 @@ Start after [Install](Install), with the [access route](Access) you chose. You n
 
 ## Open a conversation
 
-1. Open **Sessions** and choose the contour for your account. A contour is an account; a project is a directory to work in.
+1. Open **Sessions** and choose a contour. A working contour can hold several accounts per agent (see [Accounts and contours](Accounts-and-contours)); a project is a directory to work in.
 2. Pick a project installed on the map. To add or configure one, open **Settings → Profiles** on the phone, or **Projects** in the desktop Sessions section. Follow [Map and launch](Map-and-launch).
-3. Press **New** or the project's plus. Read the proposed agent and launch settings. The sheet offers Claude Code and, when the contour has a Codex home, Codex; a choice here affects this launch only.
+3. Press **New** or the project's plus. Read the proposed agent and launch settings. The sheet offers the configured agents — Claude Code, Codex and Gemini (`agy`); a choice here affects this launch only.
 4. Press **Open** and wait for the session to appear. Open its card.
 5. Send a small first message, for example: “List the top-level files in this directory without changing anything.” The project's configured first message may already have started a turn.
 6. Read the reply in the feed. Open any [question or permission](Questions-and-permissions) it needs. The session card should then reflect its current work or idle state.

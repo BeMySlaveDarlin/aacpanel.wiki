@@ -1,12 +1,12 @@
 # Usage and journals
 
-Usage explains what Claude conversations spent. Journals explain changes to the host or map. Neither is a substitute for reading a session's result.
+Usage explains what Claude and Codex conversations spent. Journals explain changes to the host or map. Neither is a substitute for reading a session's result.
 
 ## Collect usage
 
 Open **Usage** from the phone's Settings menu or the conversation's token controls. At a desk, Home has Today and period tiles with deeper breakdowns.
 
-Token totals come from **Claude transcripts on the host**, including subagents. **Codex tokens are not included.** Codex's account limits can still appear beside Claude's limit cards in Sessions.
+Token totals come from **Claude and Codex transcripts on the host**, including subagents. **Gemini (`agy`) tokens are not included.** Gemini quotas (`gemini-5h` / `gemini-weekly`) appear in **Sessions** and the desktop status bar. The **Accounts** screen also includes a **Who ate it** breakdown for the current Claude and Codex limit windows.
 
 Collection is on demand, one round at a time. The page says when it last ran; ask for another round when totals are old. The estimate and collection view show work remaining, progress, skipped files and errors. Closing the progress view does not cancel collection.
 
@@ -21,7 +21,7 @@ A displayed total is only as current and complete as its last successful collect
 | Journal | Look here for |
 |---|---|
 | **Journal** under Host / desktop side panel | Host actions: device or caller, target, requested action, elapsed time and outcome. |
-| **Map journal** in Profiles / Projects | Changes to contours, groups and projects, with changed fields and author; **Undo** for a removed project. |
+| **Map journal** in Profiles / Projects | Changes to contours, groups, projects, accounts, bindings and contour rules, with changed fields and author; **Undo** for a removed project. |
 
 A host-action row distinguishes success, failure, timeout and rejection. **Rejected / unknown action** often means the executor lacks the capability the screen requested; [update all parts](Updating-and-removing), then inspect the current reason rather than retrying blindly.
 

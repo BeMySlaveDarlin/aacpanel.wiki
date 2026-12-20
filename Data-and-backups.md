@@ -8,15 +8,17 @@ Use the paths chosen by your installer and any XDG overrides; the defaults below
 
 | Data | Location / reason |
 |---|---|
-| Panel database | Compose volume **aacpanel_aacpanel-db**: map, devices, action/map journals, alerts, metrics/usage, notification keys/subscriptions, answer drafts, requests, panel tasks and handoffs. |
-| Panel configuration and secrets | Clone's **.env**, plus Compose overlays. Keep database credentials and signing secret with the data they protect; notification keys are in the database. |
-| Host description / collector state | Selected state directory, default **/var/lib/aacpanel**, including **host.env**. Retained briefs and published-page copies are host files, not the whole document in Postgres. |
-| Claude accounts | Every configured Claude home: login/configuration, transcripts, memories and project history. |
+| Panel database | Compose volume **aacpanel_aacpanel-db**: map, devices, action/map journals, alerts, metrics/usage, notification keys/subscriptions, answer drafts, requests, panel tasks and handoffs, peer contact windows and inboxes. |
+| Panel configuration and secrets | Clone's **.env**, plus Compose overlays (including optional `deploy/voice.yml` and `deploy/peers.yml`). Keep database credentials and signing secret with the data they protect; notification keys are in the database. |
+| Root layout (`layout=1`) | **`~/.aacpanel`** (`AACP_ROOT`): `config/host/host.env`, `config/tls/lan-tls.json`, `config/lego/`, multi-account `contours/<contour>/<agent>/{shared,accounts,detached}/`, and approved read-only `plugins/<id>/<hash>/`. |
+| Host description / collector state | Selected state directory, default **/var/lib/aacpanel** (or `~/.aacpanel/config/host/host.env` on `layout=1`). Retained briefs and published-page copies are host files, not the whole document in Postgres. |
+| Claude accounts | Every configured Claude home (or working-contour directory): login/configuration, transcripts, memories and project history, plus mode `0600` long-lived token files where used. |
 | Codex accounts | Every configured **CODEX_HOME**: configuration, login and persistent threads/rollouts. |
-| Executor state | **~/.local/state/aacpanel** and **~/.local/state/aacpanel-stream**, moved by XDG settings: roles, checklists, secrets, session/opening metadata and persistent queues. |
+| Gemini (`agy`) homes | Every configured `agy` account directory under `~/.aacpanel/contours/<contour>/agy/accounts/<name>` (sign-in itself lives in host Secret Service). |
+| Executor state & plugin secrets | **~/.local/state/aacpanel** and **~/.local/state/aacpanel-stream**, moved by XDG settings: roles, checklists, secrets, plugin secrets (`0600`), session/opening metadata and persistent queues. |
 | Uploaded and delivered files | Upload directory, default **~/.local/share/aacpanel-exec/files**, plus permanent paths used by **file_send**. File cards do not copy their targets. |
 | Installer record | **~/.local/state/aacpanel-install**: manifest, journals and original-file backups. Needed for accurate removal/adoption history. |
-| LAN TLS | Certificate/key, lego state and ACME account directory, **~/.config/aacpanel/lan-tls.json**, and its separate DNS token/hook files if managed. |
+| LAN TLS | Certificate/key, lego state and ACME account directory (`~/.aacpanel/config/tls/lan-tls.json` and `~/.aacpanel/config/lego/` on `layout=1`), plus separate DNS token/hook files if managed. |
 | Tailscale state | Compose volume **aacpanel_aacpanel-ts-state**, when used. It contains that node's identity. |
 | Projects | Their repositories, uncommitted files and any file-backed task registries. The panel database does not back up project code. |
 

@@ -4,7 +4,9 @@ A request is a card of work the agent needs **you to do**, sometimes alternating
 
 ## Complete the current step
 
-Read the whole chain, especially the active step and its command. Later steps are visible but cannot be run out of order.
+Read the whole chain, especially the active step and its command. Later steps are visible but cannot be run out of order. A chain card also renders inline inside the feed, and you can press **Cancel** to stop waiting on it.
+
+Human command steps can define optional RFC 3339 **`from`** and **`until`** windows: the step becomes runnable inside that window, sends a reminder push five minutes before opening and when it opens, and reports expiry if missed.
 
 | Current step | Your action |
 |---|---|

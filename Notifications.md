@@ -13,7 +13,7 @@ A session push is skipped on a device currently showing that conversation. Leave
 
 ## Choose events and sources
 
-The screen saves changes as you make them. Choose questions, permissions, briefs, overdue claims, long-turn completion, unexpected session closure, container/stack events, rules, probes, subscription limits, Codex checks and panel releases. Where offered, narrow events by contour, project, stack, account or rule.
+The screen saves changes as you make them. Choose questions, permissions, briefs, overdue claims, long-turn completion, unexpected session closure, container/stack events, recovery after a fall, rules, probes, subscription limits, Codex updates, Gemini (`agy`) updates, panel releases, host reboot recovery reports, account home drift and plugin events (each plugin event is also toggled inside the plugin's settings). Where offered, narrow events by contour, project, stack, account or rule.
 
 Calls and a blind panel are always heard: one was explicitly requested, the other means monitoring itself has failed. A request chain also pushes its human step; the agent need not send an extra call.
 
@@ -21,9 +21,9 @@ Calls and a blind panel are always heard: one was explicitly requested, the othe
 
 ## Turn-ending check
 
-**Check turn endings with haiku** controls the Claude **turn** Stop-hook check. When it identifies a final prose question, it blocks the turn ending and requires **AskUserQuestion**. Manual actions use **request**; credentials use **secret_ask**. It does not publish an extra prose-question card, and the separate panel `ask` tool is absent.
+**Check turn endings with Sonnet** controls the Claude **turn** Stop-hook check. When it identifies a final prose question, it blocks the turn ending and requires **AskUserQuestion**. Manual actions use **request**; credentials use **secret_ask**. It does not publish an extra prose-question card, and the separate panel `ask` tool is absent.
 
-The check uses a model call and spends usage. It applies to eligible Claude turn endings, not Codex or internal subagents, and can be disabled with this switch. See [Questions and permissions](Questions-and-permissions#end-of-turn-check).
+The check calls `--model sonnet` and spends usage. It applies to eligible Claude turn endings, not Codex, Gemini or internal subagents, and can be disabled with this switch. See [Questions and permissions](Questions-and-permissions#end-of-turn-check).
 
 ## Alerts
 

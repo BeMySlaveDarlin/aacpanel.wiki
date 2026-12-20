@@ -2,7 +2,7 @@
 
 Open a session card to read its messages, reasoning, tool calls and results, letters, work and attachments. Tap a tool call to read its input and output. A live session the panel controls has a composer; archived and **outside** conversations are read-only.
 
-At a desk, conversation tools share the row with the model **inside the composer frame**. On the phone they use the compact conversation controls. [Phone and desktop](Phone-and-desktop) maps the navigation.
+At a desk, conversation tools share the row with the model **inside the composer frame**. On the phone they use the compact conversation controls. The header shows the project branch or worktree; the composer supports `@` / `#` autocomplete, Mermaid diagrams render lazily inside the feed, reasoning and plans fold by section, `file://` references render as chips, attachments open in a gallery view, and a control jumps to the previous human message. [Phone and desktop](Phone-and-desktop) maps the navigation.
 
 ## Write, queue and refer to something
 
@@ -32,7 +32,7 @@ Claude also supports typing a shell command after `!` where its composer offers 
 
 ## Commands and work
 
-Use the command picker for supported slash commands. Claude's `/btw` is a question aside: it does not become part of the conversation. Codex has its own thread controls for Compact, Review and Goal; see [Codex sessions](Codex-sessions).
+Use the command picker for supported slash commands. Claude's `/btw` is a question aside: it does not become part of the conversation. Codex has its own thread controls for Compact, Review and Goal; see [Codex sessions](Codex-sessions). Gemini offers `/compact` and ACP-advertised commands; see [Gemini sessions](Gemini-sessions).
 
 The work area lists the checklist, background commands, subagents, workflows, observers and alarms. Open an entry for detail; use its Stop or Cancel only when offered. An observer watches a host command; an alarm schedules a return to work. Stopping an observer removes its log, so read needed output first.
 

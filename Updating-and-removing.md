@@ -53,7 +53,8 @@ Data is kept unless selected for removal. Interactive purging requires typing th
 | Panel secrets/config | `--purge-env` | Clone's `.env`; losing it can make retained data unusable. |
 | Uploaded files | `--purge-files` | Files sent from devices. |
 | Executor / Stream state | `--purge-exec` | Executor and holder state, including session metadata and checklists. |
-| All selected data classes | `--purge-data` | All the above. |
+| All selected data classes | `--purge-data` | All the above (**excludes** `--purge-contours`). |
+| Contour homes | `--purge-contours` | Working-contour homes under `~/.aacpanel/contours/`; intentionally excluded from `--purge-data`. |
 
 Read the final list of retained paths. Purging these classes is not a command to remove agent homes, projects or every credential file on the host. The clone, agent installations, installed system packages and Docker build cache can remain. Managed TLS certificate and ACME account data remain; the renewal units are removed. Do not clear shared Docker caches or tailnet devices without checking their scope.
 

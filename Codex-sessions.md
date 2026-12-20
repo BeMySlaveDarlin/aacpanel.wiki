@@ -25,7 +25,7 @@ The archive contains supported Codex conversations beside Claude's. **Resume** r
 
 Messages, reasoning summaries, tool results, changes, questions and files appear in the shared feed. A message sent during an ordinary turn reaches Codex at its next step; turns that cannot accept input leave it in the panel's persistent queue. Take queued messages back where offered.
 
-At a desk the controls share the model row inside the composer frame. **How codex thinks** selects model and effort. **What codex may do** offers **Read only**, **Ask** and **Approve for me**, with **Plan first** beside them. Approve for me uses approval review. Full access is not offered there; unmatched settings read **Custom**.
+At a desk the controls share the model row inside the composer frame. **How codex thinks** selects model and effort. **What codex may do** uses the unified four-stop scale: **Plan**, **Ask**, **Accept edits** and **Auto**. Off-scale host values are held with a warning to return to the scale; `approvalPolicy: untrusted` is not sent to `thread/start`.
 
 **Thread** includes **Compact**, **Review**, **Rename** and **Goal**. Review can target uncommitted changes, a branch, a commit or your instructions; it needs a free turn. MCP servers and Skills reflect Codex configuration. The panel server's reconnect reloads MCP tools and is refused while a turn, process, agent or goal is active.
 
@@ -36,7 +36,7 @@ Questions use the client's question mechanism. Blocking questions wait; nonblock
 | Feature | Codex |
 |---|---|
 | **Role…**, checklist, briefs, files, secrets, observers and alarms | Supported through the panel's tools. |
-| **Restart** | Managed daemon thread: starts a fresh thread in the same tree position, with children transferred. It cannot continue the old thread as a restart mode. tmux and outside sessions are excluded. |
+| **Restart** | Managed daemon thread: supports **fresh thread**, **prepared** and **resume** (reloading the same thread) in the same tree position, with children transferred. Also supports **Reset context** (`session.reset`) and **Convert agent** (`session.convert`). tmux and outside sessions are excluded. |
 | Context restart | Managed daemon threads can use the project's Auto restart and Context cap policy. See [Session lifecycle](Session-lifecycle#automatic-context-restart). |
 | **Run** on a code block | Supported when the thread can run shell commands. Confirmation shows the command and **full host access**, outside the agent sandbox. |
 | Typed `!`, Claude slash commands and `/btw` | Do not use Claude's shortcuts as Codex controls. Use Thread controls or code-block Run. |
@@ -53,7 +53,7 @@ The helper uses **on-request approvals with auto_review**, and **workspace-write
 
 ## Limits and updates
 
-The card's context fill comes from Codex. Subscription limits come from the daemon, not Claude's usage scan. [Usage](Usage-and-journals) token totals cover Claude transcripts only.
+The card's context fill comes from Codex. Subscription limits come from the daemon. [Usage](Usage-and-journals) token totals cover both **Claude and Codex** transcripts (not Gemini).
 
 **Machine → Agents → Update now** and the installer's `aacpanel-codex-update.timer` update the supported standalone Codex installation. A protocol check runs before daemons change; a rejected release leaves them on the previous version. A daemon waits for its active turns to end before restarting. The Machine page names waiting homes and check results.
 

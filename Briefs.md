@@ -4,7 +4,7 @@ A brief is **one task, why it matters, and decisions you can answer later**. Ask
 
 ## Read and answer
 
-Open the brief's card in the conversation, its pending-move entry, or the **Briefs** shelf from the phone's Settings menu.
+Open the brief's card in the conversation, its pending-move entry, or the **Briefs** shelf from the phone's Settings menu. Brief decisions can also be answered inline directly inside the card in the conversation feed, one decision at a time.
 
 A brief shows the task and its context, then decisions. Each option gives its reason, cost and estimated agent hours; recommended choices are marked. A decision can allow one or several choices. Use **Accept recommended** to fill undecided choices, or pick them yourself. **change** reopens a selected decision before sending; decision notes and the task note let you explain your picks.
 
@@ -18,7 +18,7 @@ Once sent, a brief is settled. Republishing it under the same id can revise its 
 
 For example: “Send me a brief on the deployment choices: what each needs, what it costs, and your recommendation. I'll answer later.” The agent reads `brief_publish`'s rules before its first publication. The current format has task, why, optional context and decisions; oversized or invalid documents are refused rather than silently cut.
 
-The host's writing guide is editable under **Settings → Briefs**. Saving an empty guide uses the shipped rules. Both Claude and Codex read the current guide when they request the rules.
+The host's writing guide is editable under **Settings → Briefs**. Saving an empty guide uses the shipped rules. Claude Code, Codex and Gemini read the current guide when they request the rules.
 
 ## Keep or remove
 

@@ -12,9 +12,9 @@ A conversation also links to the terminal of its project. These shells run on th
 
 The session terminal attaches to the tmux pane where Claude runs. It gives raw keyboard input, beyond per-action confirmations. The panel logs a terminal connection, not the bytes typed there.
 
-A Claude Stream session has no terminal screen. Switching its view to terminal can move it to tmux, resuming the conversation; opening a host window does the same where a graphical desktop is configured. Moving back to Stream is refused while an external terminal still shows it. The panel's own terminal does not hold it in tmux.
+A Claude Stream or Gemini ACP session has no terminal screen. Switching its view to terminal moves it to tmux, resuming the conversation; opening a host window does the same where a graphical desktop is configured. Moving back to Stream/ACP is refused while an external terminal still shows it. The panel's own terminal does not hold it in tmux.
 
-A managed Codex daemon thread does not have this Claude view-switch control. Use Codex's own terminal or its mapped tmux launch. Outside sessions remain read-only from the conversation.
+A managed Codex daemon thread does not have this view-switch control. Use Codex's own terminal or its mapped tmux launch. Outside sessions remain read-only from the conversation.
 
 tmux copy operations can reach the focused browser's clipboard through OSC 52. Clipboard permissions and focus still belong to that device.
 
