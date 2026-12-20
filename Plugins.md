@@ -10,7 +10,7 @@ Plugins add contour-scoped integrations built from a manifest (`aacpanel-plugin.
 | **GitLab** (`gitlab`) | `0.1.1` | `mr`, `ci` | `mrs` list, `pipelines` list, `mr` card, `pipeline` pipeline | `approve_mr`, `unapprove_mr`, `comment_mr`, `reply_thread`, `retry_pipeline`, plus danger actions `merge_mr`, `close_mr` | `pipeline_failed`, `review_requested`, `mr_merged` |
 | **YouGile** (`yougile`) | `0.2.0` | `task` | `board` view with saved filters (up to 20), `task` card with chat comments | `move_task`, `complete_task`, `comment_task`, `save_filter`, plus danger action `delete_filter` | `task_assigned`, `task_moved` |
 
-Self-hosted GitLab configures `baseUrl` with `x-network: true` and discovers hosts with `list_hosts` (`secrets: false`) and projects with `list_projects`. GitHub discovers repositories with `list_repos`. YouGile caches API responses (rate-limited at 50 requests/min with `429 Retry-After` handling) and discovers boards/columns with `list_boards` and `list_columns`.
+Self-hosted GitLab configures `baseUrl` with `x-network: true` and discovers hosts with `list_hosts` (`secrets: false`) and projects with `list_projects`. GitHub discovers repositories with `list_repos`. YouGile's API enforces a shared limit of 50 requests per minute per company; the plugin caches responses to stay within that budget, honors `429 Retry-After` cooldowns and returns the previous snapshot marked stale when available, and discovers boards/columns with `list_boards` and `list_columns`.
 
 The repository also ships `plugins/sdk`, a standard-library-only Go SDK for writing plugin servers.
 
@@ -40,15 +40,15 @@ On the phone, contour plugin chips appear in a strip above the bottom navigation
 
 Enabled plugin instances expose their tools to Claude Code, Codex and Gemini sessions over `aacpanel-exec -mcp` using the name `<instance>__<tool>`.
 
-Each plugin instance sets a per-tool policy:
+Each plugin instance sets a per-tool agent policy:
 
-| Policy | Behaviour |
-|---|---|
-| **allow** | Tool runs without asking. |
-| **ask** | Agent asks the person before running. |
-| **off** | Tool is hidden from sessions. |
+| Policy | Behaviour | Default |
+|---|---|---|
+| **allow** | Tool runs without asking. | Views, chip, poll and other non-mutating tools. |
+| **ask** | Agent asks the person before running. | Mutating actions (`changes`, without `danger`). |
+| **off** | Tool is hidden from sessions. | Danger actions (`danger`, such as `merge_pr`, `close_pr`, `merge_mr`, `close_mr` and `delete_filter`). |
 
-Danger actions (such as `merge_pr`, `close_pr`, `merge_mr`, `close_mr` and `delete_filter`) always require explicit confirmation from the panel UI or policy gate.
+You can override any tool's agent policy in the instance settings. In the panel UI itself, danger actions require explicit confirmation on the page before running.
 
 ## Developer CLI
 
